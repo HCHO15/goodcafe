@@ -1,0 +1,4643 @@
+{
+  "schemaVersion": 1,
+  "description": "家具一覧表から生成したカフェ家具データ。width×heightは元表のa×bを保持。壁の装飾はa側を壁に沿わせ、回転不可。",
+  "grid": {
+    "width": 20,
+    "height": 20,
+    "wallEdges": [
+      "top",
+      "right"
+    ],
+    "wallDecorationOrientation": "a-side-along-wall",
+    "popupEmptyCells": 6
+  },
+  "selectionBoxes": [
+    {
+      "id": "white",
+      "name": "家具選択ボックス（白）",
+      "rank": "初級"
+    },
+    {
+      "id": "blue",
+      "name": "家具選択ボックス（青）",
+      "rank": "中級"
+    },
+    {
+      "id": "orange",
+      "name": "家具選択ボックス（橙）",
+      "rank": "上級"
+    },
+    {
+      "id": "purple",
+      "name": "家具選択ボックス（紫）",
+      "rank": "最上級"
+    }
+  ],
+  "furnitureCount": 215,
+  "furniture": [
+    {
+      "id": "furniture_001",
+      "name": "伝統的な格子の掃き出し窓",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "壁の装飾",
+      "width": 1,
+      "height": 2,
+      "rotatable": false,
+      "wallRequired": true,
+      "wallEdges": [
+        "top",
+        "right"
+      ],
+      "wallAlignedSideLength": 1,
+      "studentNames": [
+        "イズナ"
+      ],
+      "studentIds": [
+        "izuna"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 2
+    },
+    {
+      "id": "furniture_002",
+      "name": "百夜堂の出張屋台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シズコ"
+      ],
+      "studentIds": [
+        "shizuko"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 3
+    },
+    {
+      "id": "furniture_003",
+      "name": "アンティークな収納付きウッドデスク",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ウイ"
+      ],
+      "studentIds": [
+        "ui"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 4
+    },
+    {
+      "id": "furniture_004",
+      "name": "ロイヤルダイヤチェア",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アツコ"
+      ],
+      "studentIds": [
+        "atsuko"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 5
+    },
+    {
+      "id": "furniture_005",
+      "name": "格闘ゲーム機",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アリス",
+        "ネル"
+      ],
+      "studentIds": [
+        "arisu",
+        "neru"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 6
+    },
+    {
+      "id": "furniture_006",
+      "name": "軽快な譜面台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "セリナ（クリスマス）"
+      ],
+      "studentIds": [
+        "serina-xmas"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 7
+    },
+    {
+      "id": "furniture_007",
+      "name": "暖かなクリスマス暖炉",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ハナエ（クリスマス）"
+      ],
+      "studentIds": [
+        "hanae-xmas"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 8
+    },
+    {
+      "id": "furniture_008",
+      "name": "豪奢な装飾のティーテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミネ"
+      ],
+      "studentIds": [
+        "mine"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 9
+    },
+    {
+      "id": "furniture_009",
+      "name": "ティーパーティーテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミカ",
+        "ナギサ",
+        "セイア"
+      ],
+      "studentIds": [
+        "mika",
+        "nagisa",
+        "seia"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 10
+    },
+    {
+      "id": "furniture_010",
+      "name": "取調室のテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カンナ"
+      ],
+      "studentIds": [
+        "kanna"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 11
+    },
+    {
+      "id": "furniture_011",
+      "name": "大聖堂の長椅子",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 4,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "サクラコ",
+        "ヒナタ",
+        "マリー"
+      ],
+      "studentIds": [
+        "sakurako",
+        "hinata",
+        "marie"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 12
+    },
+    {
+      "id": "furniture_012",
+      "name": "植物棚",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "クローゼット",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ハルカ",
+        "ハルカ（正月）"
+      ],
+      "studentIds": [
+        "haruka",
+        "haruka-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 13
+    },
+    {
+      "id": "furniture_013",
+      "name": "百鬼夜行グッズの飾り棚",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "クローゼット",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カホ"
+      ],
+      "studentIds": [
+        "kaho"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 14
+    },
+    {
+      "id": "furniture_014",
+      "name": "ゲーム開発部のロッカー",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "クローゼット",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ユズ"
+      ],
+      "studentIds": [
+        "yuzu"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 15
+    },
+    {
+      "id": "furniture_015",
+      "name": "水色のシングルソファ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アリス（メイド）"
+      ],
+      "studentIds": [
+        "arisu-maid"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 16
+    },
+    {
+      "id": "furniture_016",
+      "name": "鉄製引き戸ロッカー",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "クローゼット",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ユズ（メイド）"
+      ],
+      "studentIds": [
+        "yuzu-maid"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 17
+    },
+    {
+      "id": "furniture_017",
+      "name": "中華風の椅子",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 4,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミナ"
+      ],
+      "studentIds": [
+        "mina"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 18
+    },
+    {
+      "id": "furniture_018",
+      "name": "中華風ホットショーケース",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "クローゼット",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ルミ"
+      ],
+      "studentIds": [
+        "rumi"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 19
+    },
+    {
+      "id": "furniture_019",
+      "name": "木工作業台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミノリ"
+      ],
+      "studentIds": [
+        "minori"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 20
+    },
+    {
+      "id": "furniture_020",
+      "name": "シャワーブース",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "クローゼット",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミヤコ（水着）"
+      ],
+      "studentIds": [
+        "miyako-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 21
+    },
+    {
+      "id": "furniture_021",
+      "name": "スキューバダイビングギア保管ラック",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "サキ（水着）"
+      ],
+      "studentIds": [
+        "saki-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 22
+    },
+    {
+      "id": "furniture_022",
+      "name": "新鮮！魚箱",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミユ（水着）"
+      ],
+      "studentIds": [
+        "miyu-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 23
+    },
+    {
+      "id": "furniture_023",
+      "name": "バタバタカジキの展示台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シロコ（水着）"
+      ],
+      "studentIds": [
+        "shiroko-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 24
+    },
+    {
+      "id": "furniture_024",
+      "name": "クラシックパターンスーツケース",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ウイ（水着）"
+      ],
+      "studentIds": [
+        "ui-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 25
+    },
+    {
+      "id": "furniture_025",
+      "name": "ミニスツールとサンベッド",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "ベッド",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒナタ（水着）"
+      ],
+      "studentIds": [
+        "hinata-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 26
+    },
+    {
+      "id": "furniture_026",
+      "name": "アイスクリームテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ハナコ（水着）",
+        "コハル（水着）"
+      ],
+      "studentIds": [
+        "hanako-swim",
+        "koharu-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 27
+    },
+    {
+      "id": "furniture_027",
+      "name": "サンシャインレモンツリー",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ハナコ（水着）"
+      ],
+      "studentIds": [
+        "hanako-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 28
+    },
+    {
+      "id": "furniture_028",
+      "name": "原稿用の机",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "メル"
+      ],
+      "studentIds": [
+        "meru"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 29
+    },
+    {
+      "id": "furniture_029",
+      "name": "図書館のクラシックな椅子",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 1,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "モミジ"
+      ],
+      "studentIds": [
+        "momiji"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 30
+    },
+    {
+      "id": "furniture_030",
+      "name": "休憩用のベンチテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ハルナ（体操服）"
+      ],
+      "studentIds": [
+        "haruna-gym"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 31
+    },
+    {
+      "id": "furniture_031",
+      "name": "モモフレンズのグッズ台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "御坂美琴"
+      ],
+      "studentIds": [
+        "misaka-mikoto"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 32
+    },
+    {
+      "id": "furniture_032",
+      "name": "フレッシュショップテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "食蜂操祈"
+      ],
+      "studentIds": [
+        "shokuhou-misaki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 33
+    },
+    {
+      "id": "furniture_033",
+      "name": "タロットテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "佐天涙子"
+      ],
+      "studentIds": [
+        "saten-ruiko"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 34
+    },
+    {
+      "id": "furniture_034",
+      "name": "折り紙テーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ユカリ"
+      ],
+      "studentIds": [
+        "yukari"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 35
+    },
+    {
+      "id": "furniture_035",
+      "name": "古風な調理台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "レンゲ"
+      ],
+      "studentIds": [
+        "renge"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 36
+    },
+    {
+      "id": "furniture_036",
+      "name": "リラックスチェア",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "キキョウ"
+      ],
+      "studentIds": [
+        "kikyou"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 37
+    },
+    {
+      "id": "furniture_037",
+      "name": "アイスプール",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "エイミ（水着）"
+      ],
+      "studentIds": [
+        "eimi-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 38
+    },
+    {
+      "id": "furniture_038",
+      "name": "アウトドアパーテーション",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "コタマ（キャンプ）"
+      ],
+      "studentIds": [
+        "kotama-camp"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 39
+    },
+    {
+      "id": "furniture_039",
+      "name": "アウトドアコーヒーテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ハレ（キャンプ）"
+      ],
+      "studentIds": [
+        "hare-camp"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 40
+    },
+    {
+      "id": "furniture_040",
+      "name": "イブキのお勉強セット",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "イブキ"
+      ],
+      "studentIds": [
+        "ibuki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 41
+    },
+    {
+      "id": "furniture_041",
+      "name": "威厳の役員用デスク",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マコト"
+      ],
+      "studentIds": [
+        "makoto"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 42
+    },
+    {
+      "id": "furniture_042",
+      "name": "最高級役員用デスク",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 4,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アル（ドレス）",
+        "カヨコ（ドレス）"
+      ],
+      "studentIds": [
+        "aru-dress",
+        "kayoko-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 43
+    },
+    {
+      "id": "furniture_043",
+      "name": "臼と杵",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アカリ（正月）"
+      ],
+      "studentIds": [
+        "akari-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 44
+    },
+    {
+      "id": "furniture_044",
+      "name": "お祭りお面陳列台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ウミカ"
+      ],
+      "studentIds": [
+        "umika"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 45
+    },
+    {
+      "id": "furniture_045",
+      "name": "ディープブルーベース",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カズサ（バンド）"
+      ],
+      "studentIds": [
+        "kazusa-band"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 46
+    },
+    {
+      "id": "furniture_046",
+      "name": "ピンク色のエレクトリックギター",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヨシミ（バンド）"
+      ],
+      "studentIds": [
+        "yoshimi-band"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 47
+    },
+    {
+      "id": "furniture_047",
+      "name": "ベーシック・エレクトリックキーボード",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アイリ（バンド）"
+      ],
+      "studentIds": [
+        "airi-band"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 48
+    },
+    {
+      "id": "furniture_048",
+      "name": "セルフィーブース",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "キララ"
+      ],
+      "studentIds": [
+        "kirara"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 49
+    },
+    {
+      "id": "furniture_049",
+      "name": "カフェ用ベッド",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "ベッド",
+      "width": 4,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "モモイ（メイド）",
+        "ミドリ（メイド）"
+      ],
+      "studentIds": [
+        "momoi-maid",
+        "midori-maid"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 50
+    },
+    {
+      "id": "furniture_050",
+      "name": "バーベキューグリル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "セリカ（水着）"
+      ],
+      "studentIds": [
+        "serika-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 51
+    },
+    {
+      "id": "furniture_051",
+      "name": "水難救命ボックス",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カンナ（水着）"
+      ],
+      "studentIds": [
+        "kanna-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 52
+    },
+    {
+      "id": "furniture_052",
+      "name": "ジャイアントプールフロート",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "フブキ（水着）"
+      ],
+      "studentIds": [
+        "fubuki-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 53
+    },
+    {
+      "id": "furniture_053",
+      "name": "ライフセーバー用椅子",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "キリノ（水着）"
+      ],
+      "studentIds": [
+        "kirino-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 54
+    },
+    {
+      "id": "furniture_054",
+      "name": "メッシュハンモック",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "ベッド",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "モエ（水着）"
+      ],
+      "studentIds": [
+        "moe-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 55
+    },
+    {
+      "id": "furniture_055",
+      "name": "ビーチフェスティバル用椅子",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒヨリ（水着）"
+      ],
+      "studentIds": [
+        "hiyori-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 56
+    },
+    {
+      "id": "furniture_056",
+      "name": "アビドス自転車整備スタンド",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シロコ＊テラー"
+      ],
+      "studentIds": [
+        "shiroko-terror"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 57
+    },
+    {
+      "id": "furniture_057",
+      "name": "エキスパート向け移動標的",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 6,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ホシノ（臨戦）"
+      ],
+      "studentIds": [
+        "hoshino-battle"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 58
+    },
+    {
+      "id": "furniture_058",
+      "name": "木人椿",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マリナ（チーパオ）",
+        "レイジョ"
+      ],
+      "studentIds": [
+        "marina-qipao",
+        "reijo"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 59
+    },
+    {
+      "id": "furniture_059",
+      "name": "演説用の机",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "トモエ（チーパオ）"
+      ],
+      "studentIds": [
+        "tomoe-qipao"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 60
+    },
+    {
+      "id": "furniture_060",
+      "name": "玄龍門の玉座",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 4,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "キサキ"
+      ],
+      "studentIds": [
+        "kisaki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 61
+    },
+    {
+      "id": "furniture_061",
+      "name": "ライブステージ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 6,
+      "height": 5,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マリー（アイドル）",
+        "サクラコ（アイドル）",
+        "ミネ（アイドル）"
+      ],
+      "studentIds": [
+        "marie-idol",
+        "sakurako-idol",
+        "mine-idol"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 62
+    },
+    {
+      "id": "furniture_062",
+      "name": "万魔殿のデスク",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "サツキ"
+      ],
+      "studentIds": [
+        "satsuki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 63
+    },
+    {
+      "id": "furniture_063",
+      "name": "万魔殿の掲示板",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "チアキ"
+      ],
+      "studentIds": [
+        "chiaki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 64
+    },
+    {
+      "id": "furniture_064",
+      "name": "ダメにするソファ・青",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ユウカ（パジャマ）"
+      ],
+      "studentIds": [
+        "yuuka-pajama"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 65
+    },
+    {
+      "id": "furniture_065",
+      "name": "ダメにするソファ・白",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ノア（パジャマ）"
+      ],
+      "studentIds": [
+        "noa-pajama"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 66
+    },
+    {
+      "id": "furniture_066",
+      "name": "原初のアバンギャルド",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "リオ"
+      ],
+      "studentIds": [
+        "rio"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 67
+    },
+    {
+      "id": "furniture_067",
+      "name": "ミリタリーキャンプボードの設置物",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マキ（キャンプ）"
+      ],
+      "studentIds": [
+        "maki-camp"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 68
+    },
+    {
+      "id": "furniture_068",
+      "name": "おせち料理セットテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "イズミ（正月）"
+      ],
+      "studentIds": [
+        "izumi-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 69
+    },
+    {
+      "id": "furniture_069",
+      "name": "パンケーキ・ティーテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ジュリ（アルバイト）"
+      ],
+      "studentIds": [
+        "juri-parttime"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 70
+    },
+    {
+      "id": "furniture_070",
+      "name": "救急箱ホワイトテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "セナ（私服）"
+      ],
+      "studentIds": [
+        "sena-private"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 71
+    },
+    {
+      "id": "furniture_071",
+      "name": "アシストプルアップマシン",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "スミレ（アルバイト）"
+      ],
+      "studentIds": [
+        "sumire-parttime"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 72
+    },
+    {
+      "id": "furniture_072",
+      "name": "ミレニアム製ピッチングマシン",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 6,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "レイ"
+      ],
+      "studentIds": [
+        "rei"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 73
+    },
+    {
+      "id": "furniture_073",
+      "name": "豪華な姿見",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "サオリ（ドレス）"
+      ],
+      "studentIds": [
+        "saori-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 74
+    },
+    {
+      "id": "furniture_074",
+      "name": "テレビデオ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 1,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "フィーナ（ガイド）"
+      ],
+      "studentIds": [
+        "fina-guide"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 75
+    },
+    {
+      "id": "furniture_075",
+      "name": "陰陽部室の座卓",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ニヤ"
+      ],
+      "studentIds": [
+        "niya"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 76
+    },
+    {
+      "id": "furniture_076",
+      "name": "リズムの導き手",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ナツ（バンド）"
+      ],
+      "studentIds": [
+        "natsu-band"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 77
+    },
+    {
+      "id": "furniture_077",
+      "name": "どこでもばしゃばしゃプール",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "キキョウ（水着）"
+      ],
+      "studentIds": [
+        "kikyou-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 78
+    },
+    {
+      "id": "furniture_078",
+      "name": "夏色の水鉄砲スタンド",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "クローゼット",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "レンゲ（水着）"
+      ],
+      "studentIds": [
+        "renge-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 79
+    },
+    {
+      "id": "furniture_079",
+      "name": "スイカ割りセット",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 5,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "イチカ（水着）",
+        "ハスミ（水着）"
+      ],
+      "studentIds": [
+        "ichika-swim",
+        "hasumi-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 80
+    },
+    {
+      "id": "furniture_080",
+      "name": "セイアのオープンカー",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "セイア（水着）"
+      ],
+      "studentIds": [
+        "seia-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 81
+    },
+    {
+      "id": "furniture_081",
+      "name": "ビーチのブランコ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミカ（水着）"
+      ],
+      "studentIds": [
+        "mika-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 82
+    },
+    {
+      "id": "furniture_082",
+      "name": "スイングチェア",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ナギサ（水着）"
+      ],
+      "studentIds": [
+        "nagisa-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 83
+    },
+    {
+      "id": "furniture_083",
+      "name": "ラグジュアリービーチベッド",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "ベッド",
+      "width": 4,
+      "height": 5,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミカ（水着）"
+      ],
+      "studentIds": [
+        "mika-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 84
+    },
+    {
+      "id": "furniture_084",
+      "name": "魔法の絨毯＆サーキュレーター",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "エリ"
+      ],
+      "studentIds": [
+        "eri"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 85
+    },
+    {
+      "id": "furniture_085",
+      "name": "怪しげな大釜",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カノエ"
+      ],
+      "studentIds": [
+        "kanoe"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 86
+    },
+    {
+      "id": "furniture_086",
+      "name": "タイプライターデスク",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミヨ"
+      ],
+      "studentIds": [
+        "miyo"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 87
+    },
+    {
+      "id": "furniture_087",
+      "name": "芸術家の初作品",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "フユ"
+      ],
+      "studentIds": [
+        "fuyu"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 88
+    },
+    {
+      "id": "furniture_088",
+      "name": "彫刻の作業台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "リツ"
+      ],
+      "studentIds": [
+        "ritsu"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 89
+    },
+    {
+      "id": "furniture_089",
+      "name": "フリーボックス",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "レイサ（マジカル）",
+        "スズミ（マジカル）"
+      ],
+      "studentIds": [
+        "reisa-magical",
+        "suzumi-magical"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 90
+    },
+    {
+      "id": "furniture_090",
+      "name": "ヘルメット掃除キット",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ラブ"
+      ],
+      "studentIds": [
+        "rabu"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 91
+    },
+    {
+      "id": "furniture_091",
+      "name": "ジュークボックス",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "スバル"
+      ],
+      "studentIds": [
+        "subaru"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 92
+    },
+    {
+      "id": "furniture_092",
+      "name": "販売用の机",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "タカネ",
+        "ヤクモ"
+      ],
+      "studentIds": [
+        "takane",
+        "yakumo"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 93
+    },
+    {
+      "id": "furniture_093",
+      "name": "ラーメンテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミチル（ドレス）"
+      ],
+      "studentIds": [
+        "michiru-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 94
+    },
+    {
+      "id": "furniture_094",
+      "name": "簡易更衣室",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ツクヨ（ドレス）"
+      ],
+      "studentIds": [
+        "tsukuyo-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 95
+    },
+    {
+      "id": "furniture_095",
+      "name": "ゲーム開発部のスペース",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 7,
+      "height": 6,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "リオ（臨戦）",
+        "トキ（臨戦）"
+      ],
+      "studentIds": [
+        "rio-battle",
+        "toki-battle"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 96
+    },
+    {
+      "id": "furniture_096",
+      "name": "ミニキッチン",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 6,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒマリ（臨戦）"
+      ],
+      "studentIds": [
+        "himari-battle"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 97
+    },
+    {
+      "id": "furniture_097",
+      "name": "輸送船の窓",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "壁の装飾",
+      "width": 1,
+      "height": 10,
+      "rotatable": false,
+      "wallRequired": true,
+      "wallEdges": [
+        "top",
+        "right"
+      ],
+      "wallAlignedSideLength": 1,
+      "studentNames": [
+        "アリス（臨戦）"
+      ],
+      "studentIds": [
+        "arisu-battle"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 98
+    },
+    {
+      "id": "furniture_098",
+      "name": "過ぎ去りし思い出",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ケイ"
+      ],
+      "studentIds": [
+        "key"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 99
+    },
+    {
+      "id": "furniture_099",
+      "name": "メンテナンスステーション",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アリス（臨戦）"
+      ],
+      "studentIds": [
+        "arisu-battle"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 100
+    },
+    {
+      "id": "furniture_100",
+      "name": "万能テーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 4,
+      "height": 5,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "エイミ（臨戦）"
+      ],
+      "studentIds": [
+        "eimi-battle"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 101
+    },
+    {
+      "id": "furniture_101",
+      "name": "真夜中のプレイゾーン",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "コユキ（パジャマ）"
+      ],
+      "studentIds": [
+        "koyuki-pajama"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 102
+    },
+    {
+      "id": "furniture_102",
+      "name": "散らかったデスク",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "コノカ"
+      ],
+      "studentIds": [
+        "konoka"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 103
+    },
+    {
+      "id": "furniture_103",
+      "name": "ミレニアム製電子ゲート",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アカネ（制服）"
+      ],
+      "studentIds": [
+        "akane-uniform"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 104
+    },
+    {
+      "id": "furniture_104",
+      "name": "ヴァルキューレ射撃訓練場",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "壁の装飾",
+      "width": 1,
+      "height": 8,
+      "rotatable": false,
+      "wallRequired": true,
+      "wallEdges": [
+        "top",
+        "right"
+      ],
+      "wallAlignedSideLength": 1,
+      "studentNames": [
+        "キリノ"
+      ],
+      "studentIds": [
+        "kirino"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 105
+    },
+    {
+      "id": "furniture_105",
+      "name": "作戦テーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 5,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ニコ",
+        "クルミ",
+        "オトギ"
+      ],
+      "studentIds": [
+        "niko",
+        "kurumi",
+        "otogi"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 106
+    },
+    {
+      "id": "furniture_106",
+      "name": "アクセサリーショーケース",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "エリカ"
+      ],
+      "studentIds": [
+        "erika"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 107
+    },
+    {
+      "id": "furniture_107",
+      "name": "氷河を秘めし冷蔵庫",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ナグサ（水着）"
+      ],
+      "studentIds": [
+        "manual-ナグサ(水着)"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 108
+    },
+    {
+      "id": "furniture_108",
+      "name": "趣のある橋と池",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 6,
+      "height": 9,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "キサキ（水着）"
+      ],
+      "studentIds": [
+        "manual-キサキ(水着)"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 109
+    },
+    {
+      "id": "furniture_109",
+      "name": "モデルプール",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 9,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シュン（水着）"
+      ],
+      "studentIds": [
+        "variant-シュン（水着）"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 110
+    },
+    {
+      "id": "furniture_110",
+      "name": "サーベル置き",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マコト（水着）"
+      ],
+      "studentIds": [
+        "variant-マコト（水着）"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 111
+    },
+    {
+      "id": "furniture_111",
+      "name": "紫外線避難所",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "ベッド",
+      "width": 3,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "サツキ（水着）"
+      ],
+      "studentIds": [
+        "manual-サツキ(水着)"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 112
+    },
+    {
+      "id": "furniture_112",
+      "name": "砂むし風呂",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "イロハ（水着）",
+        "イブキ（水着）"
+      ],
+      "studentIds": [
+        "manual-イロハ(水着)",
+        "variant-イブキ（水着）"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 113
+    },
+    {
+      "id": "furniture_113",
+      "name": "ビーチのパーティーセット",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "チアキ（水着）"
+      ],
+      "studentIds": [
+        "manual-チアキ(水着)"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 114
+    },
+    {
+      "id": "furniture_114",
+      "name": "桜の木とベンチ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 7,
+      "height": 5,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "イロハ（水着）"
+      ],
+      "studentIds": [
+        "manual-イロハ(水着)"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 115
+    },
+    {
+      "id": "furniture_115",
+      "name": "ダイビングプール",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "壁の装飾",
+      "width": 1,
+      "height": 7,
+      "rotatable": false,
+      "wallRequired": true,
+      "wallEdges": [
+        "top",
+        "right"
+      ],
+      "wallAlignedSideLength": 1,
+      "studentNames": [
+        "ココロ",
+        "コトネ"
+      ],
+      "studentIds": [
+        "variant-ココロ",
+        "manual-コトネ"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 116
+    },
+    {
+      "id": "furniture_116",
+      "name": "本の山",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カスミ（水着）"
+      ],
+      "studentIds": [
+        "manual-カスミ(水着)"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 117
+    },
+    {
+      "id": "furniture_117",
+      "name": "機械工学作業台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アンナ"
+      ],
+      "studentIds": [
+        "variant-アンナ"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 118
+    },
+    {
+      "id": "furniture_118",
+      "name": "化学作業台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "エリナ"
+      ],
+      "studentIds": [
+        "variant-エリナ"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 119
+    },
+    {
+      "id": "furniture_119",
+      "name": "デスメタルステージ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 6,
+      "height": 7,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ツムギ"
+      ],
+      "studentIds": [
+        "manual-ツムギ"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 120
+    },
+    {
+      "id": "furniture_120",
+      "name": "レーシングゲーム機",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 3,
+      "height": 5,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒフミ（レーシング）",
+        "アズサ（レーシング）"
+      ],
+      "studentIds": [
+        "manual-ヒフミ(レシング)",
+        "variant-アズサ（レーシング）"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 121
+    },
+    {
+      "id": "furniture_121",
+      "name": "コンピューター作業台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ラナ"
+      ],
+      "studentIds": [
+        "variant-ラナ"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 122
+    },
+    {
+      "id": "furniture_122",
+      "name": "評議会長専用椅子",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マナミ"
+      ],
+      "studentIds": [
+        "manual-マナミ"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 123
+    },
+    {
+      "id": "furniture_123",
+      "name": "無垢材の花台",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ウララ"
+      ],
+      "studentIds": [
+        "variant-ウララ"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 124
+    },
+    {
+      "id": "furniture_124",
+      "name": "レースゲーム機",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 4,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ネル",
+        "トキ"
+      ],
+      "studentIds": [
+        "neru",
+        "toki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 125
+    },
+    {
+      "id": "furniture_125",
+      "name": "エアホッケーゲーム機",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 2,
+      "height": 5,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "モモイ",
+        "ミドリ"
+      ],
+      "studentIds": [
+        "momoi",
+        "midori"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 126
+    },
+    {
+      "id": "furniture_126",
+      "name": "バレンタインのティーテーブル",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ナツ"
+      ],
+      "studentIds": [
+        "natsu"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 127
+    },
+    {
+      "id": "furniture_127",
+      "name": "浮き輪付きの小型プール",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒナ（水着）"
+      ],
+      "studentIds": [
+        "hina-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 128
+    },
+    {
+      "id": "furniture_128",
+      "name": "カラフルな大型プール",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 9,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ツルギ（水着）"
+      ],
+      "studentIds": [
+        "tsurugi-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 129
+    },
+    {
+      "id": "furniture_129",
+      "name": "天蓋付きリゾートソファ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アズサ（水着）"
+      ],
+      "studentIds": [
+        "azusa-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 130
+    },
+    {
+      "id": "furniture_130",
+      "name": "檜の浴槽",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "メグ",
+        "シグレ（温泉）"
+      ],
+      "studentIds": [
+        "megu",
+        "shigure-hotspring"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 131
+    },
+    {
+      "id": "furniture_131",
+      "name": "お正月のこたつ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "セリカ（正月）"
+      ],
+      "studentIds": [
+        "serika-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 132
+    },
+    {
+      "id": "furniture_132",
+      "name": "チル&クールアイスクリーム冷蔵庫",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "イズナ（水着）"
+      ],
+      "studentIds": [
+        "izuna-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 133
+    },
+    {
+      "id": "furniture_133",
+      "name": "甘くて涼しいかき氷バー",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "クローゼット",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シズコ（水着）"
+      ],
+      "studentIds": [
+        "shizuko-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 134
+    },
+    {
+      "id": "furniture_134",
+      "name": "ビーチサイドのふわふわ浮き輪",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ホシノ（水着）"
+      ],
+      "studentIds": [
+        "hoshino-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 135
+    },
+    {
+      "id": "furniture_135",
+      "name": "大運動会のパン食い競走用スタンド",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 1,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ハスミ（体操服）"
+      ],
+      "studentIds": [
+        "hasumi-gym"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 136
+    },
+    {
+      "id": "furniture_136",
+      "name": "大運動会の休憩テント",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 4,
+      "height": 5,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マリー（体操服）"
+      ],
+      "studentIds": [
+        "marie-gym"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 137
+    },
+    {
+      "id": "furniture_137",
+      "name": "大運動会の応援スタンド",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ウタハ（応援団）",
+        "ヒビキ（応援団）"
+      ],
+      "studentIds": [
+        "utaha-cheer",
+        "hibiki-cheer"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 138
+    },
+    {
+      "id": "furniture_138",
+      "name": "大運動会の器具保管箱",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ノア"
+      ],
+      "studentIds": [
+        "noa"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 139
+    },
+    {
+      "id": "furniture_139",
+      "name": "アビドス教室の自転車",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シロコ（ライディング）"
+      ],
+      "studentIds": [
+        "shiroko-riding"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 140
+    },
+    {
+      "id": "furniture_140",
+      "name": "ゲーム機用のウッドモニター",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "モモイ",
+        "ミドリ"
+      ],
+      "studentIds": [
+        "momoi",
+        "midori"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 141
+    },
+    {
+      "id": "furniture_141",
+      "name": "サンシャイン・フラワープール",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 6,
+      "height": 8,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ユカリ（水着）"
+      ],
+      "studentIds": [
+        "yukari-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 142
+    },
+    {
+      "id": "furniture_142",
+      "name": "クラシックソファテーブルセット",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "椅子",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アコ（ドレス）",
+        "ヒナ（ドレス）"
+      ],
+      "studentIds": [
+        "ako-dress",
+        "hina-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 143
+    },
+    {
+      "id": "furniture_143",
+      "name": "グランドバルコニー",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "壁の装飾",
+      "width": 1,
+      "height": 8,
+      "rotatable": false,
+      "wallRequired": true,
+      "wallEdges": [
+        "top",
+        "right"
+      ],
+      "wallAlignedSideLength": 1,
+      "studentNames": [
+        "ハルカ（ドレス）"
+      ],
+      "studentIds": [
+        "haruka-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 144
+    },
+    {
+      "id": "furniture_144",
+      "name": "グランドピアノ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 4,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒナ（ドレス）"
+      ],
+      "studentIds": [
+        "hina-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 145
+    },
+    {
+      "id": "furniture_145",
+      "name": "バイオレットパーティーテーブルセット",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カヨコ（ドレス）"
+      ],
+      "studentIds": [
+        "kayoko-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 146
+    },
+    {
+      "id": "furniture_146",
+      "name": "DJライブステージ",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "家電",
+      "width": 7,
+      "height": 8,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "サオリ（水着）"
+      ],
+      "studentIds": [
+        "saori-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 147
+    },
+    {
+      "id": "furniture_147",
+      "name": "ミレニアムタワーラウンジのエスカレーター",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "壁の装飾",
+      "width": 1,
+      "height": 7,
+      "rotatable": false,
+      "wallRequired": true,
+      "wallEdges": [
+        "top",
+        "right"
+      ],
+      "wallAlignedSideLength": 1,
+      "studentNames": [
+        "ネル（制服）"
+      ],
+      "studentIds": [
+        "neru-uniform"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 148
+    },
+    {
+      "id": "furniture_148",
+      "name": "2人用ミレニアムデスク",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アスナ（制服）",
+        "カリン（制服）"
+      ],
+      "studentIds": [
+        "asuna-uniform",
+        "karin-uniform"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 149
+    },
+    {
+      "id": "furniture_149",
+      "name": "しゅっしゅっぽっぽ！ミニ列車セット",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 6,
+      "height": 14,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒカリ",
+        "ノゾミ"
+      ],
+      "studentIds": [
+        "hikari",
+        "nozomi"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 150
+    },
+    {
+      "id": "furniture_150",
+      "name": "ハイランダー自動改札機",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アオバ"
+      ],
+      "studentIds": [
+        "aoba"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 151
+    },
+    {
+      "id": "furniture_151",
+      "name": "芸術家の頭の中",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "レナ"
+      ],
+      "studentIds": [
+        "rena"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 152
+    },
+    {
+      "id": "furniture_152",
+      "name": "カラーのマルチテレビ",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "家電",
+      "width": 1,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "チヒロ"
+      ],
+      "studentIds": [
+        "chihiro"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 153
+    },
+    {
+      "id": "furniture_153",
+      "name": "カラフルな自販機",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "家電",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒマリ"
+      ],
+      "studentIds": [
+        "himari"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 154
+    },
+    {
+      "id": "furniture_154",
+      "name": "ゼリーズのクレーンゲーム",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "家電",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "コユキ"
+      ],
+      "studentIds": [
+        "koyuki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 155
+    },
+    {
+      "id": "furniture_155",
+      "name": "夏のパラソルセット",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マシロ（水着）"
+      ],
+      "studentIds": [
+        "mashiro-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 156
+    },
+    {
+      "id": "furniture_156",
+      "name": "レトロな三段積みアンプ",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "家電",
+      "width": 3,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ワカモ（水着）"
+      ],
+      "studentIds": [
+        "wakamo-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 157
+    },
+    {
+      "id": "furniture_157",
+      "name": "ハロウィーンのパンプキンバーカウンター",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アイリ"
+      ],
+      "studentIds": [
+        "airi"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 158
+    },
+    {
+      "id": "furniture_158",
+      "name": "ハロウィーンのパンプキンデザートテーブル",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ジュンコ"
+      ],
+      "studentIds": [
+        "junko"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 159
+    },
+    {
+      "id": "furniture_159",
+      "name": "抹茶セット付きの座卓",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ノドカ（温泉）"
+      ],
+      "studentIds": [
+        "nodoka-hotspring"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 160
+    },
+    {
+      "id": "furniture_160",
+      "name": "保温庫",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "家電",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "チェリノ（温泉）"
+      ],
+      "studentIds": [
+        "cherino-hotspring"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 161
+    },
+    {
+      "id": "furniture_161",
+      "name": "マッサージチェア",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "家電",
+      "width": 3,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "チナツ（温泉）"
+      ],
+      "studentIds": [
+        "chinatsu-hotspring"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 162
+    },
+    {
+      "id": "furniture_162",
+      "name": "お正月の衣桁",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "小物",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "フウカ（正月）"
+      ],
+      "studentIds": [
+        "fuuka-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 163
+    },
+    {
+      "id": "furniture_163",
+      "name": "書初め用のテーブル",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アル（正月）"
+      ],
+      "studentIds": [
+        "aru-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 164
+    },
+    {
+      "id": "furniture_164",
+      "name": "おせち料理のテーブル",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 4,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ハルナ（正月）",
+        "ジュンコ（正月）"
+      ],
+      "studentIds": [
+        "haruna-newyear",
+        "jukno-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 165
+    },
+    {
+      "id": "furniture_165",
+      "name": "ビーチサイドのクーリング扇風機",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "小物",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "チセ（水着）"
+      ],
+      "studentIds": [
+        "chise-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 166
+    },
+    {
+      "id": "furniture_166",
+      "name": "レモンパラソルホワイトテーブル",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミモリ（水着）"
+      ],
+      "studentIds": [
+        "mimori-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 167
+    },
+    {
+      "id": "furniture_167",
+      "name": "大運動会の審判席",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "椅子",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "イチカ"
+      ],
+      "studentIds": [
+        "ichika"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 168
+    },
+    {
+      "id": "furniture_168",
+      "name": "アビドス教室のカーディガンが置かれた机",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ノノミ"
+      ],
+      "studentIds": [
+        "nonomi"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 169
+    },
+    {
+      "id": "furniture_169",
+      "name": "アビドス教室のクジラ人形が置かれた机",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ホシノ"
+      ],
+      "studentIds": [
+        "hoshino"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 170
+    },
+    {
+      "id": "furniture_170",
+      "name": "アビドス教室のメガネが置かれた机",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アヤネ"
+      ],
+      "studentIds": [
+        "ayane"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 171
+    },
+    {
+      "id": "furniture_171",
+      "name": "アビドス教室の覆面が置かれた机",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シロコ"
+      ],
+      "studentIds": [
+        "shiroko"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 172
+    },
+    {
+      "id": "furniture_172",
+      "name": "アビドス教室のリボンと手袋が置かれた机",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "セリカ"
+      ],
+      "studentIds": [
+        "serika"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 173
+    },
+    {
+      "id": "furniture_173",
+      "name": "ゲーム開発部のソファー",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "椅子",
+      "width": 3,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アリス"
+      ],
+      "studentIds": [
+        "arisu"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 174
+    },
+    {
+      "id": "furniture_174",
+      "name": "サンシャイン・フラワー噴水",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アツコ（水着）"
+      ],
+      "studentIds": [
+        "atsuko-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 175
+    },
+    {
+      "id": "furniture_175",
+      "name": "クラシックソファ",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "椅子",
+      "width": 1,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ムツキ（ドレス）"
+      ],
+      "studentIds": [
+        "mutsuki-dress"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 176
+    },
+    {
+      "id": "furniture_176",
+      "name": "カウンターチェア・ゴールドブラック",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アカネ（バニーガール）"
+      ],
+      "studentIds": [
+        "akane-bunny"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 177
+    },
+    {
+      "id": "furniture_177",
+      "name": "カウンターチェア・ゴールドレッドワイン",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ネル（バニーガール）"
+      ],
+      "studentIds": [
+        "neru-bunny"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 178
+    },
+    {
+      "id": "furniture_178",
+      "name": "カウンターチェア・シルバーネオンブルー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アスナ（バニーガール）"
+      ],
+      "studentIds": [
+        "asuna-bunny"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 179
+    },
+    {
+      "id": "furniture_179",
+      "name": "カウンターチェア・ダークバイオレット",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カリン（バニーガール）"
+      ],
+      "studentIds": [
+        "karin-bunny"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 180
+    },
+    {
+      "id": "furniture_180",
+      "name": "カウンターチェア・ディープブルー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "トキ（バニーガール）"
+      ],
+      "studentIds": [
+        "toki-bunny"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 181
+    },
+    {
+      "id": "furniture_181",
+      "name": "カラーのシングルチェア",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アコ"
+      ],
+      "studentIds": [
+        "ako"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 182
+    },
+    {
+      "id": "furniture_182",
+      "name": "カラーの長椅子",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "フブキ"
+      ],
+      "studentIds": [
+        "fubuki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 183
+    },
+    {
+      "id": "furniture_183",
+      "name": "カラーの二段植木鉢",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マリー"
+      ],
+      "studentIds": [
+        "marie"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 184
+    },
+    {
+      "id": "furniture_184",
+      "name": "白いコーヒーテーブル",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "テーブル",
+      "width": 1,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ココナ"
+      ],
+      "studentIds": [
+        "kokona"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 185
+    },
+    {
+      "id": "furniture_185",
+      "name": "ガラスの窓",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "壁の装飾",
+      "width": 1,
+      "height": 10,
+      "rotatable": false,
+      "wallRequired": true,
+      "wallEdges": [
+        "top",
+        "right"
+      ],
+      "wallAlignedSideLength": 1,
+      "studentNames": [
+        "サオリ",
+        "ミサキ"
+      ],
+      "studentIds": [
+        "saori",
+        "misaki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 186
+    },
+    {
+      "id": "furniture_186",
+      "name": "白いシンプルソファー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒナタ"
+      ],
+      "studentIds": [
+        "hinata"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 187
+    },
+    {
+      "id": "furniture_187",
+      "name": "バレンタインの収納セット",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "クローゼット",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カズサ"
+      ],
+      "studentIds": [
+        "kazusa"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 188
+    },
+    {
+      "id": "furniture_188",
+      "name": "バレンタインのシングルチェア",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マリナ"
+      ],
+      "studentIds": [
+        "marina"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 189
+    },
+    {
+      "id": "furniture_189",
+      "name": "バレンタインのクッキーソファー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ワカモ"
+      ],
+      "studentIds": [
+        "wakamo"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 190
+    },
+    {
+      "id": "furniture_190",
+      "name": "折りたたみ式リゾートテーブル",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "テーブル",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ノノミ（水着）"
+      ],
+      "studentIds": [
+        "nonomi-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 191
+    },
+    {
+      "id": "furniture_191",
+      "name": "海へのお出かけセット",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "小物",
+      "width": 1,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "アヤネ（水着）"
+      ],
+      "studentIds": [
+        "ayane-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 192
+    },
+    {
+      "id": "furniture_192",
+      "name": "モンステラの白い植木鉢",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "小物",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ツクヨ"
+      ],
+      "studentIds": [
+        "tsukuyo"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 193
+    },
+    {
+      "id": "furniture_193",
+      "name": "波模様の座椅子",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "トモエ"
+      ],
+      "studentIds": [
+        "tomoe"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 194
+    },
+    {
+      "id": "furniture_194",
+      "name": "温泉カピバラのガチャガチャ",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "家電",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カエデ"
+      ],
+      "studentIds": [
+        "kaede"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 195
+    },
+    {
+      "id": "furniture_195",
+      "name": "スチール製の雑誌スタンド",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "小物",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "イロハ"
+      ],
+      "studentIds": [
+        "iroha"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 196
+    },
+    {
+      "id": "furniture_196",
+      "name": "お正月の座布団",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "カヨコ（正月）"
+      ],
+      "studentIds": [
+        "kayoko-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 197
+    },
+    {
+      "id": "furniture_197",
+      "name": "灯油ストーブと切り餅",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "家電",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "フィーナ"
+      ],
+      "studentIds": [
+        "fina"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 198
+    },
+    {
+      "id": "furniture_198",
+      "name": "お正月の和傘",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "小物",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミモリ"
+      ],
+      "studentIds": [
+        "mimori"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 199
+    },
+    {
+      "id": "furniture_199",
+      "name": "お正月のけん玉セットテーブル",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ムツキ（正月）"
+      ],
+      "studentIds": [
+        "mutsuki-newyear"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 200
+    },
+    {
+      "id": "furniture_200",
+      "name": "お正月の提灯",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミチル"
+      ],
+      "studentIds": [
+        "michiru"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 201
+    },
+    {
+      "id": "furniture_201",
+      "name": "ミリタリーチェア・グリーン",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミユ"
+      ],
+      "studentIds": [
+        "miyu"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 202
+    },
+    {
+      "id": "furniture_202",
+      "name": "ミリタリーチェア・イエロー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "サキ"
+      ],
+      "studentIds": [
+        "saki"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 203
+    },
+    {
+      "id": "furniture_203",
+      "name": "ミリタリーチェア・ピンク",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミヤコ"
+      ],
+      "studentIds": [
+        "miyako"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 204
+    },
+    {
+      "id": "furniture_204",
+      "name": "ミリタリーチェア・ブルー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 1,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "モエ"
+      ],
+      "studentIds": [
+        "moe"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 205
+    },
+    {
+      "id": "furniture_205",
+      "name": "原木のテラステーブル",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "テーブル",
+      "width": 3,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "レイサ",
+        "カスミ"
+      ],
+      "studentIds": [
+        "reisa",
+        "kasumi"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 206
+    },
+    {
+      "id": "furniture_206",
+      "name": "爽やかなフルーツバー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "テーブル",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シグレ"
+      ],
+      "studentIds": [
+        "shigure"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 207
+    },
+    {
+      "id": "furniture_207",
+      "name": "大運動会のマット・スカイブルー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "小物",
+      "width": 3,
+      "height": 4,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ユウカ（体操服）"
+      ],
+      "studentIds": [
+        "yuuka-gym"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 208
+    },
+    {
+      "id": "furniture_208",
+      "name": "大運動会のマット・ブルー",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "小物",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "コトリ（応援団）"
+      ],
+      "studentIds": [
+        "kotori-cheer"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 209
+    },
+    {
+      "id": "furniture_209",
+      "name": "デパートのデザイナーソファ",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ツバキ（ガイド）"
+      ],
+      "studentIds": [
+        "tsubaki-guide"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 210
+    },
+    {
+      "id": "furniture_210",
+      "name": "ビーチサンベッドとミニテーブル",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "椅子",
+      "width": 2,
+      "height": 2,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ミサキ（水着）"
+      ],
+      "studentIds": [
+        "misaki-swim"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 211
+    },
+    {
+      "id": "furniture_211",
+      "name": "百花繚乱専用ガンスタンド",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "クローゼット",
+      "width": 2,
+      "height": 1,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ナグサ"
+      ],
+      "studentIds": [
+        "nagusa"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 212
+    },
+    {
+      "id": "furniture_212",
+      "name": "自動出入口パターン1",
+      "rank": "中級",
+      "selectionBox": "blue",
+      "type": "壁の装飾",
+      "width": 1,
+      "height": 3,
+      "rotatable": false,
+      "wallRequired": true,
+      "wallEdges": [
+        "top",
+        "right"
+      ],
+      "wallAlignedSideLength": 1,
+      "studentNames": [
+        "ユズ（臨戦）"
+      ],
+      "studentIds": [
+        "yuzu-battle"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 213
+    },
+    {
+      "id": "furniture_213",
+      "name": "原木の収納ケース",
+      "rank": "初級",
+      "selectionBox": "white",
+      "type": "クローゼット",
+      "width": 2,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "ヒヨリ"
+      ],
+      "studentIds": [
+        "hiyori"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 214
+    },
+    {
+      "id": "furniture_214",
+      "name": "原木の大型テーブル",
+      "rank": "初級",
+      "selectionBox": "white",
+      "type": "テーブル",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "セナ"
+      ],
+      "studentIds": [
+        "sena"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 215
+    },
+    {
+      "id": "furniture_215",
+      "name": "図書委員会のお布団セット",
+      "rank": "上級",
+      "selectionBox": "orange",
+      "type": "小物",
+      "width": 3,
+      "height": 3,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "シミコ（マジカル）"
+      ],
+      "studentIds": [
+        "shimiko-magical"
+      ],
+      "unresolvedStudentNames": [],
+      "sourceLine": 216
+    }
+  ],
+  "dataQualityNotes": []
+}

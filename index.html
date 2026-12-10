@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25354a"><title>ホル式カフェデザイン</title>
+  <script>
+    // 表示モードを描画前に反映（ちらつき防止）。light / dark / auto を保存し、auto はOS設定に従う。
+    (function () {
+      var pref = "light";
+      try { pref = localStorage.getItem("ba-theme") || "light"; } catch (e) {}
+      var dark = pref === "dark" || (pref === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css?v=43">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="eyebrow">BLUE ARCHIVE 非公式ツール</span><h1>ホル式カフェデザイン</h1></div>
+  <nav class="tabs" aria-label="メインメニュー">
+    <button class="tab active" data-tab="input">入力</button>
+    <button class="tab" data-tab="output">結果</button>
+    <button class="tab" data-tab="settings">設定</button>
+  </nav>
+  <span id="data-status" class="status">データ読み込み中…</span>
+</header>
+<main class="main">
+<section id="tab-input" class="tab-panel active">
+  <div class="input-dashboard">
+    <section class="pane" id="pane-students">
+      <div class="pane-head"><h2>生徒</h2><span class="summary-note" id="student-count">0名選択中</span>
+        <div class="pane-tools"><input id="student-search" class="search-input" list="student-options" placeholder="生徒名で検索・追加"><datalist id="student-options"></datalist><button id="add-student" class="button button-primary button-small">追加</button></div></div>
+      <div class="pane-body"><div id="selected-students" class="student-list"></div></div>
+    </section>
+    <section class="pane" id="pane-furniture">
+      <div class="pane-head"><h2>家具</h2><span class="summary-note">所持数</span>
+        <div class="pane-tools"><input id="furniture-search" class="search-input" type="search" placeholder="家具名・対応生徒で検索"><select id="furniture-rank-filter" aria-label="家具ランク"><option value="all">全ランク</option><option>最上級</option><option>上級</option><option>中級</option><option>初級</option></select></div></div>
+      <div class="pane-body"><div id="furniture-inventory" class="tile-inventory furniture-tiles"></div></div>
+    </section>
+    <section class="pane" id="pane-gifts">
+      <div class="pane-head"><h2>贈り物</h2><span class="summary-note">所持数</span>
+        <div class="pane-tools"><input id="gift-search" class="search-input" type="search" placeholder="贈り物名で検索"><select id="gift-type-filter" aria-label="贈り物の種類"><option value="all">すべて</option><option value="normal">通常</option><option value="high">高級</option></select></div></div>
+      <div class="pane-body"><div id="gift-inventory" class="tile-inventory gift-tiles"></div></div>
+    </section>
+    <section class="pane" id="pane-other">
+      <div class="pane-head"><h2>その他</h2><span class="summary-note" id="save-state">入力は自動保存されます。</span></div>
+      <div class="pane-body other-body">
+        <div class="other-left">
+          <div class="other-block"><h3>贈り物選択ボックス</h3><div id="box-inventory" class="box-inventory"></div></div>
+          <div class="other-block"><h3>家具選択ボックス</h3><div id="cafe-box-inventory" class="cafe-box-inventory"></div></div>
+        </div>
+        <div class="other-right cafe-now">
+          <div class="cafe-now-head"><h3>現在のカフェ</h3>
+            <div class="mini-tabs" role="tablist"><button class="mini-tab active" data-store="0" role="tab">1号店</button><button class="mini-tab" data-store="1" role="tab">2号店</button></div>
+            <button id="cafe-now-undo" class="button button-quiet button-small" type="button" title="直前の操作を取り消し（最大5回）" disabled>↶ 戻る</button>
+            <button id="cafe-now-clear" class="button button-quiet button-small" type="button">クリア</button></div>
+          <div class="cafe-now-stage" id="cafe-now-stage" title="スクロールで拡大・縮小"><div id="cafe-now-board" class="cafe-now-board" aria-label="現在のカフェ（ドラッグで長方形を塗る）"></div></div>
+        </div>
+      </div>
+      <div class="pane-foot"><button id="clear-inputs" class="button button-quiet button-small">入力をリセット</button><button id="run-optimization" class="button button-primary">計算開始</button></div>
+    </section>
+  </div>
+</section>
+
+<section id="tab-output" class="tab-panel">
+  <div class="page-heading"><div><h2>計算結果</h2><p>贈り物配分とカフェ家具配置の結果を確認できます。</p></div></div>
+  <details class="section result-area" open><summary><span>贈り物の配分結果</span></summary><div class="section-body"><div class="result-actions"><button id="recalculate" class="button button-primary">贈り物を再計算</button></div><div id="results" class="results empty-state">まだ計算結果がありません。入力タブで条件を設定して計算してください。</div></div></details>
+  <details class="section result-area" open><summary><span>カフェ家具配置の結果</span></summary><div class="section-body">
+    <div class="input-footer cafe-run-row"><span id="cafe-save-state" class="save-state">カフェ設定はこのブラウザに自動保存されます。</span><div class="cafe-actions"><button id="cancel-cafe-optimization" class="button button-quiet" type="button" hidden>探索を中止</button><button id="run-cafe-optimization" class="button button-primary button-large">家具配置の再計算</button></div></div>
+    <div id="cafe-boards-top" class="cafe-boards-top"><p class="note">まだ配置結果がありません。上の「家具配置の再計算」を押すと、1号店・2号店の配置マップがここに表示されます。</p></div>
+    <div id="cafe-progress" class="cafe-progress" aria-live="polite">まだ最適化を実行していません。</div><div id="cafe-result" class="cafe-result"></div>
+    <details class="section cafe-saved-section" open><summary><span>保存した配置・比較</span><span class="summary-note">最大5件を保存／3件まで比較</span></summary><div class="section-body" id="cafe-saved-layouts"><p class="note">保存した配置はありません。</p></div></details>
+  </div></details>
+</section>
+<section id="tab-settings" class="tab-panel">
+  <div class="page-heading"><div><h2>設定</h2><p>計算に関する設定を変更できます。変更は自動保存されます。</p></div></div>
+  <div class="section settings-section gift-mode-picker">
+        <h3>贈り物の計算モード</h3>
+          <div class="mode-grid">
+          <label class="mode-option"><input type="radio" name="mode" value="exp" checked><span><strong>EXP最大化</strong><small>獲得EXP合計を最大化</small></span></label>
+          <label class="mode-option"><input type="radio" name="mode" value="goal"><span><strong>目標達成最優先</strong><small>達成人数→進捗率を優先</small></span></label>
+          <label class="mode-option"><input type="radio" name="mode" value="save"><span><strong>資源節約</strong><small>達成・進捗＋資源の将来価値</small></span></label>
+          </div>
+          <p class="note">モード2・3は複数開始点の貪欲法による近似計算です。</p>
+  </div>
+  <div class="section settings-section cafe-conditions">
+    <h3>カフェ条件</h3>
+      <div class="cafe-touch-grid">
+        <label class="field"><span>1回目更新のタッチ回数</span><select id="cafe-touch-1"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label class="field"><span>2回目更新のタッチ回数</span><select id="cafe-touch-2"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label class="field"><span>探索回数</span><input id="cafe-iterations" type="number" min="1" max="5000" step="1" value="100"></label>
+        <label class="field"><span>抽選試行回数</span><input id="cafe-samples" type="number" min="100" max="100000" step="100" value="500"></label>
+        <label class="field"><span>配置の乱数の種（空欄＝毎回変更）</span><input id="cafe-layout-seed" type="number" min="0" max="4294967295" step="1" placeholder="空欄"></label>
+      </div><p class="note">訪問ポイントは、家具なし＝1、家具n個（同じ生徒に対応する家具の店舗内合計・上限4個）で 1＋9×(n＋1) として計算します（実測データへの当てはめ）。探索は近似法です。</p>
+  </div>
+  <div class="section settings-section theme-picker">
+    <h3>表示</h3>
+    <div class="mode-grid">
+      <label class="mode-option"><input type="radio" name="theme" value="light" checked><span><strong>ライト</strong><small>明るい配色</small></span></label>
+      <label class="mode-option"><input type="radio" name="theme" value="dark"><span><strong>ダーク</strong><small>暗い配色</small></span></label>
+      <label class="mode-option"><input type="radio" name="theme" value="auto"><span><strong>端末に合わせる</strong><small>OSの設定に従う</small></span></label>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="./app.js?v=43"></script>
+</body></html>

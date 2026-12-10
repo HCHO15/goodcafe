@@ -1,0 +1,10 @@
+{
+  "name": "horu-cafe-design",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node gift_optimizer_test.mjs && node cafe_test.mjs",
+    "test:cafe": "node cafe_test.mjs",
+    "bump": "node bump_version.mjs"
+  }
+}
