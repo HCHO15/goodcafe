@@ -12,7 +12,7 @@
       document.documentElement.dataset.theme = dark ? "dark" : "light";
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=44">
+  <link rel="stylesheet" href="./style.css?v=45">
 </head>
 <body>
 <header class="topbar">
@@ -22,7 +22,7 @@
     <button class="tab" data-tab="output">結果</button>
     <button class="tab" data-tab="settings">設定</button>
   </nav>
-  <span id="data-status" class="status">データ読み込み中…</span>
+  <button id="help-open" class="help-button" type="button" aria-label="使い方" title="使い方">？</button><span id="data-status" class="status">データ読み込み中…</span>
 </header>
 <main class="main">
 <section id="tab-input" class="tab-panel active">
@@ -73,7 +73,7 @@
   </div></details>
 </section>
 <section id="tab-settings" class="tab-panel">
-  <div class="page-heading"><div><h2>設定</h2><p>計算に関する設定を変更できます。変更は自動保存されます。</p></div></div>
+  <div class="page-heading"><div><h2>設定</h2></div></div>
   <div class="section settings-section gift-mode-picker">
         <h3>贈り物の計算モード</h3>
           <div class="mode-grid">
@@ -81,7 +81,7 @@
           <label class="mode-option"><input type="radio" name="mode" value="goal"><span><strong>目標達成最優先</strong><small>達成人数→進捗率を優先</small></span></label>
           <label class="mode-option"><input type="radio" name="mode" value="save"><span><strong>資源節約</strong><small>達成・進捗＋資源の将来価値</small></span></label>
           </div>
-          <p class="note">モード2・3は複数開始点の貪欲法による近似計算です。</p>
+          
   </div>
   <div class="section settings-section cafe-conditions">
     <h3>カフェ条件</h3>
@@ -91,17 +91,43 @@
         <label class="field"><span>探索回数</span><input id="cafe-iterations" type="number" min="1" max="5000" step="1" value="100"></label>
         <label class="field"><span>抽選試行回数</span><input id="cafe-samples" type="number" min="100" max="100000" step="100" value="500"></label>
         <label class="field"><span>配置の乱数の種（空欄＝毎回変更）</span><input id="cafe-layout-seed" type="number" min="0" max="4294967295" step="1" placeholder="空欄"></label>
-      </div><p class="note">訪問ポイントは、家具なし＝1、家具n個（同じ生徒に対応する家具の店舗内合計・上限4個）で 1＋9×(n＋1) として計算します（実測データへの当てはめ）。探索は近似法です。</p>
+      </div>
   </div>
   <div class="section settings-section theme-picker">
     <h3>表示</h3>
     <div class="mode-grid">
-      <label class="mode-option"><input type="radio" name="theme" value="light" checked><span><strong>ライト</strong><small>明るい配色</small></span></label>
-      <label class="mode-option"><input type="radio" name="theme" value="dark"><span><strong>ダーク</strong><small>暗い配色</small></span></label>
-      <label class="mode-option"><input type="radio" name="theme" value="auto"><span><strong>端末に合わせる</strong><small>OSの設定に従う</small></span></label>
+      <label class="mode-option"><input type="radio" name="theme" value="light" checked><span><strong>ライト</strong></span></label>
+      <label class="mode-option"><input type="radio" name="theme" value="dark"><span><strong>ダーク</strong></span></label>
+      <label class="mode-option"><input type="radio" name="theme" value="auto"><span><strong>端末に合わせる</strong></span></label>
     </div>
   </div>
 </section>
 </main>
-<script type="module" src="./app.js?v=44"></script>
+<script type="module" src="./app.js?v=45"></script>
+
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+  <div class="help-head"><h2 id="help-title">使い方</h2><button type="button" class="help-close" id="help-close" aria-label="閉じる">×</button></div>
+  <div class="help-body">
+    <h3>入力タブ</h3>
+    <ul>
+      <li><b>生徒</b>：検索して「追加」するか、生徒タイルをクリックで育成対象を選びます。現在Lv・途中EXP・目標Lvを入力します。</li>
+      <li><b>家具／贈り物</b>：タイルの数字欄に所持数を入力します。育成対象に対応する家具・贈り物は色付きで表示されます。検索とランク・種類の絞り込みが使えます。</li>
+      <li><b>その他</b>：贈り物・家具の選択ボックスの所持数を入力します。「現在のカフェ」は盤面をドラッグして色を塗るメモ欄です（スクロールで拡大縮小、↶で取り消し）。</li>
+      <li>入力は自動保存されます。「入力をリセット」で消去、「計算開始」で結果タブに移ります。</li>
+    </ul>
+    <h3>結果タブ</h3>
+    <ul>
+      <li><b>贈り物の配分結果</b>：全体の結果と生徒別の結果（折りたたみ）を表示します。「贈り物を再計算」で再実行します。</li>
+      <li><b>カフェ家具配置の結果</b>：「家具配置の再計算」を押すと、1号店・2号店の配置図が出ます。再計算のたびに配置は変わります。「探索を中止」で途中停止できます。</li>
+      <li>「画像に出力」で配置図をPNG保存、「この配置を保存」でブラウザに保存（最大5件、3件まで比較）できます。</li>
+      <li>配置図の色は隣り合う家具を見分けるためのものです。家具にカーソルを合わせると名前と位置が出ます。「空」のマスは生徒が出現する空きマスです。</li>
+    </ul>
+    <h3>設定タブ</h3>
+    <ul>
+      <li><b>贈り物の計算モード</b>：EXP最大化／目標達成最優先／資源節約から選びます。</li>
+      <li><b>カフェ条件</b>：更新ごとのタッチ回数、探索回数、抽選試行回数を変更できます。「配置の乱数の種」は空欄なら毎回変わり、数値を入れると同じ配置を再現できます。</li>
+      <li><b>表示</b>：ライト／ダーク／端末に合わせる を選びます。</li>
+    </ul>
+  </div>
+</dialog>
 </body></html>

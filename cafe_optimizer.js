@@ -1,5 +1,5 @@
-import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=44';
-import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=44';
+import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=45';
+import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=45';
 
 // 画面に出るエラーで、実際に動いているコードの版を確認できるようにする
 const OPTIMIZER_VERSION = 'v13-gap-bottom';
@@ -62,7 +62,7 @@ function furnitureArea(item) {
 
 function newGrid() {
   const grid = Array.from({ length: CAFE_GRID_SIZE }, () => Array(CAFE_GRID_SIZE).fill(false));
-  grid.freeInterior = (CAFE_GRID_SIZE - 2) * (CAFE_GRID_SIZE - 2);
+  grid.freeInterior = (CAFE_GRID_SIZE - 1) * (CAFE_GRID_SIZE - 1);
   return grid;
 }
 
@@ -213,12 +213,13 @@ function dimensions(item, rotation, wallEdge) {
     : { width: item.width, height: item.height };
 }
 
-// 壁際を除く空きマスの数。ポップアップ用の6マスを必ず残すため、grid.freeInterior で管理する。
+// 上辺・右辺を除く空きマスの数。ポップアップ用の6マスを必ず残すため、grid.freeInterior で管理する。
 function interiorCells(x, y, width, height) {
+  // ポップアップ用に使える（＝置けない）マス：上辺と右辺を除く全マス
   let n = 0;
   for (let yy = y; yy < y + height; yy++) {
     for (let xx = x; xx < x + width; xx++) {
-      if (xx >= 1 && yy >= 1 && xx <= CAFE_GRID_SIZE - 2 && yy <= CAFE_GRID_SIZE - 2) n++;
+      if (xx >= 0 && yy >= 1 && xx <= CAFE_GRID_SIZE - 2 && yy <= CAFE_GRID_SIZE - 1) n++;
     }
   }
   return n;
@@ -417,10 +418,12 @@ function gapStats(grid) {
   let components = 0;
   let free = 0;
   let outsideBottom = 0;
+  let outsideBottom2 = 0;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     if (grid[y][x]) continue;
     free++;
     if (y < N - GAP_BOTTOM_ROWS) outsideBottom++;
+    if (y < N - 2) outsideBottom2++;
     if (seen[y][x]) continue;
     components++;
     const stack = [[x, y]];
@@ -434,7 +437,7 @@ function gapStats(grid) {
       }
     }
   }
-  return { free, islands: Math.max(0, components - 1), outsideBottom };
+  return { free, islands: Math.max(0, components - 1), outsideBottom, outsideBottom2 };
 }
 
 function rectOf(placement, item) {
@@ -590,7 +593,7 @@ function tidyMetrics(layout, furnitureById) {
     gapIslands: gaps.islands,
     gapOutsideBottom: gaps.outsideBottom,
     // 空きマスは「つながっている」「下4行に集まる」を強く評価する。
-    score: weightedScore - gaps.islands * 25 - gaps.outsideBottom * 2.5 + visual * 0.05
+    score: weightedScore - gaps.islands * 25 - gaps.outsideBottom * 2.5 - gaps.outsideBottom2 * 1.5 + visual * 0.05
   };
 }
 
@@ -709,7 +712,7 @@ function finalizeLayout(best, { furnitureById, furnitureData, surrogate, populat
 }
 
 /**
- * ポップアップ用の空きマス6個を、家具を置いた後の盤面から選ぶ（壁際は不可）。
+ * ポップアップ用の空きマス6個を、家具を置いた後の盤面から選ぶ（上辺・右辺は不可）。
  * 家具配置が変われば空きマスも変わる。まず空いている3×2／2×3の塊を探し、
  * 壁・家具に接する数が多い場所（隙間を使う）を優先する。塊が無ければ空きマスを個別に選ぶ。
  * 空きマスが6個に満たなければ空配列を返す（その配置は検証で不採用になる）。
@@ -717,7 +720,7 @@ function finalizeLayout(best, { furnitureById, furnitureData, surrogate, populat
 function choosePopupCells(grid) {
   const N = CAFE_GRID_SIZE;
   const bottomStart = N - GAP_BOTTOM_ROWS;
-  const free = (x, y) => x >= 1 && y >= 1 && x <= N - 2 && y <= N - 2 && !grid[y][x];
+  const free = (x, y) => x >= 0 && y >= 1 && x <= N - 2 && y <= N - 1 && !grid[y][x];
   const blocked = (x, y) => x < 0 || y < 0 || x >= N || y >= N || Boolean(grid[y][x]);
   const touching = (cells) => {
     const own = new Set(cells.map(c => `${c.x},${c.y}`));
@@ -728,10 +731,10 @@ function choosePopupCells(grid) {
     return n;
   };
   // 下4行にあるほど高評価、次いで壁・家具に接している（隙間を使う）ほど高評価。
-  const score = cells => cells.filter(c => c.y >= bottomStart).length * 4 + touching(cells);
+  const score = cells => cells.reduce((sum, c) => sum + (c.y >= N - 2 ? 6 : c.y >= bottomStart ? 3 : 0), 0) + touching(cells);
   let best = null;
   for (const [w, h] of [[3, 2], [2, 3]]) {
-    for (let y = 1; y + h <= N - 1; y++) for (let x = 1; x + w <= N - 1; x++) {
+    for (let y = 1; y + h <= N; y++) for (let x = 0; x + w <= N - 1; x++) {
       const cells = [];
       for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) cells.push({ x: xx, y: yy });
       if (!cells.every(c => free(c.x, c.y))) continue;
@@ -742,7 +745,7 @@ function choosePopupCells(grid) {
   if (best) return best.cells;
   // 塊が無いときは、つながった6マスを空きマスから育てて選ぶ。
   let bestGrown = null;
-  for (let y = 1; y <= N - 2; y++) for (let x = 1; x <= N - 2; x++) {
+  for (let y = 1; y <= N - 1; y++) for (let x = 0; x <= N - 2; x++) {
     if (!free(x, y)) continue;
     const cells = [{ x, y }];
     const has = new Set([`${x},${y}`]);
@@ -765,7 +768,7 @@ function choosePopupCells(grid) {
   }
   if (bestGrown) return bestGrown.cells;
   const cells = [];
-  for (let y = 1; y <= N - 2; y++) for (let x = 1; x <= N - 2; x++) if (free(x, y)) cells.push({ x, y });
+  for (let y = 1; y <= N - 1; y++) for (let x = 0; x <= N - 2; x++) if (free(x, y)) cells.push({ x, y });
   return cells.length >= 6 ? cells.sort((a, b) => score([b]) - score([a])).slice(0, 6) : [];
 }
 

@@ -352,3 +352,15 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .fold>summary::before{content:"▸";display:inline-block;margin-right:6px}
 .fold[open]>summary::before{content:"▾"}
 .fold-body{max-height:min(40vh,320px);overflow:auto;padding:0 12px 12px}
+
+/* 使い方ボタンとダイアログ（テーマ変数に追従） */
+.help-button{width:28px;height:28px;border-radius:50%;border:0;background:#ffffff26;color:#d7e5f2;font-weight:700;cursor:pointer;flex:none}
+.help-button:hover{background:#ffffff3d}
+.help-dialog{width:min(560px,92vw);max-height:84vh;padding:0;border:1px solid var(--k60);border-radius:12px;background:var(--k5);color:var(--k1);box-shadow:0 12px 40px #0006}
+.help-dialog::backdrop{background:#0008}
+.help-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--k11);position:sticky;top:0;background:var(--k5)}
+.help-head h2{margin:0;font-size:16px}
+.help-close{border:0;background:var(--k9);color:var(--k10);width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer}
+.help-body{padding:4px 18px 16px;overflow:auto;max-height:calc(84vh - 56px);font-size:13px;line-height:1.7}
+.help-body h3{font-size:14px;margin:14px 0 4px}
+.help-body ul{margin:0;padding-left:18px}

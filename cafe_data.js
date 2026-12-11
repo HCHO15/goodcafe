@@ -131,8 +131,8 @@ export function validateCafeLayout({ furniture, placements, popupEmptyCells = []
     if (!inBounds(x, y, 1, 1, gridSize)) { errors.push(`ポップアップ空きマス ${key} が盤面外です。`); continue; }
     if (popupSeen.has(key)) errors.push(`ポップアップ空きマス ${key} が重複しています。`);
     popupSeen.add(key);
-    if (x === 0 || y === 0 || x === gridSize - 1 || y === gridSize - 1) {
-      errors.push(`ポップアップ空きマス ${key} は壁際に配置できません。`);
+    if (y === 0 || x === gridSize - 1) {
+      errors.push(`ポップアップ空きマス ${key} は壁際（上辺・右辺）に配置できません。`);
     }
     if (occupied.has(key)) errors.push(`ポップアップ空きマス ${key} に家具（${occupied.get(key)}）が配置されています。`);
   }

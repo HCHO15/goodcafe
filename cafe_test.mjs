@@ -87,7 +87,7 @@ assert.equal(reversedRight.valid, true, reversedRight.errors.join('\n'));
 
 const popupOnWall = validateCafeLayout({
   furniture: [], placements: [],
-  popupEmptyCells: [{x:0,y:1},{x:2,y:2},{x:3,y:2},{x:4,y:2},{x:5,y:2},{x:6,y:2}]
+  popupEmptyCells: [{x:19,y:1},{x:2,y:2},{x:3,y:2},{x:4,y:2},{x:5,y:2},{x:6,y:2}]
 });
 assert.equal(popupOnWall.valid, false);
 assert.ok(popupOnWall.errors.some(e => e.includes('壁際')));
@@ -537,6 +537,6 @@ console.log('All cafe optimizer tests passed.');
     assert.equal(m.gapIslands, 0, '空きマスに離れ島がない');
     assert.equal(m.gapOutsideBottom, 0, '空きマスは下4行に集まる');
     assert.equal(store.popupEmptyCells.length, 6);
-    assert.ok(store.popupEmptyCells.every(c => c.y >= 16), 'ポップアップ用6マスは下4行');
+    assert.ok(store.popupEmptyCells.every(c => c.y >= 18 && c.x <= 18), 'ポップアップ用6マスは最下段か下から2段目（右端を除く）');
   }
 }

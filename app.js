@@ -1,5 +1,5 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=44";
-import { buildCafeData } from "./cafe_data.js?v=44";
+import { optimizeGifts } from "./gift_optimizer.js?v=45";
+import { buildCafeData } from "./cafe_data.js?v=45";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -441,11 +441,9 @@ function renderCafeResult(best, mode = getCafeMode(), progress = null, targetIds
   const metricValue = isLegacyVisits ? `${Number(best.targetVisitWeight || 0).toFixed(3)} 回` : `${Number(best.targetExpectedDailyExp ?? 0).toFixed(1)} EXP`;
   const studentRows = best.estimate.students.filter(s => targetIds.includes(s.studentId)).map(s => `<tr><td>${escapeHtml(s.studentName)}</td><td>${(s.store1Probability*100).toFixed(2)}%</td><td>${(s.store2Probability*100).toFixed(2)}%</td><td>${(s.totalVisitProbability*100).toFixed(2)}%</td></tr>`).join("");
   const boxNames = {white:"白",blue:"青",orange:"橙",purple:"紫"};
-  const boxText = Object.entries(best.selectionBoxesUsed).map(([id,count]) => `${boxNames[id]}：${count}個`).join("／");
   const progressText = progress
     ? `${progress.iteration.toLocaleString("ja-JP")} / ${progress.iterations.toLocaleString("ja-JP")}回`
     : `${(best.iterations ?? best.iteration ?? 0).toLocaleString("ja-JP")}回（局所改善 ${Number(best.refinementEvaluations || 0).toLocaleString("ja-JP")}候補）`;
-  const noteText = best.note || "探索途中で見つかった暫定最良配置です。探索は大域最適解を保証しません。";
   const placedUnits = best.placedUnits ?? (best.store1.placements.length + best.store2.placements.length);
   const unplaced = best.unplacedUnits || [];
   const unplacedRows = unplaced.map(unit => {
@@ -465,23 +463,9 @@ function renderCafeResult(best, mode = getCafeMode(), progress = null, targetIds
   $("#cafe-result").innerHTML = `
     <div class="cafe-result-actions"><button type="button" class="button button-secondary" id="export-cafe-image" ${progress ? "disabled" : ""}>画像に出力</button><button type="button" class="button button-secondary" id="save-cafe-layout" ${progress ? "disabled" : ""}>この配置を保存</button></div>
     <div class="cafe-result-summary"><div><span>${metricTitle}</span><strong>${metricValue}</strong></div><div><span>全生徒の1日期待EXP</span><strong>${best.totalExpectedDailyExp.toFixed(1)} EXP</strong></div><div><span>${progress ? "探索進行" : "探索"}</span><strong>${progressText}</strong></div></div>
-    <p class="note">${escapeHtml(noteText)} 抽選試行：${best.sampleCount.toLocaleString("ja-JP")}回　配置の乱数の種：${best.layoutSeed ?? "-"}（設定タブに入力すると同じ配置を再現できます）</p>
-    ${layoutQualityLine(best)}
     <div class="cafe-usage-summary"><div><span>評価対象</span><strong>${best.requestedUnits ?? (placedUnits + unplaced.length)}個</strong></div><div><span>配置済み</span><strong>${placedUnits}個</strong></div><div><span>未配置</span><strong>${unplaced.length}個</strong></div><div><span>選択ボックス使用</span><strong>${boxUsedTotal}個</strong></div></div>
     ${unplacedPanel}
-    <details class="fold"><summary>育成対象の訪問確率（1更新あたり）</summary><div class="fold-body table-wrap"><table><thead><tr><th>生徒</th><th>1号店</th><th>2号店</th><th>合計</th></tr></thead><tbody>${studentRows}</tbody></table></div></details>
-    <p class="note">家具選択ボックス使用数：${boxText || "0個"}。配置色は隣接家具を見分けるための表示で、家具の属性を示すものではありません。</p>`;
-}
-
-function layoutQualityLine(best) {
-  const m = best.layoutMetrics;
-  if (!m) return "";
-  const pairs = m.store1.alignedPairs + m.store2.alignedPairs;
-  const skew = m.store1.misalignedPairs + m.store2.misalignedPairs;
-  const other = best.nonTarget
-    ? `／育成対象以外の生徒の訪問確率：合計 ${best.nonTarget.totalVisitProbability.toFixed(2)}人分（1更新あたり、2店舗で計10人中）・最大 ${(best.nonTarget.maxVisitProbability * 100).toFixed(1)}%（${escapeHtml(best.nonTarget.maxStudentName)}）`
-    : "";
-  return `<p class="note">空きマス（ポップアップ用6マスを除く）：1号店 ${m.store1.emptyCells}／2号店 ${m.store2.emptyCells}${m.fillAdded ? `（効果の変わらない余り家具を${m.fillAdded}個追加）` : ""}／同じ家具が向きを揃えて隣り合う組：${pairs}（ずれた接し方：${skew}）／空きマスの離れ島：1号店 ${m.store1.gapIslands ?? 0}・2号店 ${m.store2.gapIslands ?? 0}／下4行の外にある空きマス：1号店 ${m.store1.gapOutsideBottom ?? 0}・2号店 ${m.store2.gapOutsideBottom ?? 0}${other}</p>`;
+    <details class="fold"><summary>育成対象の訪問確率（1更新あたり）</summary><div class="fold-body table-wrap"><table><thead><tr><th>生徒</th><th>1号店</th><th>2号店</th><th>合計</th></tr></thead><tbody>${studentRows}</tbody></table></div></details>`;
 }
 
 function loadCafeLayouts() {
@@ -643,7 +627,7 @@ function runCafeOptimization() {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=44", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=45", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -1008,3 +992,11 @@ loadData().catch((err) => {
   media?.addEventListener?.("change", () => { if (read() === "auto") apply("auto"); });
   apply(read());
 })();
+
+// 使い方ダイアログ
+{
+  const dialog = $("#help-dialog");
+  $("#help-open").addEventListener("click", () => dialog.showModal());
+  $("#help-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+}
