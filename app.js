@@ -1,5 +1,5 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=48";
-import { buildCafeData } from "./cafe_data.js?v=48";
+import { optimizeGifts } from "./gift_optimizer.js?v=49";
+import { buildCafeData } from "./cafe_data.js?v=49";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -663,7 +663,7 @@ function runCafeOptimization() {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=48", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=49", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -1236,7 +1236,13 @@ cafeNowApi = (() => {
 
   // --- ホイールで拡大縮小（カーソル位置を中心に） ---
   const fitSize = () => Math.max(40, Math.floor(Math.min(stage.clientWidth, stage.clientHeight)) - 2);
-  const applySize = () => { const px = Math.round(fitSize() * zoom); board.style.width = board.style.height = px + "px"; renderSelBar(); };
+  const applySize = () => {
+    const px = Math.round(fitSize() * zoom);
+    board.style.width = board.style.height = px + "px";
+    // 拡大中は盤面の四方に余白を足し、盤面のどの位置でも画面中央まで寄せられるようにする（上辺・下辺・左右の端でも同じ操作感）。
+    board.style.margin = zoom > 1 ? `${Math.round(stage.clientHeight / 2)}px ${Math.round(stage.clientWidth / 2)}px` : "";
+    renderSelBar();
+  };
   stage.addEventListener("wheel", e => {
     if (!window.matchMedia("(min-width: 721px)").matches) return;
     e.preventDefault();
