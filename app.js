@@ -1,5 +1,5 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=47";
-import { buildCafeData } from "./cafe_data.js?v=47";
+import { optimizeGifts } from "./gift_optimizer.js?v=48";
+import { buildCafeData } from "./cafe_data.js?v=48";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -82,7 +82,8 @@ function renderStudentList() {
   const root = $("#selected-students");
   const query = $("#student-search").value.trim().toLocaleLowerCase("ja");
   const selectedByName = new Map(selectedStudents.map((s, i) => [s.studentName, { ...s, index:i }]));
-  const students = sortStudentsByKana(giftData.students).filter(s => s.studentName.toLocaleLowerCase("ja").includes(query));
+  const selectedOnly = $("#student-selected-only").getAttribute("aria-pressed") === "true";
+  const students = sortStudentsByKana(giftData.students).filter(s => s.studentName.toLocaleLowerCase("ja").includes(query) && (!selectedOnly || selectedByName.has(s.studentName)));
   $("#student-count").textContent = `${selectedStudents.length}名選択中`;
   root.className = "student-list student-tiles";
   root.innerHTML = students.map(student => {
@@ -97,7 +98,7 @@ function renderStudentList() {
         <label class="f-tgt" title="目標の絆"><i>目</i><select data-field="targetLevel" aria-label="目標の絆">${levelOptions(selected.targetLevel)}</select></label>
       </div>` : ""}</div>
     </article>`;
-  }).join("") || `<div class="empty-state">該当する生徒がいません。</div>`;
+  }).join("") || `<div class="empty-state">${selectedOnly ? "選択中の生徒がいません。" : "該当する生徒がいません。"}</div>`;
   const toggleStudent = tile => {
     const name = tile.dataset.studentName;
     const index = selectedStudents.findIndex(s => s.studentName === name);
@@ -229,14 +230,29 @@ function restoreCafeInputs() {
   renderCafeBoxInventory();
 }
 
-/** 家具名の並び：数字始まり → 英字始まり → 五十音（読みは furniture_data.json の reading、無ければ名前）。 */
+/** 家具の並び（五十音順）：数字始まり → 英字始まり → 五十音（読みは furniture_data.json の reading、無ければ名前）。 */
 const furnitureSortKey = item => {
   const text = (item.reading || item.name).normalize("NFKC");
   const first = text[0] || "";
   return { group: /[0-9]/.test(first) ? 0 : /[A-Za-z]/.test(first) ? 1 : 2, text };
 };
+/** ゲーム内名前順：数字 → 英字 → 頭文字がかな（五十音）→ 頭文字が漢字（頭文字の音読みの五十音）。 */
+const gameNameSortKey = item => {
+  const name = item.name.normalize("NFKC");
+  const first = name[0] || "";
+  if (/[0-9]/.test(first)) return { group: 0, key: name, text: name };
+  if (/[A-Za-z]/.test(first)) return { group: 1, key: name, text: name };
+  if (/[぀-ヿ]/.test(first)) return { group: 2, key: name, text: name };
+  const on = furnitureData.kanjiOnReadings?.[first] ?? item.reading ?? name;
+  return { group: 3, key: on, text: item.reading || name };
+};
 const furnitureCollator = new Intl.Collator("ja", { numeric: true, sensitivity: "base" });
-function sortFurniture(list) {
+function sortFurniture(list, mode = "kana") {
+  if (mode === "game") {
+    return list.map(item => ({ item, k: gameNameSortKey(item) }))
+      .sort((a, b) => a.k.group - b.k.group || furnitureCollator.compare(a.k.key, b.k.key) || furnitureCollator.compare(a.k.text, b.k.text))
+      .map(x => x.item);
+  }
   return list.map(item => ({ item, key: furnitureSortKey(item) }))
     .sort((a, b) => a.key.group - b.key.group || furnitureCollator.compare(a.key.text, b.key.text))
     .map(x => x.item);
@@ -256,14 +272,14 @@ function renderFurnitureInventory() {
   const targetIds = new Set(selectedStudents.map(s => giftData.students.find(st => st.studentName === s.studentName)?.sourceVariantId).filter(Boolean));
   const isTarget = item => (item.studentIds || []).some(id => targetIds.has(id));
   const type = $("#furniture-type-filter").value;
-  const items = sortFurniture(furnitureData.furniture).filter(item =>
+  const items = sortFurniture(furnitureData.furniture, $("#furniture-sort").value).filter(item =>
     (rank === "all" || item.rank === rank) &&
     (type === "all" || item.type === type) &&
     `${item.name} ${(item.studentNames || []).join(" ")}`.toLocaleLowerCase("ja").includes(query)
   );
   $("#furniture-inventory").innerHTML = items.map(item => `
     <article class="inventory-tile furniture-tile ${Number(saved.ownedCounts?.[item.id] || 0) > 0 ? "has-count" : ""} ${isTarget(item) ? "is-target" : ""}"${isTarget(item) ? ' title="育成対象の生徒に対応"' : ""}>
-      <img src="./images/furniture/${encodeURIComponent(item.name)}.png" alt="" loading="lazy" onerror="this.classList.add('image-missing')">
+      <img src="./images/furniture/${encodeURIComponent(item.name)}.png" data-students="${escapeHtml((item.studentNames || []).join("|"))}" alt="" loading="lazy" onerror="this.classList.add('image-missing')">
       <div class="tile-text"><div class="inventory-tile-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
       <small title="${escapeHtml((item.studentNames || []).join("・"))}">${escapeHtml(item.rank)}・${item.width}×${item.height}${item.wallRequired ? "・壁" : ""}${item.studentNames?.length ? "・" + escapeHtml(item.studentNames.join("・")) : ""}</small></div>
       <label><input type="number" min="0" step="1" inputmode="numeric" data-furniture-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.name)}の所持数" value="${Number(saved.ownedCounts?.[item.id] || 0)}"></label>
@@ -647,7 +663,7 @@ function runCafeOptimization() {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=47", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=48", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -848,6 +864,7 @@ $("#gift-type-filter").addEventListener("change", renderGiftInventory);
 $("#furniture-search").addEventListener("input", renderFurnitureInventory);
 $("#furniture-rank-filter").addEventListener("change", renderFurnitureInventory);
 $("#furniture-type-filter").addEventListener("change", renderFurnitureInventory);
+$("#furniture-sort").addEventListener("change", renderFurnitureInventory);
 $("#run-cafe-optimization").addEventListener("click", runCafeOptimization);
 $("#cancel-cafe-optimization").addEventListener("click", cancelCafeOptimization);
 $("#cafe-result").addEventListener("click", event => {
@@ -886,7 +903,7 @@ cafeNowApi = (() => {
   const stage = $("#cafe-now-stage"), undoBtn = $("#cafe-now-undo");
   const dialog = $("#cafe-now-dialog");
   let store = 0, colorIdx = 0, nextId = 1, zoom = 1;
-  let selectedId = null, moveMode = false, drag = null;
+  let selectedId = null, drag = null;
   let objs = [[], []];
   const history = [[], []];
   const clone = list => list.map(o => ({ ...o, students: [...o.students] }));
@@ -914,22 +931,12 @@ cafeNowApi = (() => {
   const objLayer = document.createElement("div");
   objLayer.className = "cn-layer";
   board.appendChild(objLayer);
-  // 選択したオブジェクトの周りに出す丸いオプション（最前面）
+  // 選択したオブジェクトの上に、対象の生徒名を出す（操作はしない表示）
   const pop = document.createElement("div");
   pop.className = "cn-pop";
   pop.hidden = true;
-  pop.innerHTML = `<span class="cn-pop-names"></span>
-    <button type="button" class="cn-pop-btn" data-act="targets" aria-label="対象選択">対象<br>選択</button>
-    <button type="button" class="cn-pop-btn" data-act="move" aria-label="移動">移動</button>
-    <button type="button" class="cn-pop-btn" data-act="delete" aria-label="削除">削除</button>`;
+  pop.innerHTML = `<span class="cn-pop-names"></span>`;
   board.appendChild(pop);
-  pop.addEventListener("pointerdown", e => e.stopPropagation());
-  pop.addEventListener("click", e => {
-    const act = e.target.closest("[data-act]")?.dataset.act;
-    if (act === "targets") openDialog();
-    else if (act === "move") { moveMode = !moveMode; draw(); }
-    else if (act === "delete") deleteSelected();
-  });
 
   const studentName = id => giftData?.students.find(s => s.sourceVariantId === id)?.studentName || id;
   const occupiedBy = (ignoreId) => {
@@ -981,7 +988,7 @@ cafeNowApi = (() => {
     objLayer.innerHTML = "";
     for (const o of list()) {
       const el = document.createElement("div");
-      el.className = "cn-obj" + (o.id === selectedId ? " is-selected" : "") + (o.id === selectedId && moveMode ? " is-moving" : "");
+      el.className = "cn-obj" + (o.id === selectedId ? " is-selected" : "");
       el.style.cssText = `grid-area:${o.y + 1}/${o.x + 1}/span ${o.h}/span ${o.w};background:${COLORS[o.color % COLORS.length]}`;
       if (o.students.length) {
         el.title = `対象：${o.students.map(studentName).join("、")}`;
@@ -1003,27 +1010,14 @@ cafeNowApi = (() => {
     const o = selected();
     pop.hidden = !o || Boolean(drag && drag.type !== "paint");
     if (pop.hidden) return;
-    const cell = board.clientWidth / SIZE, W = board.clientWidth, H = board.clientHeight;
-    const R = 24, GAP = 6;
-    const cx = (o.x + o.w / 2) * cell, cy = (o.y + o.h / 2) * cell;
-    const d = R * 2 + GAP;
-    const place = (sel, x, y) => {
-      const el = pop.querySelector(sel);
-      el.style.left = Math.max(R, Math.min(W - R, x)) + "px";
-      el.style.top = Math.max(R, Math.min(H - R, y)) + "px";
-    };
-    place('[data-act="targets"]', cx, cy - d);
-    place('[data-act="move"]', cx - d, cy);
-    place('[data-act="delete"]', cx + d, cy);
-    pop.querySelector('[data-act="move"]').classList.toggle("is-active", moveMode);
+    const cell = board.clientWidth / SIZE, W = board.clientWidth;
     const names = pop.querySelector(".cn-pop-names");
-    names.textContent = o.students.length ? o.students.map(studentName).join("、") : "対象：未選択";
-    names.style.left = Math.max(0, Math.min(W, cx)) + "px";
-    names.style.top = Math.max(10, cy - d - R - 10) + "px";
+    names.textContent = o.students.length ? `対象：${o.students.map(studentName).join("、")}` : "対象：未選択（ダブルクリックで登録）";
+    names.style.left = Math.max(0, Math.min(W, (o.x + o.w / 2) * cell)) + "px";
+    names.style.top = Math.max(14, o.y * cell - 4) + "px";
   }
 
   function select(id) {
-    if (selectedId !== id) moveMode = false;
     selectedId = id;
     draw();
   }
@@ -1059,20 +1053,29 @@ cafeNowApi = (() => {
     return "move";
   };
 
+  let pointerKind = "mouse", pressTimer = null, lastTap = { id: null, time: 0 };
+  const cancelPress = () => { clearTimeout(pressTimer); pressTimer = null; };
+
   board.addEventListener("pointerdown", e => {
     if (e.button !== undefined && e.button !== 0) return;
+    pointerKind = e.pointerType || "mouse";
     const c = cellAt(e);
     const hit = objectAt(c.x, c.y);
-    const sel = selected();
-    if (hit && sel && hit.id === sel.id && moveMode) {
-      const z = zoneOf(e, sel) || {};
+    if (hit) {
+      // 選択すると、そのままドラッグで移動、端をドラッグで拡大縮小できる。
+      selectedId = hit.id;
+      const z = zoneOf(e, hit) || {};
       const resizing = z.l || z.r || z.t || z.b;
-      drag = { type: resizing ? "resize" : "move", zone: z, start: c, orig: { x: sel.x, y: sel.y, w: sel.w, h: sel.h }, snapshot: clone(list()), colorIdx, changed: false };
-    } else if (hit) {
-      select(hit.id);
-      return;
+      drag = { type: resizing ? "resize" : "move", zone: z, start: c, orig: { x: hit.x, y: hit.y, w: hit.w, h: hit.h }, snapshot: clone(list()), colorIdx, changed: false, hitId: hit.id };
+      if (pointerKind === "touch") {
+        // 長押しで削除（スマホ用）
+        pressTimer = setTimeout(() => {
+          pressTimer = null;
+          if (drag && !drag.changed && confirm("このオブジェクトを削除しますか？")) { const id = drag.hitId; drag = null; deleteObject(id); }
+        }, 650);
+      }
     } else {
-      if (selectedId !== null) { selectedId = null; moveMode = false; }
+      selectedId = null;
       drag = { type: "paint", sx: c.x, sy: c.y, rect: { x0: c.x, x1: c.x, y0: c.y, y1: c.y } };
     }
     board.setPointerCapture(e.pointerId);
@@ -1081,11 +1084,13 @@ cafeNowApi = (() => {
 
   board.addEventListener("pointermove", e => {
     if (!drag) {
-      const sel = selected();
-      board.style.cursor = sel && moveMode ? cursorFor(zoneOf(e, sel)) || "" : "";
+      const c = cellAt(e);
+      const hover = objectAt(c.x, c.y);
+      board.style.cursor = hover ? cursorFor(zoneOf(e, hover)) || "" : "";
       return;
     }
     const c = cellAt(e);
+    if (drag.type !== "paint" && (c.x !== drag.start.x || c.y !== drag.start.y)) cancelPress();
     if (drag.type === "paint") {
       drag.rect = growRect(occupiedBy(null), drag.sx, drag.sy, c.x, c.y);
     } else {
@@ -1141,19 +1146,40 @@ cafeNowApi = (() => {
     }
     draw();
   };
-  board.addEventListener("pointerup", () => finish(true));
-  board.addEventListener("pointercancel", () => finish(false));
+  board.addEventListener("pointerup", () => {
+    cancelPress();
+    const d = drag;
+    finish(true);
+    // スマホ：同じオブジェクトをすばやく2回タップで、対象の生徒を登録
+    if (pointerKind === "touch" && d && d.type !== "paint" && !d.changed) {
+      const now = Date.now();
+      if (lastTap.id === d.hitId && now - lastTap.time < 400) { lastTap = { id: null, time: 0 }; openDialog(); }
+      else lastTap = { id: d.hitId, time: now };
+    }
+  });
+  board.addEventListener("pointercancel", () => { cancelPress(); finish(false); });
+  // パソコン：ダブルクリックで対象の生徒を登録、右クリックで削除
+  board.addEventListener("dblclick", e => {
+    if (pointerKind === "touch") return;
+    const c = cellAt(e);
+    const hit = objectAt(c.x, c.y);
+    if (hit) { selectedId = hit.id; draw(); openDialog(); }
+  });
+  board.addEventListener("contextmenu", e => {
+    e.preventDefault();
+    const c = cellAt(e);
+    const hit = objectAt(c.x, c.y);
+    if (hit) deleteObject(hit.id);
+  });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && selectedId !== null && !dialog.open) { selectedId = null; moveMode = false; draw(); }
+    if (e.key === "Escape" && selectedId !== null && !dialog.open) { selectedId = null; draw(); }
   });
 
-  // --- 選択中のオプション ---
-  function deleteSelected() {
-    const o = selected();
-    if (!o) return;
+  function deleteObject(id) {
+    if (!list().some(o => o.id === id)) return;
     pushHistory();
-    objs[store] = list().filter(x => x.id !== o.id);
-    selectedId = null; moveMode = false;
+    objs[store] = list().filter(x => x.id !== id);
+    if (selectedId === id) selectedId = null;
     save(); draw();
   }
 
@@ -1192,19 +1218,19 @@ cafeNowApi = (() => {
 
   // --- 店舗の切り替え・戻る・クリア ---
   document.querySelectorAll(".mini-tab").forEach(btn => btn.addEventListener("click", () => {
-    store = Number(btn.dataset.store); drag = null; selectedId = null; moveMode = false; updateUndo();
+    store = Number(btn.dataset.store); drag = null; selectedId = null; updateUndo();
     document.querySelectorAll(".mini-tab").forEach(b => b.classList.toggle("active", b === btn));
     draw();
   }));
   $("#cafe-now-clear").addEventListener("click", () => {
     if (!list().length || !confirm(`${store + 1}号店のオブジェクトをすべて削除しますか？`)) return;
-    pushHistory(); objs[store] = []; selectedId = null; moveMode = false; save(); draw();
+    pushHistory(); objs[store] = []; selectedId = null; save(); draw();
   });
   undoBtn.addEventListener("click", () => {
     const prev = history[store].pop();
     if (!prev) return;
     objs[store] = prev.list; colorIdx = prev.colorIdx;
-    if (!selected()) { selectedId = null; moveMode = false; }
+    if (!selected()) { selectedId = null; }
     save(); updateUndo(); draw();
   });
 
@@ -1275,13 +1301,19 @@ loadData().then(() => cafeNowApi?.redraw?.()).catch((err) => {
   const zoom = document.createElement("div");
   zoom.className = "image-zoom";
   zoom.hidden = true;
-  zoom.innerHTML = "<img alt=\"\">";
+  zoom.innerHTML = "<img class=\"zoom-main\" alt=\"\"><div class=\"zoom-badges\"></div>";
   document.body.appendChild(zoom);
-  const zoomImg = zoom.querySelector("img");
+  const zoomImg = zoom.querySelector(".zoom-main");
+  const badges = zoom.querySelector(".zoom-badges");
   const usable = el => el && !el.classList.contains("image-missing") && el.complete && el.naturalWidth > 0;
   const hide = () => { zoom.hidden = true; };
   const show = (source, x, y, centered) => {
     zoomImg.src = source.src;
+    // 家具は、対応する生徒の画像を右下にバッジとして添える。
+    const names = (source.dataset.students || "").split("|").filter(Boolean);
+    const shown = names.slice(0, 5);
+    badges.innerHTML = shown.map(name => `<img src="./images/students/${encodeURIComponent(name)}.png" alt="" title="${escapeHtml(name)}" onerror="this.remove()">`).join("")
+      + (names.length > shown.length ? `<span class="zoom-more">+${names.length - shown.length}</span>` : "");
     zoom.hidden = false;
     const w = zoom.offsetWidth, h = zoom.offsetHeight;
     const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
@@ -1314,4 +1346,32 @@ loadData().then(() => cafeNowApi?.redraw?.()).catch((err) => {
     if (usable(img) && zoom.hidden) { event.preventDefault(); show(img, 0, 0, true); } else hide();
   }, true);
   window.addEventListener("scroll", hide, true);
+}
+
+$("#student-selected-only").addEventListener("click", event => {
+  const button = event.currentTarget;
+  button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+  button.classList.toggle("is-on", button.getAttribute("aria-pressed") === "true");
+  renderStudentList();
+});
+
+// その他エリアの折りたたみ（パソコンのみ）
+{
+  const KEY = "ba-other-collapsed";
+  const dashboard = document.querySelector(".input-dashboard");
+  const button = $("#other-toggle");
+  const apply = collapsed => {
+    dashboard.classList.toggle("is-other-collapsed", collapsed);
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.textContent = collapsed ? "▸ 開く" : "▾ 折りたたむ";
+    button.title = collapsed ? "その他を開く" : "その他を折りたたむ";
+  };
+  let collapsed = false;
+  try { collapsed = localStorage.getItem(KEY) === "1"; } catch {}
+  apply(collapsed);
+  button.addEventListener("click", () => {
+    collapsed = !collapsed;
+    apply(collapsed);
+    try { localStorage.setItem(KEY, collapsed ? "1" : "0"); } catch {}
+  });
 }

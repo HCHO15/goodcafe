@@ -394,3 +394,34 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .image-zoom{position:fixed;z-index:200;padding:8px;border:1px solid var(--k11);border-radius:10px;background:var(--k5);box-shadow:0 8px 28px #0006;pointer-events:none}
 .image-zoom[hidden]{display:none}
 .image-zoom img{display:block;max-width:min(260px,80vw);max-height:min(260px,60vh);width:auto;height:auto;min-width:160px;object-fit:contain}
+
+/* 画像拡大：対応生徒のバッジ（右下） */
+.image-zoom{overflow:visible}
+.zoom-badges{position:absolute;right:6px;bottom:6px;display:flex;flex-direction:row-reverse;align-items:center;pointer-events:none}
+.zoom-badges:empty{display:none}
+.zoom-badges img{width:36px;height:36px;min-width:0;max-width:none;max-height:none;margin-left:-10px;border-radius:50%;border:2px solid var(--k5);background:var(--k29);object-fit:cover;box-shadow:0 2px 6px #0005}
+.zoom-more{margin-right:4px;padding:1px 6px;border-radius:10px;background:var(--k5);border:1px solid var(--k11);font-size:11px;font-weight:700}
+
+/* 生徒：選択のみ表示 */
+#student-selected-only.is-on{background:#2f7bd9;border-color:#2f7bd9;color:#fff}
+.other-toggle{flex:none;margin-left:auto}
+.pane-head .summary-note + .other-toggle{margin-left:auto}
+
+/* パソコン：その他を折りたたむと、家具エリアが広がる（3列×n段） */
+@media(min-width:721px){
+ .input-dashboard.is-other-collapsed{grid-template-columns:minmax(320px,1fr) minmax(0,1.9fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto}
+ .is-other-collapsed #pane-students{grid-column:1;grid-row:1}
+ .is-other-collapsed #pane-gifts{grid-column:1;grid-row:2 / span 2}
+ .is-other-collapsed #pane-furniture{grid-column:2;grid-row:1 / span 2}
+ .is-other-collapsed #pane-other{grid-column:2;grid-row:3}
+ .is-other-collapsed #pane-other .pane-body{display:none}
+ .is-other-collapsed #pane-other .pane-head{border-bottom:0}
+ .is-other-collapsed #furniture-inventory{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .is-other-collapsed #furniture-inventory .inventory-tile{grid-template-columns:56px minmax(0,1fr) 62px;height:76px;gap:8px;padding:6px 8px}
+ .is-other-collapsed #furniture-inventory .inventory-tile img{width:56px;height:56px}
+ .is-other-collapsed #furniture-inventory .inventory-tile-name{font-size:13px;-webkit-line-clamp:3}
+ .is-other-collapsed #furniture-inventory .inventory-tile small{font-size:11px}
+ .is-other-collapsed #furniture-inventory .inventory-tile input{height:32px;font-size:14px}
+ .is-other-collapsed #furniture-inventory .inventory-tile:has(img.image-missing){grid-template-columns:minmax(0,1fr) 62px}
+}
+@media(max-width:720px){.other-toggle{display:none}}
