@@ -1,5 +1,5 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=46";
-import { buildCafeData } from "./cafe_data.js?v=46";
+import { optimizeGifts } from "./gift_optimizer.js?v=47";
+import { buildCafeData } from "./cafe_data.js?v=47";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -647,7 +647,7 @@ function runCafeOptimization() {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=46", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=47", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -883,7 +883,7 @@ cafeNowApi = (() => {
   const UNDO_LIMIT = 5, ZOOM_MIN = 1, ZOOM_MAX = 6;
   const board = $("#cafe-now-board");
   if (!board) return { getFixedObjects: () => [[], []] };
-  const stage = $("#cafe-now-stage"), undoBtn = $("#cafe-now-undo"), selBar = $("#cafe-now-sel");
+  const stage = $("#cafe-now-stage"), undoBtn = $("#cafe-now-undo");
   const dialog = $("#cafe-now-dialog");
   let store = 0, colorIdx = 0, nextId = 1, zoom = 1;
   let selectedId = null, moveMode = false, drag = null;
@@ -914,6 +914,22 @@ cafeNowApi = (() => {
   const objLayer = document.createElement("div");
   objLayer.className = "cn-layer";
   board.appendChild(objLayer);
+  // 選択したオブジェクトの周りに出す丸いオプション（最前面）
+  const pop = document.createElement("div");
+  pop.className = "cn-pop";
+  pop.hidden = true;
+  pop.innerHTML = `<span class="cn-pop-names"></span>
+    <button type="button" class="cn-pop-btn" data-act="targets" aria-label="対象選択">対象<br>選択</button>
+    <button type="button" class="cn-pop-btn" data-act="move" aria-label="移動">移動</button>
+    <button type="button" class="cn-pop-btn" data-act="delete" aria-label="削除">削除</button>`;
+  board.appendChild(pop);
+  pop.addEventListener("pointerdown", e => e.stopPropagation());
+  pop.addEventListener("click", e => {
+    const act = e.target.closest("[data-act]")?.dataset.act;
+    if (act === "targets") openDialog();
+    else if (act === "move") { moveMode = !moveMode; draw(); }
+    else if (act === "delete") deleteSelected();
+  });
 
   const studentName = id => giftData?.students.find(s => s.sourceVariantId === id)?.studentName || id;
   const occupiedBy = (ignoreId) => {
@@ -984,12 +1000,26 @@ cafeNowApi = (() => {
   }
 
   function renderSelBar() {
-    // 行の高さは常に確保する（出し入れで盤面がずれないように）。
     const o = selected();
-    selBar.classList.toggle("is-empty", !o);
-    if (!o) { $("#cafe-now-names").textContent = "オブジェクトをクリックで選択"; return; }
-    $("#cafe-now-move").classList.toggle("is-active", moveMode);
-    $("#cafe-now-names").textContent = o.students.length ? `対象：${o.students.map(studentName).join("、")}` : "対象：未選択";
+    pop.hidden = !o || Boolean(drag && drag.type !== "paint");
+    if (pop.hidden) return;
+    const cell = board.clientWidth / SIZE, W = board.clientWidth, H = board.clientHeight;
+    const R = 24, GAP = 6;
+    const cx = (o.x + o.w / 2) * cell, cy = (o.y + o.h / 2) * cell;
+    const d = R * 2 + GAP;
+    const place = (sel, x, y) => {
+      const el = pop.querySelector(sel);
+      el.style.left = Math.max(R, Math.min(W - R, x)) + "px";
+      el.style.top = Math.max(R, Math.min(H - R, y)) + "px";
+    };
+    place('[data-act="targets"]', cx, cy - d);
+    place('[data-act="move"]', cx - d, cy);
+    place('[data-act="delete"]', cx + d, cy);
+    pop.querySelector('[data-act="move"]').classList.toggle("is-active", moveMode);
+    const names = pop.querySelector(".cn-pop-names");
+    names.textContent = o.students.length ? o.students.map(studentName).join("、") : "対象：未選択";
+    names.style.left = Math.max(0, Math.min(W, cx)) + "px";
+    names.style.top = Math.max(10, cy - d - R - 10) + "px";
   }
 
   function select(id) {
@@ -1118,16 +1148,14 @@ cafeNowApi = (() => {
   });
 
   // --- 選択中のオプション ---
-  $("#cafe-now-move").addEventListener("click", () => { moveMode = !moveMode; draw(); });
-  $("#cafe-now-delete").addEventListener("click", () => {
+  function deleteSelected() {
     const o = selected();
     if (!o) return;
     pushHistory();
     objs[store] = list().filter(x => x.id !== o.id);
     selectedId = null; moveMode = false;
     save(); draw();
-  });
-  $("#cafe-now-targets").addEventListener("click", () => openDialog());
+  }
 
   function openDialog() {
     const o = selected();
@@ -1182,7 +1210,7 @@ cafeNowApi = (() => {
 
   // --- ホイールで拡大縮小（カーソル位置を中心に） ---
   const fitSize = () => Math.max(40, Math.floor(Math.min(stage.clientWidth, stage.clientHeight)) - 2);
-  const applySize = () => { const px = Math.round(fitSize() * zoom); board.style.width = board.style.height = px + "px"; };
+  const applySize = () => { const px = Math.round(fitSize() * zoom); board.style.width = board.style.height = px + "px"; renderSelBar(); };
   stage.addEventListener("wheel", e => {
     if (!window.matchMedia("(min-width: 721px)").matches) return;
     e.preventDefault();
@@ -1239,4 +1267,51 @@ loadData().then(() => cafeNowApi?.redraw?.()).catch((err) => {
   $("#help-open").addEventListener("click", () => dialog.showModal());
   $("#help-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+}
+
+// 贈り物・家具・選択ボックスの画像の拡大表示（PCはホバー、スマホはタップ）
+{
+  const SELECTOR = ".inventory-tile > img, .box-name img, .cafe-box-row img";
+  const zoom = document.createElement("div");
+  zoom.className = "image-zoom";
+  zoom.hidden = true;
+  zoom.innerHTML = "<img alt=\"\">";
+  document.body.appendChild(zoom);
+  const zoomImg = zoom.querySelector("img");
+  const usable = el => el && !el.classList.contains("image-missing") && el.complete && el.naturalWidth > 0;
+  const hide = () => { zoom.hidden = true; };
+  const show = (source, x, y, centered) => {
+    zoomImg.src = source.src;
+    zoom.hidden = false;
+    const w = zoom.offsetWidth, h = zoom.offsetHeight;
+    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    let left = centered ? (vw - w) / 2 : x + 16;
+    let top = centered ? (vh - h) / 2 : y + 16;
+    if (!centered) {
+      if (left + w > vw - 8) left = x - w - 16;
+      if (top + h > vh - 8) top = vh - h - 8;
+    }
+    zoom.style.left = Math.max(8, left) + "px";
+    zoom.style.top = Math.max(8, top) + "px";
+  };
+  document.addEventListener("pointerover", event => {
+    if (event.pointerType !== "mouse") return;
+    const img = event.target.closest?.(SELECTOR);
+    if (usable(img)) show(img, event.clientX, event.clientY, false); else hide();
+  });
+  document.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || zoom.hidden || !event.target.closest?.(SELECTOR)) return;
+    show(event.target.closest(SELECTOR), event.clientX, event.clientY, false);
+  });
+  document.addEventListener("pointerout", event => {
+    if (event.pointerType === "mouse" && event.target.closest?.(SELECTOR)) hide();
+  });
+  // タッチ：画像をタップで拡大、もう一度どこかをタップで閉じる
+  document.addEventListener("click", event => {
+    const touch = !window.matchMedia("(hover: hover)").matches;
+    if (!touch) return;
+    const img = event.target.closest?.(SELECTOR);
+    if (usable(img) && zoom.hidden) { event.preventDefault(); show(img, 0, 0, true); } else hide();
+  }, true);
+  window.addEventListener("scroll", hide, true);
 }
