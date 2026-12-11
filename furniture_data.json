@@ -57,7 +57,8 @@
         "izuna"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 2
+      "sourceLine": 2,
+      "reading": "デントウテキナコウシノハキダシマド"
     },
     {
       "id": "furniture_002",
@@ -78,7 +79,8 @@
         "shizuko"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 3
+      "sourceLine": 3,
+      "reading": "ビャクヤドウノシュッチョウヤタイ"
     },
     {
       "id": "furniture_003",
@@ -99,7 +101,8 @@
         "ui"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 4
+      "sourceLine": 4,
+      "reading": "アンティークナシュウノウツキウッドデスク"
     },
     {
       "id": "furniture_004",
@@ -143,7 +146,8 @@
         "neru"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 6
+      "sourceLine": 6,
+      "reading": "カクトウゲームキ"
     },
     {
       "id": "furniture_006",
@@ -164,7 +168,8 @@
         "serina-xmas"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 7
+      "sourceLine": 7,
+      "reading": "ケイカイナフメンダイ"
     },
     {
       "id": "furniture_007",
@@ -185,7 +190,8 @@
         "hanae-xmas"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 8
+      "sourceLine": 8,
+      "reading": "アタタカナクリスマスダンロ"
     },
     {
       "id": "furniture_008",
@@ -206,7 +212,8 @@
         "mine"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 9
+      "sourceLine": 9,
+      "reading": "ゴウシャナソウショクノティーテーブル"
     },
     {
       "id": "furniture_009",
@@ -252,7 +259,8 @@
         "kanna"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 11
+      "sourceLine": 11,
+      "reading": "トリシラベシツノテーブル"
     },
     {
       "id": "furniture_011",
@@ -277,7 +285,8 @@
         "marie"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 12
+      "sourceLine": 12,
+      "reading": "ダイセイドウノナガイス"
     },
     {
       "id": "furniture_012",
@@ -300,7 +309,8 @@
         "haruka-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 13
+      "sourceLine": 13,
+      "reading": "ショクブツダナ"
     },
     {
       "id": "furniture_013",
@@ -321,7 +331,8 @@
         "kaho"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 14
+      "sourceLine": 14,
+      "reading": "ヒャッキヤコウグッズノカザリダナ"
     },
     {
       "id": "furniture_014",
@@ -342,7 +353,8 @@
         "yuzu"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 15
+      "sourceLine": 15,
+      "reading": "ゲームカイハツブノロッカー"
     },
     {
       "id": "furniture_015",
@@ -363,7 +375,8 @@
         "arisu-maid"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 16
+      "sourceLine": 16,
+      "reading": "ミズイロノシングルソファ"
     },
     {
       "id": "furniture_016",
@@ -384,7 +397,8 @@
         "yuzu-maid"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 17
+      "sourceLine": 17,
+      "reading": "テツセイヒキドロッカー"
     },
     {
       "id": "furniture_017",
@@ -405,7 +419,8 @@
         "mina"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 18
+      "sourceLine": 18,
+      "reading": "チュウカフウノイス"
     },
     {
       "id": "furniture_018",
@@ -426,7 +441,8 @@
         "rumi"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 19
+      "sourceLine": 19,
+      "reading": "チュウカフウホットショーケース"
     },
     {
       "id": "furniture_019",
@@ -447,7 +463,8 @@
         "minori"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 20
+      "sourceLine": 20,
+      "reading": "モッコウサギョウダイ"
     },
     {
       "id": "furniture_020",
@@ -489,7 +506,8 @@
         "saki-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 22
+      "sourceLine": 22,
+      "reading": "スキューバダイビングギアホカンラック"
     },
     {
       "id": "furniture_022",
@@ -510,7 +528,8 @@
         "miyu-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 23
+      "sourceLine": 23,
+      "reading": "シンセンサカナバコ"
     },
     {
       "id": "furniture_023",
@@ -531,7 +550,8 @@
         "shiroko-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 24
+      "sourceLine": 24,
+      "reading": "バタバタカジキノテンジダイ"
     },
     {
       "id": "furniture_024",
@@ -638,7 +658,8 @@
         "meru"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 29
+      "sourceLine": 29,
+      "reading": "ゲンコウヨウノツクエ"
     },
     {
       "id": "furniture_029",
@@ -659,7 +680,8 @@
         "momiji"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 30
+      "sourceLine": 30,
+      "reading": "トショカンノクラシックナイス"
     },
     {
       "id": "furniture_030",
@@ -680,7 +702,8 @@
         "haruna-gym"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 31
+      "sourceLine": 31,
+      "reading": "キュウケイヨウノベンチテーブル"
     },
     {
       "id": "furniture_031",
@@ -701,7 +724,8 @@
         "misaka-mikoto"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 32
+      "sourceLine": 32,
+      "reading": "モモフレンズノグッズダイ"
     },
     {
       "id": "furniture_032",
@@ -764,7 +788,8 @@
         "yukari"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 35
+      "sourceLine": 35,
+      "reading": "オリガミテーブル"
     },
     {
       "id": "furniture_035",
@@ -785,7 +810,8 @@
         "renge"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 36
+      "sourceLine": 36,
+      "reading": "コフウナチョウリダイ"
     },
     {
       "id": "furniture_036",
@@ -890,7 +916,8 @@
         "ibuki"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 41
+      "sourceLine": 41,
+      "reading": "イブキノオベンキョウセット"
     },
     {
       "id": "furniture_041",
@@ -911,7 +938,8 @@
         "makoto"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 42
+      "sourceLine": 42,
+      "reading": "イゲンノヤクインヨウデスク"
     },
     {
       "id": "furniture_042",
@@ -934,7 +962,8 @@
         "kayoko-dress"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 43
+      "sourceLine": 43,
+      "reading": "サイコウキュウヤクインヨウデスク"
     },
     {
       "id": "furniture_043",
@@ -955,7 +984,8 @@
         "akari-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 44
+      "sourceLine": 44,
+      "reading": "ウストキネ"
     },
     {
       "id": "furniture_044",
@@ -976,7 +1006,8 @@
         "umika"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 45
+      "sourceLine": 45,
+      "reading": "オマツリオメンチンレツダイ"
     },
     {
       "id": "furniture_045",
@@ -1018,7 +1049,8 @@
         "yoshimi-band"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 47
+      "sourceLine": 47,
+      "reading": "ピンクイロノエレクトリックギター"
     },
     {
       "id": "furniture_047",
@@ -1083,7 +1115,8 @@
         "midori-maid"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 50
+      "sourceLine": 50,
+      "reading": "カフェヨウベッド"
     },
     {
       "id": "furniture_050",
@@ -1125,7 +1158,8 @@
         "kanna-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 52
+      "sourceLine": 52,
+      "reading": "スイナンキュウメイボックス"
     },
     {
       "id": "furniture_052",
@@ -1167,7 +1201,8 @@
         "kirino-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 54
+      "sourceLine": 54,
+      "reading": "ライフセーバーヨウイス"
     },
     {
       "id": "furniture_054",
@@ -1209,7 +1244,8 @@
         "hiyori-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 56
+      "sourceLine": 56,
+      "reading": "ビーチフェスティバルヨウイス"
     },
     {
       "id": "furniture_056",
@@ -1230,7 +1266,8 @@
         "shiroko-terror"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 57
+      "sourceLine": 57,
+      "reading": "アビドスジテンシャセイビスタンド"
     },
     {
       "id": "furniture_057",
@@ -1251,7 +1288,8 @@
         "hoshino-battle"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 58
+      "sourceLine": 58,
+      "reading": "エキスパートムケイドウヒョウテキ"
     },
     {
       "id": "furniture_058",
@@ -1274,7 +1312,8 @@
         "reijo"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 59
+      "sourceLine": 59,
+      "reading": "モクジンツバキ"
     },
     {
       "id": "furniture_059",
@@ -1295,7 +1334,8 @@
         "tomoe-qipao"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 60
+      "sourceLine": 60,
+      "reading": "エンゼツヨウノツクエ"
     },
     {
       "id": "furniture_060",
@@ -1316,7 +1356,8 @@
         "kisaki"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 61
+      "sourceLine": 61,
+      "reading": "ゲンリュウモンノギョクザ"
     },
     {
       "id": "furniture_061",
@@ -1362,7 +1403,8 @@
         "satsuki"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 63
+      "sourceLine": 63,
+      "reading": "バンマデンノデスク"
     },
     {
       "id": "furniture_063",
@@ -1383,7 +1425,8 @@
         "chiaki"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 64
+      "sourceLine": 64,
+      "reading": "バンマデンノケイジバン"
     },
     {
       "id": "furniture_064",
@@ -1404,7 +1447,8 @@
         "yuuka-pajama"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 65
+      "sourceLine": 65,
+      "reading": "ダメニスルソファアオ"
     },
     {
       "id": "furniture_065",
@@ -1425,7 +1469,8 @@
         "noa-pajama"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 66
+      "sourceLine": 66,
+      "reading": "ダメニスルソファシロ"
     },
     {
       "id": "furniture_066",
@@ -1446,7 +1491,8 @@
         "rio"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 67
+      "sourceLine": 67,
+      "reading": "ゲンショノアバンギャルド"
     },
     {
       "id": "furniture_067",
@@ -1467,7 +1513,8 @@
         "maki-camp"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 68
+      "sourceLine": 68,
+      "reading": "ミリタリーキャンプボードノセッチブツ"
     },
     {
       "id": "furniture_068",
@@ -1488,7 +1535,8 @@
         "izumi-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 69
+      "sourceLine": 69,
+      "reading": "オセチリョウリセットテーブル"
     },
     {
       "id": "furniture_069",
@@ -1530,7 +1578,8 @@
         "sena-private"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 71
+      "sourceLine": 71,
+      "reading": "キュウキュウバコホワイトテーブル"
     },
     {
       "id": "furniture_071",
@@ -1572,7 +1621,8 @@
         "rei"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 73
+      "sourceLine": 73,
+      "reading": "ミレニアムセイピッチングマシン"
     },
     {
       "id": "furniture_073",
@@ -1593,7 +1643,8 @@
         "saori-dress"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 74
+      "sourceLine": 74,
+      "reading": "ゴウカナスガタミ"
     },
     {
       "id": "furniture_074",
@@ -1635,7 +1686,8 @@
         "niya"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 76
+      "sourceLine": 76,
+      "reading": "オンミョウブシツノザタク"
     },
     {
       "id": "furniture_076",
@@ -1656,7 +1708,8 @@
         "natsu-band"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 77
+      "sourceLine": 77,
+      "reading": "リズムノミチビキテ"
     },
     {
       "id": "furniture_077",
@@ -1698,7 +1751,8 @@
         "renge-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 79
+      "sourceLine": 79,
+      "reading": "ナツイロノミズデッポウスタンド"
     },
     {
       "id": "furniture_079",
@@ -1721,7 +1775,8 @@
         "hasumi-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 80
+      "sourceLine": 80,
+      "reading": "スイカワリセット"
     },
     {
       "id": "furniture_080",
@@ -1826,7 +1881,8 @@
         "eri"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 85
+      "sourceLine": 85,
+      "reading": "マホウノジュウタンアンドサーキュレーター"
     },
     {
       "id": "furniture_085",
@@ -1847,7 +1903,8 @@
         "kanoe"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 86
+      "sourceLine": 86,
+      "reading": "アヤシゲナオオガマ"
     },
     {
       "id": "furniture_086",
@@ -1889,7 +1946,8 @@
         "fuyu"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 88
+      "sourceLine": 88,
+      "reading": "ゲイジュツカノショサクヒン"
     },
     {
       "id": "furniture_088",
@@ -1910,7 +1968,8 @@
         "ritsu"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 89
+      "sourceLine": 89,
+      "reading": "チョウコクノサギョウダイ"
     },
     {
       "id": "furniture_089",
@@ -1954,7 +2013,8 @@
         "rabu"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 91
+      "sourceLine": 91,
+      "reading": "ヘルメットソウジキット"
     },
     {
       "id": "furniture_091",
@@ -1998,7 +2058,8 @@
         "yakumo"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 93
+      "sourceLine": 93,
+      "reading": "ハンバイヨウノツクエ"
     },
     {
       "id": "furniture_093",
@@ -2040,7 +2101,8 @@
         "tsukuyo-dress"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 95
+      "sourceLine": 95,
+      "reading": "カンイコウイシツ"
     },
     {
       "id": "furniture_095",
@@ -2063,7 +2125,8 @@
         "toki-battle"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 96
+      "sourceLine": 96,
+      "reading": "ゲームカイハツブノスペース"
     },
     {
       "id": "furniture_096",
@@ -2108,7 +2171,8 @@
         "arisu-battle"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 98
+      "sourceLine": 98,
+      "reading": "ユソウセンノマド"
     },
     {
       "id": "furniture_098",
@@ -2129,7 +2193,8 @@
         "key"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 99
+      "sourceLine": 99,
+      "reading": "スギサリシオモイデ"
     },
     {
       "id": "furniture_099",
@@ -2171,7 +2236,8 @@
         "eimi-battle"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 101
+      "sourceLine": 101,
+      "reading": "バンノウテーブル"
     },
     {
       "id": "furniture_101",
@@ -2192,7 +2258,8 @@
         "koyuki-pajama"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 102
+      "sourceLine": 102,
+      "reading": "マヨナカノプレイゾーン"
     },
     {
       "id": "furniture_102",
@@ -2213,7 +2280,8 @@
         "konoka"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 103
+      "sourceLine": 103,
+      "reading": "チラカッタデスク"
     },
     {
       "id": "furniture_103",
@@ -2234,7 +2302,8 @@
         "akane-uniform"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 104
+      "sourceLine": 104,
+      "reading": "ミレニアムセイデンシゲート"
     },
     {
       "id": "furniture_104",
@@ -2258,7 +2327,8 @@
         "kirino"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 105
+      "sourceLine": 105,
+      "reading": "ヴァルキューレシャゲキクンレンジョウ"
     },
     {
       "id": "furniture_105",
@@ -2283,7 +2353,8 @@
         "otogi"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 106
+      "sourceLine": 106,
+      "reading": "サクセンテーブル"
     },
     {
       "id": "furniture_106",
@@ -2325,7 +2396,8 @@
         "manual-ナグサ(水着)"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 108
+      "sourceLine": 108,
+      "reading": "ヒョウガヲヒメシレイゾウコ"
     },
     {
       "id": "furniture_108",
@@ -2346,7 +2418,8 @@
         "manual-キサキ(水着)"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 109
+      "sourceLine": 109,
+      "reading": "オモムキノアルハシトイケ"
     },
     {
       "id": "furniture_109",
@@ -2388,7 +2461,8 @@
         "variant-マコト（水着）"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 111
+      "sourceLine": 111,
+      "reading": "サーベルオキ"
     },
     {
       "id": "furniture_111",
@@ -2409,7 +2483,8 @@
         "manual-サツキ(水着)"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 112
+      "sourceLine": 112,
+      "reading": "シガイセンヒナンジョ"
     },
     {
       "id": "furniture_112",
@@ -2432,7 +2507,8 @@
         "variant-イブキ（水着）"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 113
+      "sourceLine": 113,
+      "reading": "スナムシブロ"
     },
     {
       "id": "furniture_113",
@@ -2474,7 +2550,8 @@
         "manual-イロハ(水着)"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 115
+      "sourceLine": 115,
+      "reading": "サクラノキトベンチ"
     },
     {
       "id": "furniture_115",
@@ -2521,7 +2598,8 @@
         "manual-カスミ(水着)"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 117
+      "sourceLine": 117,
+      "reading": "ホンノヤマ"
     },
     {
       "id": "furniture_117",
@@ -2542,7 +2620,8 @@
         "variant-アンナ"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 118
+      "sourceLine": 118,
+      "reading": "キカイコウガクサギョウダイ"
     },
     {
       "id": "furniture_118",
@@ -2563,7 +2642,8 @@
         "variant-エリナ"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 119
+      "sourceLine": 119,
+      "reading": "カガクサギョウダイ"
     },
     {
       "id": "furniture_119",
@@ -2607,7 +2687,8 @@
         "variant-アズサ（レーシング）"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 121
+      "sourceLine": 121,
+      "reading": "レーシングゲームキ"
     },
     {
       "id": "furniture_121",
@@ -2628,7 +2709,8 @@
         "variant-ラナ"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 122
+      "sourceLine": 122,
+      "reading": "コンピューターサギョウダイ"
     },
     {
       "id": "furniture_122",
@@ -2649,7 +2731,8 @@
         "manual-マナミ"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 123
+      "sourceLine": 123,
+      "reading": "ヒョウギカイチョウセンヨウイス"
     },
     {
       "id": "furniture_123",
@@ -2670,7 +2753,8 @@
         "variant-ウララ"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 124
+      "sourceLine": 124,
+      "reading": "ムクザイノハナダイ"
     },
     {
       "id": "furniture_124",
@@ -2693,7 +2777,8 @@
         "toki"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 125
+      "sourceLine": 125,
+      "reading": "レースゲームキ"
     },
     {
       "id": "furniture_125",
@@ -2716,7 +2801,8 @@
         "midori"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 126
+      "sourceLine": 126,
+      "reading": "エアホッケーゲームキ"
     },
     {
       "id": "furniture_126",
@@ -2758,7 +2844,8 @@
         "hina-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 128
+      "sourceLine": 128,
+      "reading": "ウキワツキノコガタプール"
     },
     {
       "id": "furniture_128",
@@ -2779,7 +2866,8 @@
         "tsurugi-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 129
+      "sourceLine": 129,
+      "reading": "カラフルナオオガタプール"
     },
     {
       "id": "furniture_129",
@@ -2800,7 +2888,8 @@
         "azusa-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 130
+      "sourceLine": 130,
+      "reading": "テンガイツキリゾートソファ"
     },
     {
       "id": "furniture_130",
@@ -2823,7 +2912,8 @@
         "shigure-hotspring"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 131
+      "sourceLine": 131,
+      "reading": "ヒノキノヨクソウ"
     },
     {
       "id": "furniture_131",
@@ -2844,7 +2934,8 @@
         "serika-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 132
+      "sourceLine": 132,
+      "reading": "オショウガツノコタツ"
     },
     {
       "id": "furniture_132",
@@ -2865,7 +2956,8 @@
         "izuna-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 133
+      "sourceLine": 133,
+      "reading": "チルアンドクールアイスクリームレイゾウコ"
     },
     {
       "id": "furniture_133",
@@ -2886,7 +2978,8 @@
         "shizuko-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 134
+      "sourceLine": 134,
+      "reading": "アマクテスズシイカキゴオリバー"
     },
     {
       "id": "furniture_134",
@@ -2907,7 +3000,8 @@
         "hoshino-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 135
+      "sourceLine": 135,
+      "reading": "ビーチサイドノフワフワウキワ"
     },
     {
       "id": "furniture_135",
@@ -2928,7 +3022,8 @@
         "hasumi-gym"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 136
+      "sourceLine": 136,
+      "reading": "ダイウンドウカイノパンクイキョウソウヨウスタンド"
     },
     {
       "id": "furniture_136",
@@ -2949,7 +3044,8 @@
         "marie-gym"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 137
+      "sourceLine": 137,
+      "reading": "ダイウンドウカイノキュウケイテント"
     },
     {
       "id": "furniture_137",
@@ -2972,7 +3068,8 @@
         "hibiki-cheer"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 138
+      "sourceLine": 138,
+      "reading": "ダイウンドウカイノオウエンスタンド"
     },
     {
       "id": "furniture_138",
@@ -2993,7 +3090,8 @@
         "noa"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 139
+      "sourceLine": 139,
+      "reading": "ダイウンドウカイノキグホカンバコ"
     },
     {
       "id": "furniture_139",
@@ -3014,7 +3112,8 @@
         "shiroko-riding"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 140
+      "sourceLine": 140,
+      "reading": "アビドスキョウシツノジテンシャ"
     },
     {
       "id": "furniture_140",
@@ -3037,7 +3136,8 @@
         "midori"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 141
+      "sourceLine": 141,
+      "reading": "ゲームキヨウノウッドモニター"
     },
     {
       "id": "furniture_141",
@@ -3215,7 +3315,8 @@
         "karin-uniform"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 149
+      "sourceLine": 149,
+      "reading": "2ニンヨウミレニアムデスク"
     },
     {
       "id": "furniture_149",
@@ -3238,7 +3339,8 @@
         "nozomi"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 150
+      "sourceLine": 150,
+      "reading": "シュッシュッポッポミニレッシャセット"
     },
     {
       "id": "furniture_150",
@@ -3259,7 +3361,8 @@
         "aoba"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 151
+      "sourceLine": 151,
+      "reading": "ハイランダージドウカイサツキ"
     },
     {
       "id": "furniture_151",
@@ -3280,7 +3383,8 @@
         "rena"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 152
+      "sourceLine": 152,
+      "reading": "ゲイジュツカノアタマノナカ"
     },
     {
       "id": "furniture_152",
@@ -3322,7 +3426,8 @@
         "himari"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 154
+      "sourceLine": 154,
+      "reading": "カラフルナジハンキ"
     },
     {
       "id": "furniture_154",
@@ -3364,7 +3469,8 @@
         "mashiro-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 156
+      "sourceLine": 156,
+      "reading": "ナツノパラソルセット"
     },
     {
       "id": "furniture_156",
@@ -3385,7 +3491,8 @@
         "wakamo-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 157
+      "sourceLine": 157,
+      "reading": "レトロナサンダンヅミアンプ"
     },
     {
       "id": "furniture_157",
@@ -3448,7 +3555,8 @@
         "nodoka-hotspring"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 160
+      "sourceLine": 160,
+      "reading": "マッチャセットツキノザタク"
     },
     {
       "id": "furniture_160",
@@ -3469,7 +3577,8 @@
         "cherino-hotspring"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 161
+      "sourceLine": 161,
+      "reading": "ホオンコ"
     },
     {
       "id": "furniture_161",
@@ -3511,7 +3620,8 @@
         "fuuka-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 163
+      "sourceLine": 163,
+      "reading": "オショウガツノイコウ"
     },
     {
       "id": "furniture_163",
@@ -3532,7 +3642,8 @@
         "aru-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 164
+      "sourceLine": 164,
+      "reading": "カキゾメヨウノテーブル"
     },
     {
       "id": "furniture_164",
@@ -3555,7 +3666,8 @@
         "jukno-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 165
+      "sourceLine": 165,
+      "reading": "オセチリョウリノテーブル"
     },
     {
       "id": "furniture_165",
@@ -3576,7 +3688,8 @@
         "chise-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 166
+      "sourceLine": 166,
+      "reading": "ビーチサイドノクーリングセンプウキ"
     },
     {
       "id": "furniture_166",
@@ -3618,7 +3731,8 @@
         "ichika"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 168
+      "sourceLine": 168,
+      "reading": "ダイウンドウカイノシンパンセキ"
     },
     {
       "id": "furniture_168",
@@ -3639,7 +3753,8 @@
         "nonomi"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 169
+      "sourceLine": 169,
+      "reading": "アビドスキョウシツノカーディガンガオカレタツクエ"
     },
     {
       "id": "furniture_169",
@@ -3660,7 +3775,8 @@
         "hoshino"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 170
+      "sourceLine": 170,
+      "reading": "アビドスキョウシツノクジラニンギョウガオカレタツクエ"
     },
     {
       "id": "furniture_170",
@@ -3681,7 +3797,8 @@
         "ayane"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 171
+      "sourceLine": 171,
+      "reading": "アビドスキョウシツノメガネガオカレタツクエ"
     },
     {
       "id": "furniture_171",
@@ -3702,7 +3819,8 @@
         "shiroko"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 172
+      "sourceLine": 172,
+      "reading": "アビドスキョウシツノフクメンガオカレタツクエ"
     },
     {
       "id": "furniture_172",
@@ -3723,7 +3841,8 @@
         "serika"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 173
+      "sourceLine": 173,
+      "reading": "アビドスキョウシツノリボントテブクロガオカレタツクエ"
     },
     {
       "id": "furniture_173",
@@ -3744,7 +3863,8 @@
         "arisu"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 174
+      "sourceLine": 174,
+      "reading": "ゲームカイハツブノソファー"
     },
     {
       "id": "furniture_174",
@@ -3765,7 +3885,8 @@
         "atsuko-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 175
+      "sourceLine": 175,
+      "reading": "サンシャインフラワーフンスイ"
     },
     {
       "id": "furniture_175",
@@ -3933,7 +4054,8 @@
         "fubuki"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 183
+      "sourceLine": 183,
+      "reading": "カラーノナガイス"
     },
     {
       "id": "furniture_183",
@@ -3954,7 +4076,8 @@
         "marie"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 184
+      "sourceLine": 184,
+      "reading": "カラーノニダンウエキバチ"
     },
     {
       "id": "furniture_184",
@@ -3975,7 +4098,8 @@
         "kokona"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 185
+      "sourceLine": 185,
+      "reading": "シロイコーヒーテーブル"
     },
     {
       "id": "furniture_185",
@@ -4001,7 +4125,8 @@
         "misaki"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 186
+      "sourceLine": 186,
+      "reading": "ガラスノマド"
     },
     {
       "id": "furniture_186",
@@ -4022,7 +4147,8 @@
         "hinata"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 187
+      "sourceLine": 187,
+      "reading": "シロイシンプルソファー"
     },
     {
       "id": "furniture_187",
@@ -4043,7 +4169,8 @@
         "kazusa"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 188
+      "sourceLine": 188,
+      "reading": "バレンタインノシュウノウセット"
     },
     {
       "id": "furniture_188",
@@ -4106,7 +4233,8 @@
         "nonomi-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 191
+      "sourceLine": 191,
+      "reading": "オリタタミシキリゾートテーブル"
     },
     {
       "id": "furniture_191",
@@ -4127,7 +4255,8 @@
         "ayane-swim"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 192
+      "sourceLine": 192,
+      "reading": "ウミヘノオデカケセット"
     },
     {
       "id": "furniture_192",
@@ -4148,7 +4277,8 @@
         "tsukuyo"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 193
+      "sourceLine": 193,
+      "reading": "モンステラノシロイウエキバチ"
     },
     {
       "id": "furniture_193",
@@ -4169,7 +4299,8 @@
         "tomoe"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 194
+      "sourceLine": 194,
+      "reading": "ナミモヨウノザイス"
     },
     {
       "id": "furniture_194",
@@ -4190,7 +4321,8 @@
         "kaede"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 195
+      "sourceLine": 195,
+      "reading": "オンセンカピバラノガチャガチャ"
     },
     {
       "id": "furniture_195",
@@ -4211,7 +4343,8 @@
         "iroha"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 196
+      "sourceLine": 196,
+      "reading": "スチールセイノザッシスタンド"
     },
     {
       "id": "furniture_196",
@@ -4232,7 +4365,8 @@
         "kayoko-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 197
+      "sourceLine": 197,
+      "reading": "オショウガツノザブトン"
     },
     {
       "id": "furniture_197",
@@ -4253,7 +4387,8 @@
         "fina"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 198
+      "sourceLine": 198,
+      "reading": "トウユストーブトキリモチ"
     },
     {
       "id": "furniture_198",
@@ -4274,7 +4409,8 @@
         "mimori"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 199
+      "sourceLine": 199,
+      "reading": "オショウガツノワガサ"
     },
     {
       "id": "furniture_199",
@@ -4295,7 +4431,8 @@
         "mutsuki-newyear"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 200
+      "sourceLine": 200,
+      "reading": "オショウガツノケンダマセットテーブル"
     },
     {
       "id": "furniture_200",
@@ -4316,7 +4453,8 @@
         "michiru"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 201
+      "sourceLine": 201,
+      "reading": "オショウガツノチョウチン"
     },
     {
       "id": "furniture_201",
@@ -4423,7 +4561,8 @@
         "kasumi"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 206
+      "sourceLine": 206,
+      "reading": "ゲンボクノテラステーブル"
     },
     {
       "id": "furniture_206",
@@ -4444,7 +4583,8 @@
         "shigure"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 207
+      "sourceLine": 207,
+      "reading": "サワヤカナフルーツバー"
     },
     {
       "id": "furniture_207",
@@ -4465,7 +4605,8 @@
         "yuuka-gym"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 208
+      "sourceLine": 208,
+      "reading": "ダイウンドウカイノマットスカイブルー"
     },
     {
       "id": "furniture_208",
@@ -4486,7 +4627,8 @@
         "kotori-cheer"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 209
+      "sourceLine": 209,
+      "reading": "ダイウンドウカイノマットブルー"
     },
     {
       "id": "furniture_209",
@@ -4549,7 +4691,8 @@
         "nagusa"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 212
+      "sourceLine": 212,
+      "reading": "ヒャッカリョウランセンヨウガンスタンド"
     },
     {
       "id": "furniture_212",
@@ -4573,7 +4716,8 @@
         "yuzu-battle"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 213
+      "sourceLine": 213,
+      "reading": "ジドウデイリグチパターン1"
     },
     {
       "id": "furniture_213",
@@ -4594,7 +4738,8 @@
         "hiyori"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 214
+      "sourceLine": 214,
+      "reading": "ゲンボクノシュウノウケース"
     },
     {
       "id": "furniture_214",
@@ -4615,7 +4760,8 @@
         "sena"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 215
+      "sourceLine": 215,
+      "reading": "ゲンボクノオオガタテーブル"
     },
     {
       "id": "furniture_215",
@@ -4636,7 +4782,8 @@
         "shimiko-magical"
       ],
       "unresolvedStudentNames": [],
-      "sourceLine": 216
+      "sourceLine": 216,
+      "reading": "トショイインカイノオフトンセット"
     }
   ],
   "dataQualityNotes": []

@@ -1,5 +1,5 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=43";
-import { buildCafeData } from "./cafe_data.js?v=43";
+import { optimizeGifts } from "./gift_optimizer.js?v=44";
+import { buildCafeData } from "./cafe_data.js?v=44";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -43,6 +43,7 @@ async function loadData() {
   bondData = await bondRes.json();
   furnitureData = await furnitureRes.json();
   cafeData = buildCafeData(giftData, furnitureData);
+  populateFurnitureTypeFilter();
   if (giftData.studentCount !== giftData.students.length || giftData.giftCount !== giftData.giftDefinitions.length) {
     throw new Error("贈り物データの件数が想定と異なります。");
   }
@@ -227,6 +228,25 @@ function restoreCafeInputs() {
   renderCafeBoxInventory();
 }
 
+/** 家具名の並び：数字始まり → 英字始まり → 五十音（読みは furniture_data.json の reading、無ければ名前）。 */
+const furnitureSortKey = item => {
+  const text = (item.reading || item.name).normalize("NFKC");
+  const first = text[0] || "";
+  return { group: /[0-9]/.test(first) ? 0 : /[A-Za-z]/.test(first) ? 1 : 2, text };
+};
+const furnitureCollator = new Intl.Collator("ja", { numeric: true, sensitivity: "base" });
+function sortFurniture(list) {
+  return list.map(item => ({ item, key: furnitureSortKey(item) }))
+    .sort((a, b) => a.key.group - b.key.group || furnitureCollator.compare(a.key.text, b.key.text))
+    .map(x => x.item);
+}
+
+function populateFurnitureTypeFilter() {
+  const select = $("#furniture-type-filter");
+  const types = [...new Set(furnitureData.furniture.map(item => item.type).filter(Boolean))];
+  select.innerHTML = `<option value="all">全種類</option>` + types.map(t => `<option>${escapeHtml(t)}</option>`).join("");
+}
+
 function renderFurnitureInventory() {
   if (!furnitureData) return;
   const saved = loadCafeSaved();
@@ -234,8 +254,10 @@ function renderFurnitureInventory() {
   const rank = $("#furniture-rank-filter").value;
   const targetIds = new Set(selectedStudents.map(s => giftData.students.find(st => st.studentName === s.studentName)?.sourceVariantId).filter(Boolean));
   const isTarget = item => (item.studentIds || []).some(id => targetIds.has(id));
-  const items = furnitureData.furniture.filter(item =>
+  const type = $("#furniture-type-filter").value;
+  const items = sortFurniture(furnitureData.furniture).filter(item =>
     (rank === "all" || item.rank === rank) &&
+    (type === "all" || item.type === type) &&
     `${item.name} ${(item.studentNames || []).join(" ")}`.toLocaleLowerCase("ja").includes(query)
   );
   $("#furniture-inventory").innerHTML = items.map(item => `
@@ -287,16 +309,11 @@ function cafeTilesTouch(a, b) {
   return verticalTouch || horizontalTouch;
 }
 
-function renderCafeBoard(store, storeNo, colorSeed = 0) {
-  const cells = [];
-  const popup = new Set((store.popupEmptyCells || []).map(cell => `${cell.x},${cell.y}`));
-  for (let y = 0; y < 20; y++) for (let x = 0; x < 20; x++) {
-    const key = `${x},${y}`;
-    cells.push(`<div class="cafe-cell ${popup.has(key) ? "popup-cell" : ""}" style="grid-column:${x+1};grid-row:${y+1}">${popup.has(key) ? "空" : ""}</div>`);
-  }
+/** 配置の各家具について、サイズ・色相・説明文を求める（画面表示と画像出力で共通）。 */
+function layoutBoardTiles(store, storeNo, colorSeed = 0) {
   const palette = [8, 38, 68, 98, 128, 158, 188, 218, 248, 278, 308, 338];
-  const rendered = [];
   const colored = [];
+  const tiles = [];
   for (const [index, placement] of store.placements.entries()) {
     const item = furnitureData.furniture.find(f => f.id === placement.furnitureId);
     if (!item) continue;
@@ -323,10 +340,99 @@ function renderCafeBoard(store, storeNo, colorSeed = 0) {
       ? `選択ボックス（${placement.selectionBox}）` : "所持家具";
     const rotationText = item.wallRequired ? `壁：${placement.wallEdge}` : `回転：${placement.rotation || 0}°`;
     const title = `${item.name}／${size.width}×${size.height}／座標(${placement.x},${placement.y})／${rotationText}／${source}`;
-    rendered.push(`<div class="cafe-tile" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" style="grid-column:${placement.x+1}/span ${size.width};grid-row:${placement.y+1}/span ${size.height};--tile-hue:${palette[chosen]}"><span>${escapeHtml(item.name)}</span></div>`);
+    tiles.push({ item, placement, size, hue: palette[chosen], title });
     colored.push({ rect, paletteIndex: chosen });
   }
+  return tiles;
+}
+
+function renderCafeBoard(store, storeNo, colorSeed = 0) {
+  const cells = [];
+  const popup = new Set((store.popupEmptyCells || []).map(cell => `${cell.x},${cell.y}`));
+  for (let y = 0; y < 20; y++) for (let x = 0; x < 20; x++) {
+    const key = `${x},${y}`;
+    cells.push(`<div class="cafe-cell ${popup.has(key) ? "popup-cell" : ""}" style="grid-column:${x+1};grid-row:${y+1}">${popup.has(key) ? "空" : ""}</div>`);
+  }
+  const rendered = layoutBoardTiles(store, storeNo, colorSeed).map(({ item, placement, size, hue, title }) =>
+    `<div class="cafe-tile" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" style="grid-column:${placement.x+1}/span ${size.width};grid-row:${placement.y+1}/span ${size.height};--tile-hue:${hue}"><span>${escapeHtml(item.name)}</span></div>`);
   return `<div class="cafe-store"><h3>${storeNo}号店</h3><div class="cafe-board" aria-label="${storeNo}号店 20×20マス">${cells.join("")}${rendered.join("")}</div><p class="note">配置家具：${store.placements.length}個／ポップアップ用空きマス：6個</p></div>`;
+}
+
+/** 2店舗の配置図をPNGとして端末に保存する（画面の配色とは無関係に、常に明るい配色）。 */
+function exportCafeImage() {
+  const best = currentCafeResult;
+  if (!best) return;
+  const cell = 36, board = cell * 20, pad = 24, head = 40, gap = 32;
+  const canvas = document.createElement("canvas");
+  canvas.width = pad * 2 + board * 2 + gap;
+  canvas.height = pad * 2 + head + board;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const font = "'Hiragino Sans','Yu Gothic','Meiryo',sans-serif";
+  const seed = best.layoutSeed ?? best.seed;
+  [best.store1, best.store2].forEach((store, i) => {
+    const ox = pad + i * (board + gap), oy = pad + head;
+    ctx.fillStyle = "#26364a";
+    ctx.font = `bold 22px ${font}`;
+    ctx.textBaseline = "middle";
+    ctx.fillText(`${i + 1}号店`, ox, pad + head / 2);
+    ctx.fillStyle = "#f9fbfd";
+    ctx.fillRect(ox, oy, board, board);
+    const popup = new Set((store.popupEmptyCells || []).map(c => `${c.x},${c.y}`));
+    ctx.strokeStyle = "#e1e7ee";
+    ctx.lineWidth = 1;
+    ctx.textAlign = "center";
+    for (let y = 0; y < 20; y++) for (let x = 0; x < 20; x++) {
+      if (popup.has(`${x},${y}`)) {
+        ctx.fillStyle = "#e3eefa";
+        ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
+        ctx.fillStyle = "#57718b";
+        ctx.font = `bold 12px ${font}`;
+        ctx.fillText("空", ox + x * cell + cell / 2, oy + y * cell + cell / 2);
+      }
+      ctx.strokeRect(ox + x * cell + 0.5, oy + y * cell + 0.5, cell, cell);
+    }
+    for (const { item, placement, size, hue } of layoutBoardTiles(store, i + 1, seed)) {
+      const x = ox + placement.x * cell, y = oy + placement.y * cell, w = size.width * cell, h = size.height * cell;
+      ctx.fillStyle = `hsl(${hue} 65% 86%)`;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = `hsl(${hue} 34% 48%)`;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+      // 名前を枠に収まるよう折り返す（文字単位）。
+      let fs = 13;
+      let lines = [];
+      for (; fs >= 8; fs--) {
+        const perLine = Math.max(1, Math.floor((w - 6) / fs));
+        lines = [];
+        const chars = [...item.name];
+        for (let k = 0; k < chars.length; k += perLine) lines.push(chars.slice(k, k + perLine).join(""));
+        if (lines.length * fs * 1.15 <= h - 4) break;
+      }
+      ctx.fillStyle = "#26364a";
+      ctx.font = `${fs}px ${font}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const lineHeight = fs * 1.15;
+      const top = y + h / 2 - (lines.length * lineHeight) / 2 + lineHeight / 2;
+      lines.slice(0, Math.max(1, Math.floor((h - 4) / lineHeight))).forEach((line, k) => ctx.fillText(line, x + w / 2, top + k * lineHeight));
+    }
+    ctx.strokeStyle = "#7e8fa2";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(ox, oy, board, board);
+  });
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ホル式カフェデザイン_配置図.png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }, "image/png");
 }
 
 function renderCafeResult(best, mode = getCafeMode(), progress = null, targetIds = cafeTargets) {
@@ -357,7 +463,7 @@ function renderCafeResult(best, mode = getCafeMode(), progress = null, targetIds
   currentCafeMode = mode;
   $("#cafe-boards-top").innerHTML = `<div class="cafe-boards">${renderCafeBoard(best.store1,1,best.layoutSeed ?? best.seed)}${renderCafeBoard(best.store2,2,best.layoutSeed ?? best.seed)}</div>`;
   $("#cafe-result").innerHTML = `
-    <div class="cafe-result-actions"><button type="button" class="button button-secondary" id="save-cafe-layout" ${progress ? "disabled" : ""}>この配置を保存</button></div>
+    <div class="cafe-result-actions"><button type="button" class="button button-secondary" id="export-cafe-image" ${progress ? "disabled" : ""}>画像に出力</button><button type="button" class="button button-secondary" id="save-cafe-layout" ${progress ? "disabled" : ""}>この配置を保存</button></div>
     <div class="cafe-result-summary"><div><span>${metricTitle}</span><strong>${metricValue}</strong></div><div><span>全生徒の1日期待EXP</span><strong>${best.totalExpectedDailyExp.toFixed(1)} EXP</strong></div><div><span>${progress ? "探索進行" : "探索"}</span><strong>${progressText}</strong></div></div>
     <p class="note">${escapeHtml(noteText)} 抽選試行：${best.sampleCount.toLocaleString("ja-JP")}回　配置の乱数の種：${best.layoutSeed ?? "-"}（設定タブに入力すると同じ配置を再現できます）</p>
     ${layoutQualityLine(best)}
@@ -375,7 +481,7 @@ function layoutQualityLine(best) {
   const other = best.nonTarget
     ? `／育成対象以外の生徒の訪問確率：合計 ${best.nonTarget.totalVisitProbability.toFixed(2)}人分（1更新あたり、2店舗で計10人中）・最大 ${(best.nonTarget.maxVisitProbability * 100).toFixed(1)}%（${escapeHtml(best.nonTarget.maxStudentName)}）`
     : "";
-  return `<p class="note">空きマス（ポップアップ用6マスを除く）：1号店 ${m.store1.emptyCells}／2号店 ${m.store2.emptyCells}${m.fillAdded ? `（効果の変わらない余り家具を${m.fillAdded}個追加）` : ""}／同じ家具が向きを揃えて隣り合う組：${pairs}（ずれた接し方：${skew}）${other}</p>`;
+  return `<p class="note">空きマス（ポップアップ用6マスを除く）：1号店 ${m.store1.emptyCells}／2号店 ${m.store2.emptyCells}${m.fillAdded ? `（効果の変わらない余り家具を${m.fillAdded}個追加）` : ""}／同じ家具が向きを揃えて隣り合う組：${pairs}（ずれた接し方：${skew}）／空きマスの離れ島：1号店 ${m.store1.gapIslands ?? 0}・2号店 ${m.store2.gapIslands ?? 0}／下4行の外にある空きマス：1号店 ${m.store1.gapOutsideBottom ?? 0}・2号店 ${m.store2.gapOutsideBottom ?? 0}${other}</p>`;
 }
 
 function loadCafeLayouts() {
@@ -537,7 +643,7 @@ function runCafeOptimization() {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=43", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=44", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -736,10 +842,12 @@ $("#gift-search").addEventListener("input", renderGiftInventory);
 $("#gift-type-filter").addEventListener("change", renderGiftInventory);
 $("#furniture-search").addEventListener("input", renderFurnitureInventory);
 $("#furniture-rank-filter").addEventListener("change", renderFurnitureInventory);
+$("#furniture-type-filter").addEventListener("change", renderFurnitureInventory);
 $("#run-cafe-optimization").addEventListener("click", runCafeOptimization);
 $("#cancel-cafe-optimization").addEventListener("click", cancelCafeOptimization);
 $("#cafe-result").addEventListener("click", event => {
   if (event.target.closest("#save-cafe-layout")) saveCafeLayout();
+  if (event.target.closest("#export-cafe-image")) exportCafeImage();
 });
 $("#cafe-saved-layouts").addEventListener("click", handleCafeSavedLayoutAction);
 $("#cafe-saved-layouts").addEventListener("change", handleCafeCompareChange);

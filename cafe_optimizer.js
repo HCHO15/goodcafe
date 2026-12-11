@@ -1,8 +1,8 @@
-import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=43';
-import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=43';
+import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=44';
+import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=44';
 
 // 画面に出るエラーで、実際に動いているコードの版を確認できるようにする
-const OPTIMIZER_VERSION = 'v12-nontarget-layoutseed';
+const OPTIMIZER_VERSION = 'v13-gap-bottom';
 const BOX_IDS = ['white', 'blue', 'orange', 'purple'];
 const RANK_TO_BOX = { 初級: 'white', 中級: 'blue', 上級: 'orange', 最上級: 'purple' };
 
@@ -409,6 +409,34 @@ function evaluateCandidate({ cafeData, targetIds, store1, store2, sampleCount, s
 // ---------- きれいな並び・空きマス埋め（位置は訪問確率に影響しないため、見た目のための処理） ----------
 const FILL_TOLERANCE = 0.003; // 空きマス埋めで許す、育成対象の期待訪問数の減少（現在値に対する割合）
 
+/** 空きマス（家具のないマス）の評価用。島（つながっていない空き領域）の数と、下4行の外にある空きマスの数。 */
+const GAP_BOTTOM_ROWS = 4;
+function gapStats(grid) {
+  const N = CAFE_GRID_SIZE;
+  const seen = Array.from({ length: N }, () => Array(N).fill(false));
+  let components = 0;
+  let free = 0;
+  let outsideBottom = 0;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (grid[y][x]) continue;
+    free++;
+    if (y < N - GAP_BOTTOM_ROWS) outsideBottom++;
+    if (seen[y][x]) continue;
+    components++;
+    const stack = [[x, y]];
+    seen[y][x] = true;
+    while (stack.length) {
+      const [cx, cy] = stack.pop();
+      for (const [nx, ny] of [[cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]]) {
+        if (nx < 0 || ny < 0 || nx >= N || ny >= N || seen[ny][nx] || grid[ny][nx]) continue;
+        seen[ny][nx] = true;
+        stack.push([nx, ny]);
+      }
+    }
+  }
+  return { free, islands: Math.max(0, components - 1), outsideBottom };
+}
+
 function rectOf(placement, item) {
   const size = dimensions(item, placement.rotation ?? 0, placement.wallEdge);
   return { id: item.id, x: placement.x, y: placement.y, width: size.width, height: size.height };
@@ -466,7 +494,14 @@ function chooseTidyPosition(layout, item, preferredRotation, random) {
       else if (relation === 'misaligned') misaligned++;
     }
     const rotationPenalty = !item.wallRequired && preferredRotation != null && c.rotation !== preferredRotation ? 3 : 0;
-    const value = aligned * 12 - misaligned * 6 + perimeterContact(layout.grid, c) * 0.5 - rotationPenalty + random() * 0.3;
+    // 1×1の家具は「隣り合わせ」より「隙間を埋める」ことを優先する。
+    const single = furnitureArea(item) === 1;
+    const alignWeight = single ? 1.5 : 12;
+    const misalignWeight = single ? 0.5 : 6;
+    const contactWeight = single ? 1.6 : 0.5;
+    // 上（家具を詰める側）から置くと、空きマスが下側に集まる。
+    const gravity = (c.y + c.height - 1) * 0.35;
+    const value = aligned * alignWeight - misaligned * misalignWeight + perimeterContact(layout.grid, c) * contactWeight - gravity - rotationPenalty + random() * 0.3;
     if (!best || value > best.value) best = { value, candidate: c };
   }
   return best ? best.candidate : null;
@@ -529,24 +564,33 @@ function tidyMetrics(layout, furnitureById) {
   let alignedPairs = 0;
   let misalignedPairs = 0;
   let extraFragments = 0;
+  let weightedScore = 0;
   for (const rects of byId.values()) {
+    // 1×1の家具どうしの並びは重みを下げる（隙間をなくす方を優先）。
+    const w = rects[0].width * rects[0].height === 1 ? 0.15 : 1;
     const parent = rects.map((_, i) => i);
     const find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
     for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
       const relation = sameFurnitureRelation(rects[i], rects[j]);
-      if (relation === 'aligned') { alignedPairs++; parent[find(i)] = find(j); }
-      else if (relation === 'misaligned') misalignedPairs++;
+      if (relation === 'aligned') { alignedPairs++; weightedScore += 10 * w; parent[find(i)] = find(j); }
+      else if (relation === 'misaligned') { misalignedPairs++; weightedScore -= 8 * w; }
     }
-    extraFragments += new Set(rects.map((_, i) => find(i))).size - 1;
+    const fragments = new Set(rects.map((_, i) => find(i))).size - 1;
+    extraFragments += fragments;
+    weightedScore -= fragments * 6 * w;
   }
   const visual = measureVisualQuality({ placements: layout.placements }, furnitureById).score;
   const occupied = layout.rects.reduce((sum, r) => sum + r.width * r.height, 0);
+  const gaps = gapStats(layout.grid);
   return {
     alignedPairs,
     misalignedPairs,
     extraFragments,
     emptyCells: Math.max(0, CAFE_GRID_SIZE * CAFE_GRID_SIZE - occupied - POPUP_EMPTY_CELL_COUNT),
-    score: alignedPairs * 10 - misalignedPairs * 8 - extraFragments * 6 + visual * 0.05
+    gapIslands: gaps.islands,
+    gapOutsideBottom: gaps.outsideBottom,
+    // 空きマスは「つながっている」「下4行に集まる」を強く評価する。
+    score: weightedScore - gaps.islands * 25 - gaps.outsideBottom * 2.5 + visual * 0.05
   };
 }
 
@@ -672,6 +716,7 @@ function finalizeLayout(best, { furnitureById, furnitureData, surrogate, populat
  */
 function choosePopupCells(grid) {
   const N = CAFE_GRID_SIZE;
+  const bottomStart = N - GAP_BOTTOM_ROWS;
   const free = (x, y) => x >= 1 && y >= 1 && x <= N - 2 && y <= N - 2 && !grid[y][x];
   const blocked = (x, y) => x < 0 || y < 0 || x >= N || y >= N || Boolean(grid[y][x]);
   const touching = (cells) => {
@@ -682,20 +727,46 @@ function choosePopupCells(grid) {
     }
     return n;
   };
+  // 下4行にあるほど高評価、次いで壁・家具に接している（隙間を使う）ほど高評価。
+  const score = cells => cells.filter(c => c.y >= bottomStart).length * 4 + touching(cells);
   let best = null;
   for (const [w, h] of [[3, 2], [2, 3]]) {
     for (let y = 1; y + h <= N - 1; y++) for (let x = 1; x + w <= N - 1; x++) {
       const cells = [];
       for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) cells.push({ x: xx, y: yy });
       if (!cells.every(c => free(c.x, c.y))) continue;
-      const score = touching(cells);
-      if (!best || score > best.score) best = { cells, score };
+      const value = score(cells);
+      if (!best || value > best.value) best = { cells, value };
     }
   }
   if (best) return best.cells;
+  // 塊が無いときは、つながった6マスを空きマスから育てて選ぶ。
+  let bestGrown = null;
+  for (let y = 1; y <= N - 2; y++) for (let x = 1; x <= N - 2; x++) {
+    if (!free(x, y)) continue;
+    const cells = [{ x, y }];
+    const has = new Set([`${x},${y}`]);
+    while (cells.length < 6) {
+      let pick = null;
+      for (const c of cells) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = c.x + dx;
+        const ny = c.y + dy;
+        if (!free(nx, ny) || has.has(`${nx},${ny}`)) continue;
+        const value = score([...cells, { x: nx, y: ny }]);
+        if (!pick || value > pick.value) pick = { x: nx, y: ny, value };
+      }
+      if (!pick) break;
+      cells.push({ x: pick.x, y: pick.y });
+      has.add(`${pick.x},${pick.y}`);
+    }
+    if (cells.length < 6) continue;
+    const value = score(cells);
+    if (!bestGrown || value > bestGrown.value) bestGrown = { cells, value };
+  }
+  if (bestGrown) return bestGrown.cells;
   const cells = [];
   for (let y = 1; y <= N - 2; y++) for (let x = 1; x <= N - 2; x++) if (free(x, y)) cells.push({ x, y });
-  return cells.length >= 6 ? cells.sort((a, b) => touching([b]) - touching([a])).slice(0, 6) : [];
+  return cells.length >= 6 ? cells.sort((a, b) => score([b]) - score([a])).slice(0, 6) : [];
 }
 
 function shuffle(items, random) {

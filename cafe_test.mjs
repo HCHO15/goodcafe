@@ -524,3 +524,19 @@ console.log('All cafe optimizer tests passed.');
   const committed = pop.studentVisits(stores);
   for (let i = 0; i < all.length; i++) assert.ok(Math.abs(after[i] - committed[i]) < 1e-9);
 }
+
+// ===== 空きマス：つながっていて、下4行に集まる（家具が十分あるとき） =====
+{
+  const gd = JSON.parse(await readFile(new URL('./gift_optimization_data.json', import.meta.url), 'utf8'));
+  const fd = JSON.parse(await readFile(new URL('./furniture_data.json', import.meta.url), 'utf8'));
+  const cd = buildCafeData(gd, fd);
+  const targets = gd.students.filter(s => fd.furniture.some(f => f.studentIds.includes(s.sourceVariantId))).slice(0, 10).map(s => s.sourceVariantId);
+  const owned = Object.fromEntries(fd.furniture.filter(x => x.studentIds.some(i => targets.includes(i))).map(x => [x.id, 25]));
+  const r = await optimizeCafeFurniture({ cafeData: cd, furnitureData: fd, targetStudentIds: targets, ownedCounts: owned, iterations: 10, sampleCount: 100, finalSampleCount: 100, layoutSeed: 5 });
+  for (const [store, m] of [[r.store1, r.layoutMetrics.store1], [r.store2, r.layoutMetrics.store2]]) {
+    assert.equal(m.gapIslands, 0, '空きマスに離れ島がない');
+    assert.equal(m.gapOutsideBottom, 0, '空きマスは下4行に集まる');
+    assert.equal(store.popupEmptyCells.length, 6);
+    assert.ok(store.popupEmptyCells.every(c => c.y >= 16), 'ポップアップ用6マスは下4行');
+  }
+}

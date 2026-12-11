@@ -12,11 +12,11 @@
       document.documentElement.dataset.theme = dark ? "dark" : "light";
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=43">
+  <link rel="stylesheet" href="./style.css?v=44">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="eyebrow">BLUE ARCHIVE 非公式ツール</span><h1>ホル式カフェデザイン</h1></div>
+  <div class="brand"><h1>ホル式カフェデザイン</h1></div>
   <nav class="tabs" aria-label="メインメニュー">
     <button class="tab active" data-tab="input">入力</button>
     <button class="tab" data-tab="output">結果</button>
@@ -34,7 +34,7 @@
     </section>
     <section class="pane" id="pane-furniture">
       <div class="pane-head"><h2>家具</h2><span class="summary-note">所持数</span>
-        <div class="pane-tools"><input id="furniture-search" class="search-input" type="search" placeholder="家具名・対応生徒で検索"><select id="furniture-rank-filter" aria-label="家具ランク"><option value="all">全ランク</option><option>最上級</option><option>上級</option><option>中級</option><option>初級</option></select></div></div>
+        <div class="pane-tools"><input id="furniture-search" class="search-input" type="search" placeholder="家具名・対応生徒で検索"><select id="furniture-rank-filter" aria-label="家具ランク"><option value="all">全ランク</option><option>最上級</option><option>上級</option><option>中級</option><option>初級</option></select><select id="furniture-type-filter" aria-label="家具の種類"><option value="all">全種類</option></select></div></div>
       <div class="pane-body"><div id="furniture-inventory" class="tile-inventory furniture-tiles"></div></div>
     </section>
     <section class="pane" id="pane-gifts">
@@ -103,5 +103,5 @@
   </div>
 </section>
 </main>
-<script type="module" src="./app.js?v=43"></script>
+<script type="module" src="./app.js?v=44"></script>
 </body></html>

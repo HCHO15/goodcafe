@@ -123,7 +123,7 @@ th{color:var(--k34);background:var(--k29);font-weight:600}
 @media(max-width:720px){.cafe-actions{width:100%;flex-direction:column-reverse}.cafe-actions button{width:100%}}
 
 /* saved cafe layouts */
-.cafe-result-actions{display:flex;justify-content:flex-end;margin:0 0 12px}
+.cafe-result-actions{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
 .cafe-result-actions .button{min-height:36px}
 .cafe-saved-section{margin-top:18px}
 .cafe-saved-section .button-small{padding:5px 9px;font-size:.82rem}
