@@ -1,5 +1,5 @@
-import { buildCafeData } from "./cafe_data.js?v=45";
-import { optimizeCafeFurniture } from "./cafe_optimizer.js?v=45";
+import { buildCafeData } from "./cafe_data.js?v=46";
+import { optimizeCafeFurniture } from "./cafe_optimizer.js?v=46";
 
 self.onmessage = event => {
   try {
@@ -18,6 +18,7 @@ self.onmessage = event => {
       refinementPasses: options.refinementPasses ?? 2,
       refinementCandidates: options.refinementCandidates ?? 16,
       touchesPerUpdate: options.touchesPerUpdate,
+      fixedObjects: options.fixedObjects ?? null,
       ...(Number.isInteger(options.layoutSeed) ? { layoutSeed: options.layoutSeed } : {}),
       onProgress: progress => self.postMessage({ type: "progress", progress })
     });

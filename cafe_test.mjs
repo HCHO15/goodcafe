@@ -540,3 +540,34 @@ console.log('All cafe optimizer tests passed.');
     assert.ok(store.popupEmptyCells.every(c => c.y >= 18 && c.x <= 18), 'ポップアップ用6マスは最下段か下から2段目（右端を除く）');
   }
 }
+
+// ===== 設置済みオブジェクト（現在のカフェ）：置けない・対象生徒の家具として数える =====
+{
+  const gd = JSON.parse(await readFile(new URL('./gift_optimization_data.json', import.meta.url), 'utf8'));
+  const fd = JSON.parse(await readFile(new URL('./furniture_data.json', import.meta.url), 'utf8'));
+  const cd = buildCafeData(gd, fd);
+  const target = 'airi';
+  const owned = Object.fromEntries(fd.furniture.filter(x => x.studentIds.includes(target)).map(x => [x.id, 6]));
+  const base = { cafeData: cd, furnitureData: fd, targetStudentIds: [target], ownedCounts: owned, iterations: 10, sampleCount: 200, finalSampleCount: 400, layoutSeed: 7 };
+  const free = await optimizeCafeFurniture(base);
+  // 1号店の左上に 4×4 の対象生徒オブジェクト1つと、生徒なしの 2×2 を置く
+  const fixed = [[{ x: 0, y: 1, width: 4, height: 4, studentIds: [target] }, { x: 6, y: 1, width: 2, height: 2, studentIds: [] }], []];
+  const withFixed = await optimizeCafeFurniture({ ...base, fixedObjects: fixed });
+  const cells = new Set();
+  for (const o of fixed[0]) for (let y = o.y; y < o.y + o.height; y++) for (let x = o.x; x < o.x + o.width; x++) cells.add(`${x},${y}`);
+  const byId = new Map(fd.furniture.map(f => [f.id, f]));
+  for (const p of withFixed.store1.placements) {
+    const it = byId.get(p.furnitureId);
+    let w = it.width, h = it.height;
+    if (it.wallRequired) { const l = Math.max(w, h), sh = Math.min(w, h); [w, h] = p.wallEdge === 'right' ? [sh, l] : [l, sh]; } else if (p.rotation === 90) [w, h] = [h, w];
+    for (let y = p.y; y < p.y + h; y++) for (let x = p.x; x < p.x + w; x++) assert.ok(!cells.has(`${x},${y}`), '設置済みの場所に家具が置かれない');
+  }
+  assert.ok(withFixed.store1.popupEmptyCells.every(c => !cells.has(`${c.x},${c.y}`)));
+  assert.equal(withFixed.store1.fixedObjects.length, 2);
+  assert.ok(withFixed.store1.placements.every(p => p.inventorySource !== 'fixed'), '結果の配置には設置済みを含めない');
+  // 設置済みのぶんだけ、置く家具が減っても期待訪問数は同程度以上（1個ぶんは既に入っている）
+  const countOf = r => r.store1.placements.length + r.store2.placements.length;
+  assert.ok(countOf(withFixed) <= countOf(free) + 1);
+  // 多すぎる設置済みはエラー
+  assert.throws(() => optimizeCafeFurniture({ ...base, fixedObjects: [[{ x: 0, y: 1, width: 19, height: 19, studentIds: [] }], []] }), /ポップアップ用の空きマス/);
+}

@@ -1,8 +1,8 @@
-import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=45';
-import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=45';
+import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=46';
+import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=46';
 
 // 画面に出るエラーで、実際に動いているコードの版を確認できるようにする
-const OPTIMIZER_VERSION = 'v13-gap-bottom';
+const OPTIMIZER_VERSION = 'v14-fixed-objects';
 const BOX_IDS = ['white', 'blue', 'orange', 'purple'];
 const RANK_TO_BOX = { 初級: 'white', 中級: 'blue', 上級: 'orange', 最上級: 'purple' };
 
@@ -60,6 +60,69 @@ function furnitureArea(item) {
   return Math.max(1, item.width * item.height);
 }
 
+/**
+ * 「現在のカフェ」で設置済みとして入力されたオブジェクトを、動かせない疑似家具として扱う。
+ * 各オブジェクトは、対象に選んだ生徒ぜんいんに対応する家具1個として数える。
+ * fixedObjects = [[{x,y,width,height,studentIds}...] (1号店), [...] (2号店)]
+ */
+function buildFixedContext(cafeData, furnitureData, fixedObjects) {
+  const perStore = [[], []];
+  const output = [[], []];
+  const pseudo = [];
+  const size = CAFE_GRID_SIZE;
+  for (const storeIndex of [0, 1]) {
+    const list = Array.isArray(fixedObjects?.[storeIndex]) ? fixedObjects[storeIndex] : [];
+    const occupied = new Set();
+    let eligibleBlocked = 0;
+    list.forEach((object, k) => {
+      const { x, y, width, height } = object ?? {};
+      const label = `${storeIndex + 1}号店の設置済みオブジェクト${k + 1}`;
+      if (![x, y, width, height].every(Number.isInteger) || width < 1 || height < 1 || x < 0 || y < 0 || x + width > size || y + height > size) {
+        throw new RangeError(`${label}が盤面の範囲外です。`);
+      }
+      for (let yy = y; yy < y + height; yy++) for (let xx = x; xx < x + width; xx++) {
+        const key = `${xx},${yy}`;
+        if (occupied.has(key)) throw new RangeError(`${label}が他のオブジェクトと重なっています。`);
+        occupied.add(key);
+        if (yy >= 1 && xx <= size - 2) eligibleBlocked++;
+      }
+      const studentIds = [...new Set((object.studentIds ?? []).filter(id => cafeData.studentsById.has(id)))];
+      const item = {
+        id: `fixed_s${storeIndex + 1}_${k + 1}`,
+        name: '設置済みオブジェクト',
+        rank: '設置済み',
+        type: '設置済み',
+        width, height,
+        rotatable: false,
+        wallRequired: false,
+        wallEdges: [],
+        wallAlignedSideLength: null,
+        studentIds,
+        studentNames: studentIds.map(id => cafeData.studentsById.get(id).studentName),
+        unresolvedStudentNames: [],
+        fixedPosition: { x, y }
+      };
+      pseudo.push(item);
+      perStore[storeIndex].push(item);
+      output[storeIndex].push({ x, y, width, height, studentIds });
+    });
+    if ((size - 1) * (size - 1) - eligibleBlocked < POPUP_EMPTY_CELL_COUNT) {
+      throw new RangeError(`${storeIndex + 1}号店の設置済みオブジェクトが多すぎて、ポップアップ用の空きマス${POPUP_EMPTY_CELL_COUNT}個を確保できません。`);
+    }
+  }
+  if (!pseudo.length) return { cafeData, furnitureData, perStore, output };
+  const furnitureById = new Map(cafeData.furnitureById);
+  for (const item of pseudo) {
+    furnitureById.set(item.id, { ...item, linkedStudents: item.studentIds.map(id => cafeData.studentsById.get(id)) });
+  }
+  return {
+    cafeData: { ...cafeData, furniture: [...cafeData.furniture, ...pseudo], furnitureById },
+    furnitureData: { ...furnitureData, furniture: [...furnitureData.furniture, ...pseudo] },
+    perStore,
+    output
+  };
+}
+
 function newGrid() {
   const grid = Array.from({ length: CAFE_GRID_SIZE }, () => Array(CAFE_GRID_SIZE).fill(false));
   grid.freeInterior = (CAFE_GRID_SIZE - 1) * (CAFE_GRID_SIZE - 1);
@@ -79,10 +142,21 @@ function createEmptyStoreState() {
  * Jointly chooses furniture, store and an actually free position.
  * A unit is never assigned to a store before its footprint has been checked.
  */
-function planAndPlaceStores(requests, furnitureById, surrogate, random, population) {
+function planAndPlaceStores(requests, furnitureById, surrogate, random, population, fixedItems = [[], []]) {
   const states = [createEmptyStoreState(), createEmptyStoreState()];
   const surrogateStores = [surrogate.newStore(), surrogate.newStore()];
   const populationStores = [population.surrogate.newStore(), population.surrogate.newStore()];
+  // 設置済みオブジェクトは最初に置き、対象生徒の家具として数える。
+  fixedItems.forEach((items, storeIndex) => {
+    for (const item of items) {
+      const state = states[storeIndex];
+      mark(state.grid, item.fixedPosition.x, item.fixedPosition.y, item.width, item.height, item.id);
+      state.placements.push({ furnitureId: item.id, x: item.fixedPosition.x, y: item.fixedPosition.y, rotation: 0, inventorySource: 'fixed' });
+      state.area += furnitureArea(item);
+      surrogate.commit(surrogateStores, storeIndex, item);
+      population.surrogate.commit(populationStores, storeIndex, item);
+    }
+  });
   const unplacedUnits = [];
   // Randomize a stable priority once per request. The previous comparator
   // sampled randomness during Array.sort, which is non-transitive and can
@@ -258,6 +332,7 @@ function countContact(grid, x, y, width, height, furnitureId) {
 }
 
 function candidatePositions(item) {
+  if (item.fixedPosition) return [{ x: item.fixedPosition.x, y: item.fixedPosition.y, width: item.width, height: item.height, rotation: 0 }];
   const candidates = [];
   const orientations = item.wallRequired
     ? ['top', 'right']
@@ -291,7 +366,7 @@ function createStoreLayout(units, furnitureById, random) {
   const placements = [];
   const ordered = units.map((unit, index) => {
     const item = furnitureById.get(unit.furnitureId);
-    const priority = Math.log1p(furnitureArea(item)) + (random() - 0.5) * 1.35;
+    const priority = Math.log1p(furnitureArea(item)) + (random() - 0.5) * 1.35 + (item.fixedPosition ? 1000 : 0);
     return { unit, index, priority };
   }).sort((a, b) => b.priority - a.priority || a.index - b.index)
     .map(entry => entry.unit);
@@ -541,7 +616,7 @@ function tidyPackOnce(units, furnitureById, random) {
   }
   const order = [...groups.entries()].map(([id, list]) => ({
     id, list,
-    priority: Math.log1p(furnitureArea(furnitureById.get(id)) * list.length) + (random() - 0.5) * 0.8
+    priority: Math.log1p(furnitureArea(furnitureById.get(id)) * list.length) + (random() - 0.5) * 0.8 + (furnitureById.get(id).fixedPosition ? 1000 : 0)
   })).sort((a, b) => b.priority - a.priority);
   const layout = { placements: [], grid: newGrid(), rects: [] };
   for (const group of order) {
@@ -802,7 +877,7 @@ function isBetterCandidate(candidate, best) {
 function placementToUnit(placement) {
   return {
     furnitureId: placement.furnitureId,
-    source: placement.inventorySource === 'selection-box' ? 'selection-box' : 'owned',
+    source: placement.inventorySource === 'fixed' ? 'fixed' : placement.inventorySource === 'selection-box' ? 'selection-box' : 'owned',
     ...(placement.selectionBox ? { selectionBox: placement.selectionBox } : {})
   };
 }
@@ -842,8 +917,9 @@ function makeCandidateFromLayouts({ store1, store2, base, cafeData, targetStuden
  */
 export function optimizeCafeFurniture(options) {
   const {
-    cafeData,
-    furnitureData,
+    cafeData: cafeDataInput,
+    furnitureData: furnitureDataInput,
+    fixedObjects = null,
     targetStudentIds = [],
     mode = 'target-exp',
     ownedCounts = {},
@@ -859,7 +935,7 @@ export function optimizeCafeFurniture(options) {
     touchesPerUpdate = [1, 1],
     onProgress
   } = options ?? {};
-  if (!cafeData?.students || !cafeData?.furnitureById || !furnitureData?.furniture) {
+  if (!cafeDataInput?.students || !cafeDataInput?.furnitureById || !furnitureDataInput?.furniture) {
     throw new TypeError('cafeDataとfurnitureDataが必要です。');
   }
   if (!Array.isArray(targetStudentIds) || targetStudentIds.length === 0) {
@@ -870,6 +946,8 @@ export function optimizeCafeFurniture(options) {
   if (!Number.isInteger(sampleCount) || sampleCount < 1) throw new RangeError('sampleCountは1以上の整数にしてください。');
   if (!Number.isInteger(refinementPasses) || refinementPasses < 0 || refinementPasses > 10) throw new RangeError('refinementPassesは0〜10の整数にしてください。');
   if (!Number.isInteger(refinementCandidates) || refinementCandidates < 1 || refinementCandidates > 100) throw new RangeError('refinementCandidatesは1〜100の整数にしてください。');
+  const fixedContext = buildFixedContext(cafeDataInput, furnitureDataInput, fixedObjects);
+  const { cafeData, furnitureData } = fixedContext;
   for (const id of targetStudentIds) if (!cafeData.studentsById.has(id)) throw new Error(`育成対象生徒IDが見つかりません: ${id}`);
   if (!Array.isArray(touchesPerUpdate) || touchesPerUpdate.length !== 2 || touchesPerUpdate.some(v => !Number.isInteger(v) || v < 1 || v > 4)) {
     throw new RangeError('touchesPerUpdateは1〜4の整数2個で指定してください。');
@@ -905,12 +983,12 @@ export function optimizeCafeFurniture(options) {
   let best = null;
   const rejectionReasons = new Map(); // 検証で不採用になった理由（エラー表示用）
   for (let iteration = 1; iteration <= iterations; iteration++) {
-    const { requests, skippedUnits } = buildInventoryRequests({ furnitureData, ownedCounts, selectionBoxCounts, enabledSelectionBoxes }, targetStudentIds);
+    const { requests, skippedUnits } = buildInventoryRequests({ furnitureData: furnitureDataInput, ownedCounts, selectionBoxCounts, enabledSelectionBoxes }, targetStudentIds);
     // Owned units and selection-box units are assigned to a store, a furniture
     // (for box units) and a free position one by one, by the gain in expected
     // target visits (no fixed store split: it follows from F(m, n)).
     const selectedRequests = shuffle(requests, random);
-    const planned = planAndPlaceStores(selectedRequests, furnitureById, surrogate, random, population);
+    const planned = planAndPlaceStores(selectedRequests, furnitureById, surrogate, random, population, fixedContext.perStore);
     const { store1, store2 } = planned;
     const unplacedUnits = [...skippedUnits, ...planned.unplacedUnits];
 
@@ -993,7 +1071,7 @@ export function optimizeCafeFurniture(options) {
       const fromUnits = (fromNo === 1 ? best.store1 : best.store2).placements.map(placementToUnit);
       const toUnits = (fromNo === 1 ? best.store2 : best.store1).placements.map(placementToUnit);
       if (!fromUnits.length) continue;
-      const moves = shuffle(fromUnits.map((unit, index) => index), random).slice(0, Math.min(refinementCandidates, 4));
+      const moves = shuffle(fromUnits.map((unit, index) => index).filter(index => fromUnits[index].source !== 'fixed'), random).slice(0, Math.min(refinementCandidates, 4));
       for (const index of moves) {
         const moved = fromUnits[index];
         const newFrom = createStoreLayout(fromUnits.filter((unit, i) => i !== index), furnitureById, random);
@@ -1039,6 +1117,14 @@ export function optimizeCafeFurniture(options) {
     maxVisitProbability: topOther?.totalVisitProbability ?? 0,
     maxStudentName: topOther?.studentName ?? ''
   };
+
+  // 設置済みオブジェクトは配置結果から外し、別項目（fixedObjects）として返す。
+  const hasFixed = fixedContext.output.some(list => list.length);
+  const strip = (store, index) => (hasFixed
+    ? { ...store, placements: store.placements.filter(p => p.inventorySource !== 'fixed'), fixedObjects: fixedContext.output[index] }
+    : store);
+  best = { ...best, store1: strip(best.store1, 0), store2: strip(best.store2, 1) };
+  best.placedUnits = best.store1.placements.length + best.store2.placements.length;
 
   return {
     ...best,

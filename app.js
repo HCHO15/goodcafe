@@ -1,5 +1,5 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=45";
-import { buildCafeData } from "./cafe_data.js?v=45";
+import { optimizeGifts } from "./gift_optimizer.js?v=46";
+import { buildCafeData } from "./cafe_data.js?v=46";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -18,6 +18,7 @@ let furnitureData;
 let cafeData;
 let cafeTargets = [];
 let cafeWorker = null;
+let cafeNowApi = null;
 let currentCafeResult = null;
 let currentCafeMode = "target-exp";
 let comparedCafeLayoutIds = [];
@@ -353,9 +354,14 @@ function renderCafeBoard(store, storeNo, colorSeed = 0) {
     const key = `${x},${y}`;
     cells.push(`<div class="cafe-cell ${popup.has(key) ? "popup-cell" : ""}" style="grid-column:${x+1};grid-row:${y+1}">${popup.has(key) ? "空" : ""}</div>`);
   }
+  const fixedTiles = (store.fixedObjects || []).map(o => {
+    const names = (o.studentIds || []).map(id => giftData.students.find(s => s.sourceVariantId === id)?.studentName || id);
+    const title = `設置済み（現在のカフェ）／${o.width}×${o.height}／座標(${o.x},${o.y})${names.length ? `／対象：${names.join("、")}` : ""}`;
+    return `<div class="cafe-fixed" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" style="grid-column:${o.x+1}/span ${o.width};grid-row:${o.y+1}/span ${o.height}"><span>設置済み</span></div>`;
+  });
   const rendered = layoutBoardTiles(store, storeNo, colorSeed).map(({ item, placement, size, hue, title }) =>
     `<div class="cafe-tile" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" style="grid-column:${placement.x+1}/span ${size.width};grid-row:${placement.y+1}/span ${size.height};--tile-hue:${hue}"><span>${escapeHtml(item.name)}</span></div>`);
-  return `<div class="cafe-store"><h3>${storeNo}号店</h3><div class="cafe-board" aria-label="${storeNo}号店 20×20マス">${cells.join("")}${rendered.join("")}</div><p class="note">配置家具：${store.placements.length}個／ポップアップ用空きマス：6個</p></div>`;
+  return `<div class="cafe-store"><h3>${storeNo}号店</h3><div class="cafe-board" aria-label="${storeNo}号店 20×20マス">${cells.join("")}${fixedTiles.join("")}${rendered.join("")}</div><p class="note">配置家具：${store.placements.length}個／ポップアップ用空きマス：6個</p></div>`;
 }
 
 /** 2店舗の配置図をPNGとして端末に保存する（画面の配色とは無関係に、常に明るい配色）。 */
@@ -392,6 +398,20 @@ function exportCafeImage() {
         ctx.fillText("空", ox + x * cell + cell / 2, oy + y * cell + cell / 2);
       }
       ctx.strokeRect(ox + x * cell + 0.5, oy + y * cell + 0.5, cell, cell);
+    }
+    for (const o of store.fixedObjects || []) {
+      const x = ox + o.x * cell, y = oy + o.y * cell, w = o.width * cell, h = o.height * cell;
+      ctx.fillStyle = "#cfd8e3";
+      ctx.fillRect(x, y, w, h);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.strokeStyle = "#9fb0c3"; ctx.lineWidth = 2;
+      for (let k = -h; k < w; k += 10) { ctx.beginPath(); ctx.moveTo(x + k, y + h); ctx.lineTo(x + k + h, y); ctx.stroke(); }
+      ctx.restore();
+      ctx.strokeStyle = "#6b7f95"; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+      ctx.fillStyle = "#26364a"; ctx.font = `bold ${Math.min(13, Math.max(8, cell * 0.36))}px ${font}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (w >= cell * 2 || h >= cell * 2) ctx.fillText("設置済み", x + w / 2, y + h / 2);
     }
     for (const { item, placement, size, hue } of layoutBoardTiles(store, i + 1, seed)) {
       const x = ox + placement.x * cell, y = oy + placement.y * cell, w = size.width * cell, h = size.height * cell;
@@ -627,7 +647,7 @@ function runCafeOptimization() {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=45", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=46", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -659,7 +679,8 @@ function runCafeOptimization() {
       giftData, furnitureData, targetStudentIds: cafeTargets,
       mode: cafeMode,
       ownedCounts, selectionBoxCounts, enabledSelectionBoxes,
-      iterations, sampleCount, touchesPerUpdate, layoutSeed
+      iterations, sampleCount, touchesPerUpdate, layoutSeed,
+      fixedObjects: cafeNowApi ? cafeNowApi.getFixedObjects() : [[], []]
     });
   } catch (error) { alert(error.message || String(error)); }
 }
@@ -855,97 +876,311 @@ $("#clear-inputs").addEventListener("click", () => {
   renderStudentList(); renderGiftInventory(); renderBoxInventory(); saveInputs(); reflectGiftTargets();
 });
 
-/* ===== 現在のカフェ（1号店／2号店）：ドラッグで長方形を塗る ===== */
-(() => {
-  const SIZE = 20, KEY = "ba-cafe-now-v1";
+/* ===== 現在のカフェ（1号店／2号店）：長方形のオブジェクトを塗って置く ===== */
+cafeNowApi = (() => {
+  const SIZE = 20, KEY = "ba-cafe-now-v2";
   const COLORS = ["#f28b82", "#fbbc57", "#8fd18a", "#6cc3e8", "#8e9cf0", "#d58ae0"];
-  const board = $("#cafe-now-board");
-  if (!board) return;
-  const stage = $("#cafe-now-stage"), undoBtn = $("#cafe-now-undo");
   const UNDO_LIMIT = 5, ZOOM_MIN = 1, ZOOM_MAX = 6;
-  let store = 0, colorIdx = 0, drag = null, zoom = 1;
+  const board = $("#cafe-now-board");
+  if (!board) return { getFixedObjects: () => [[], []] };
+  const stage = $("#cafe-now-stage"), undoBtn = $("#cafe-now-undo"), selBar = $("#cafe-now-sel");
+  const dialog = $("#cafe-now-dialog");
+  let store = 0, colorIdx = 0, nextId = 1, zoom = 1;
+  let selectedId = null, moveMode = false, drag = null;
+  let objs = [[], []];
   const history = [[], []];
-  let data = [Array(SIZE * SIZE).fill(-1), Array(SIZE * SIZE).fill(-1)];
+  const clone = list => list.map(o => ({ ...o, students: [...o.students] }));
+
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (s && Array.isArray(s.data) && s.data.length === 2 && s.data.every(d => Array.isArray(d) && d.length === SIZE * SIZE)) {
-      data = s.data; colorIdx = Number(s.colorIdx) || 0;
+    if (s && Array.isArray(s.objs) && s.objs.length === 2) {
+      objs = s.objs.map(list => (Array.isArray(list) ? list.filter(o => [o.x, o.y, o.w, o.h].every(Number.isInteger)).map(o => ({ ...o, students: Array.isArray(o.students) ? o.students : [] })) : []));
+      colorIdx = Number(s.colorIdx) || 0;
+      nextId = Number(s.nextId) || 1 + Math.max(0, ...objs.flat().map(o => o.id || 0));
     }
   } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ objs, colorIdx, nextId })); } catch {} };
+  const list = () => objs[store];
+  const selected = () => list().find(o => o.id === selectedId) || null;
   const updateUndo = () => { undoBtn.disabled = history[store].length === 0; };
   const pushHistory = () => {
-    history[store].push({ cells: data[store].slice(), colorIdx });
+    history[store].push({ list: clone(list()), colorIdx });
     if (history[store].length > UNDO_LIMIT) history[store].shift();
     updateUndo();
   };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ data, colorIdx })); } catch {} };
-  board.innerHTML = Array.from({ length: SIZE * SIZE }, () => '<i class="cn-cell"></i>').join("");
-  const cells = [...board.children];
-  const rect = () => drag && {
-    x0: Math.min(drag.sx, drag.ex), x1: Math.max(drag.sx, drag.ex),
-    y0: Math.min(drag.sy, drag.ey), y1: Math.max(drag.sy, drag.ey)
+
+  // 盤面の背景マス（位置を明示して、オブジェクトと重なっても並びがずれないようにする）
+  board.innerHTML = Array.from({ length: SIZE * SIZE }, (_, i) => `<i class="cn-cell" style="grid-area:${Math.floor(i / SIZE) + 1}/${(i % SIZE) + 1}"></i>`).join("");
+  const objLayer = document.createElement("div");
+  objLayer.className = "cn-layer";
+  board.appendChild(objLayer);
+
+  const studentName = id => giftData?.students.find(s => s.sourceVariantId === id)?.studentName || id;
+  const occupiedBy = (ignoreId) => {
+    const grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
+    for (const o of list()) {
+      if (o.id === ignoreId) continue;
+      for (let y = o.y; y < o.y + o.h; y++) for (let x = o.x; x < o.x + o.w; x++) grid[y][x] = o.id;
+    }
+    return grid;
   };
-  function draw() {
-    const r = rect(), color = COLORS[colorIdx % COLORS.length];
-    cells.forEach((el, i) => {
-      const x = i % SIZE, y = Math.floor(i / SIZE);
-      const inDrag = r && x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1;
-      const c = inDrag ? color : (data[store][i] >= 0 ? COLORS[data[store][i]] : "");
-      el.style.background = c;
-      el.classList.toggle("is-preview", !!inDrag);
-    });
+  const objectAt = (x, y) => list().find(o => x >= o.x && x < o.x + o.w && y >= o.y && y < o.y + o.h) || null;
+  const rectFree = (grid, x0, y0, x1, y1) => {
+    if (x0 < 0 || y0 < 0 || x1 >= SIZE || y1 >= SIZE) return false;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (grid[y][x]) return false;
+    return true;
+  };
+
+  /** 始点から目標のマスまで長方形を広げる。ほかのオブジェクトにぶつかった方向では、それ以上広げない。 */
+  function growRect(grid, sx, sy, tx, ty) {
+    const dx = Math.sign(tx - sx) || 1, dy = Math.sign(ty - sy) || 1;
+    let ex = sx;
+    while (ex !== tx && !grid[sy][ex + dx] && ex + dx >= 0 && ex + dx < SIZE) ex += dx;
+    let ey = sy;
+    while (ey !== ty) {
+      const ny = ey + dy;
+      if (ny < 0 || ny >= SIZE) break;
+      if (!rectFree(grid, Math.min(sx, ex), Math.min(ny, sy), Math.max(sx, ex), Math.max(ny, sy))) break;
+      ey = ny;
+    }
+    return { x0: Math.min(sx, ex), x1: Math.max(sx, ex), y0: Math.min(sy, ey), y1: Math.max(sy, ey) };
   }
-  function cellAt(event) {
+
+  const pickColor = (rect) => {
+    const near = new Set();
+    for (const o of list()) {
+      const touch = o.x <= rect.x1 + 1 && o.x + o.w - 1 >= rect.x0 - 1 && o.y <= rect.y1 + 1 && o.y + o.h - 1 >= rect.y0 - 1;
+      if (touch) near.add(o.color);
+    }
+    for (let k = 0; k < COLORS.length; k++) {
+      const c = (colorIdx + k) % COLORS.length;
+      if (!near.has(c)) { colorIdx = (c + 1) % COLORS.length; return c; }
+    }
+    const c = colorIdx % COLORS.length;
+    colorIdx = (c + 1) % COLORS.length;
+    return c;
+  };
+
+  function draw() {
+    objLayer.innerHTML = "";
+    for (const o of list()) {
+      const el = document.createElement("div");
+      el.className = "cn-obj" + (o.id === selectedId ? " is-selected" : "") + (o.id === selectedId && moveMode ? " is-moving" : "");
+      el.style.cssText = `grid-area:${o.y + 1}/${o.x + 1}/span ${o.h}/span ${o.w};background:${COLORS[o.color % COLORS.length]}`;
+      if (o.students.length) {
+        el.title = `対象：${o.students.map(studentName).join("、")}`;
+        el.innerHTML = `<span class="cn-badge">${o.students.length}</span>`;
+      }
+      objLayer.appendChild(el);
+    }
+    if (drag?.type === "paint") {
+      const r = drag.rect;
+      const el = document.createElement("div");
+      el.className = "cn-obj is-preview";
+      el.style.cssText = `grid-area:${r.y0 + 1}/${r.x0 + 1}/span ${r.y1 - r.y0 + 1}/span ${r.x1 - r.x0 + 1};background:${COLORS[colorIdx % COLORS.length]}`;
+      objLayer.appendChild(el);
+    }
+    renderSelBar();
+  }
+
+  function renderSelBar() {
+    // 行の高さは常に確保する（出し入れで盤面がずれないように）。
+    const o = selected();
+    selBar.classList.toggle("is-empty", !o);
+    if (!o) { $("#cafe-now-names").textContent = "オブジェクトをクリックで選択"; return; }
+    $("#cafe-now-move").classList.toggle("is-active", moveMode);
+    $("#cafe-now-names").textContent = o.students.length ? `対象：${o.students.map(studentName).join("、")}` : "対象：未選択";
+  }
+
+  function select(id) {
+    if (selectedId !== id) moveMode = false;
+    selectedId = id;
+    draw();
+  }
+
+  const cellAt = event => {
     const b = board.getBoundingClientRect();
     const clamp = v => Math.max(0, Math.min(SIZE - 1, v));
     return {
-      x: clamp(Math.floor((event.clientX - b.left) / b.width * SIZE)),
-      y: clamp(Math.floor((event.clientY - b.top) / b.height * SIZE))
+      x: clamp(Math.floor((event.clientX - b.left - board.clientLeft) / board.clientWidth * SIZE)),
+      y: clamp(Math.floor((event.clientY - b.top - board.clientTop) / board.clientHeight * SIZE))
+    };
+  };
+
+  /** 選択中オブジェクトの端をつまんだか（拡大縮小）、中をつまんだか（移動）を返す。 */
+  function zoneOf(event, o) {
+    const b = board.getBoundingClientRect();
+    const cell = board.clientWidth / SIZE;
+    const px = event.clientX - b.left - board.clientLeft, py = event.clientY - b.top - board.clientTop;
+    const left = o.x * cell, top = o.y * cell, w = o.w * cell, h = o.h * cell;
+    if (px < left || px > left + w || py < top || py > top + h) return null;
+    const bandX = Math.min(cell * 0.4, w / 3), bandY = Math.min(cell * 0.4, h / 3);
+    return {
+      l: px - left < bandX, r: left + w - px < bandX,
+      t: py - top < bandY, b: top + h - py < bandY
     };
   }
+  const cursorFor = z => {
+    if (!z) return "";
+    const horiz = z.l || z.r, vert = z.t || z.b;
+    if (horiz && vert) return (z.l && z.t) || (z.r && z.b) ? "nwse-resize" : "nesw-resize";
+    if (horiz) return "ew-resize";
+    if (vert) return "ns-resize";
+    return "move";
+  };
+
   board.addEventListener("pointerdown", e => {
     if (e.button !== undefined && e.button !== 0) return;
     const c = cellAt(e);
-    drag = { sx: c.x, sy: c.y, ex: c.x, ey: c.y };
+    const hit = objectAt(c.x, c.y);
+    const sel = selected();
+    if (hit && sel && hit.id === sel.id && moveMode) {
+      const z = zoneOf(e, sel) || {};
+      const resizing = z.l || z.r || z.t || z.b;
+      drag = { type: resizing ? "resize" : "move", zone: z, start: c, orig: { x: sel.x, y: sel.y, w: sel.w, h: sel.h }, snapshot: clone(list()), colorIdx, changed: false };
+    } else if (hit) {
+      select(hit.id);
+      return;
+    } else {
+      if (selectedId !== null) { selectedId = null; moveMode = false; }
+      drag = { type: "paint", sx: c.x, sy: c.y, rect: { x0: c.x, x1: c.x, y0: c.y, y1: c.y } };
+    }
     board.setPointerCapture(e.pointerId);
     draw();
   });
+
   board.addEventListener("pointermove", e => {
-    if (!drag) return;
+    if (!drag) {
+      const sel = selected();
+      board.style.cursor = sel && moveMode ? cursorFor(zoneOf(e, sel)) || "" : "";
+      return;
+    }
     const c = cellAt(e);
-    if (c.x !== drag.ex || c.y !== drag.ey) { drag.ex = c.x; drag.ey = c.y; draw(); }
+    if (drag.type === "paint") {
+      drag.rect = growRect(occupiedBy(null), drag.sx, drag.sy, c.x, c.y);
+    } else {
+      const o = selected();
+      const grid = occupiedBy(o.id);
+      const orig = drag.orig;
+      if (drag.type === "move") {
+        const clampX = v => Math.max(0, Math.min(SIZE - orig.w, v)), clampY = v => Math.max(0, Math.min(SIZE - orig.h, v));
+        const nx = clampX(orig.x + c.x - drag.start.x), ny = clampY(orig.y + c.y - drag.start.y);
+        const tries = [[nx, ny], [nx, o.y], [o.x, ny]];
+        for (const [tx, ty] of tries) {
+          if (rectFree(grid, tx, ty, tx + orig.w - 1, ty + orig.h - 1)) {
+            if (tx !== o.x || ty !== o.y) { o.x = tx; o.y = ty; drag.changed = true; }
+            break;
+          }
+        }
+      } else {
+        const z = drag.zone;
+        let x0 = orig.x, x1 = orig.x + orig.w - 1, y0 = orig.y, y1 = orig.y + orig.h - 1;
+        // 辺を、カーソルの方向へ動かす。ほかのオブジェクトにぶつかったらそこで止める。
+        if (z.r) { let t = Math.max(x0, c.x); while (x1 < t && rectFree(grid, x1 + 1, y0, x1 + 1, y1)) x1++; while (x1 > t) x1--; }
+        if (z.l) { let t = Math.min(x1, c.x); while (x0 > t && rectFree(grid, x0 - 1, y0, x0 - 1, y1)) x0--; while (x0 < t) x0++; }
+        if (z.b) { let t = Math.max(y0, c.y); while (y1 < t && rectFree(grid, x0, y1 + 1, x1, y1 + 1)) y1++; while (y1 > t) y1--; }
+        if (z.t) { let t = Math.min(y1, c.y); while (y0 > t && rectFree(grid, x0, y0 - 1, x1, y0 - 1)) y0--; while (y0 < t) y0++; }
+        if (x0 !== o.x || y0 !== o.y || x1 - x0 + 1 !== o.w || y1 - y0 + 1 !== o.h) {
+          o.x = x0; o.y = y0; o.w = x1 - x0 + 1; o.h = y1 - y0 + 1; drag.changed = true;
+        }
+      }
+    }
+    draw();
   });
+
   const finish = commit => {
     if (!drag) return;
-    const r = rect();
+    const d = drag;
     drag = null;
-    if (commit) {
-      pushHistory();
-      for (let y = r.y0; y <= r.y1; y++) for (let x = r.x0; x <= r.x1; x++) data[store][y * SIZE + x] = colorIdx % COLORS.length;
-      colorIdx = (colorIdx + 1) % COLORS.length;
-      save();
+    if (d.type === "paint") {
+      if (commit) {
+        pushHistory();
+        const r = d.rect;
+        list().push({ id: nextId++, x: r.x0, y: r.y0, w: r.x1 - r.x0 + 1, h: r.y1 - r.y0 + 1, color: pickColor(r), students: [] });
+        save();
+      }
+    } else if (d.changed) {
+      if (commit) {
+        history[store].push({ list: d.snapshot, colorIdx: d.colorIdx });
+        if (history[store].length > UNDO_LIMIT) history[store].shift();
+        updateUndo();
+        save();
+      } else {
+        objs[store] = d.snapshot;
+      }
     }
     draw();
   };
   board.addEventListener("pointerup", () => finish(true));
   board.addEventListener("pointercancel", () => finish(false));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && selectedId !== null && !dialog.open) { selectedId = null; moveMode = false; draw(); }
+  });
+
+  // --- 選択中のオプション ---
+  $("#cafe-now-move").addEventListener("click", () => { moveMode = !moveMode; draw(); });
+  $("#cafe-now-delete").addEventListener("click", () => {
+    const o = selected();
+    if (!o) return;
+    pushHistory();
+    objs[store] = list().filter(x => x.id !== o.id);
+    selectedId = null; moveMode = false;
+    save(); draw();
+  });
+  $("#cafe-now-targets").addEventListener("click", () => openDialog());
+
+  function openDialog() {
+    const o = selected();
+    if (!o || !giftData) return;
+    const chosen = new Set(o.students);
+    const box = $("#cafe-now-student-list");
+    const search = $("#cafe-now-student-search");
+    const count = $("#cafe-now-student-count");
+    const students = sortStudentsByKana(giftData.students);
+    const render = () => {
+      const q = search.value.trim().toLocaleLowerCase("ja");
+      box.innerHTML = students.filter(s => !q || s.studentName.toLocaleLowerCase("ja").includes(q)).map(s =>
+        `<label class="cn-student"><input type="checkbox" value="${escapeHtml(s.sourceVariantId)}" ${chosen.has(s.sourceVariantId) ? "checked" : ""}>${escapeHtml(s.studentName)}</label>`).join("") || `<p class="note">該当する生徒がいません。</p>`;
+      count.textContent = `${chosen.size}人選択中`;
+    };
+    search.value = "";
+    box.onchange = event => {
+      const input = event.target;
+      if (input.matches("input[type=checkbox]")) { input.checked ? chosen.add(input.value) : chosen.delete(input.value); count.textContent = `${chosen.size}人選択中`; }
+    };
+    search.oninput = render;
+    $("#cafe-now-student-clear").onclick = () => { chosen.clear(); render(); };
+    $("#cafe-now-student-save").onclick = () => {
+      pushHistory();
+      o.students = students.map(s => s.sourceVariantId).filter(id => chosen.has(id));
+      save(); dialog.close(); draw();
+    };
+    render();
+    dialog.showModal();
+  }
+  $("#cafe-now-student-cancel").addEventListener("click", () => dialog.close());
+  $("#cafe-now-dialog-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+
+  // --- 店舗の切り替え・戻る・クリア ---
   document.querySelectorAll(".mini-tab").forEach(btn => btn.addEventListener("click", () => {
-    store = Number(btn.dataset.store); drag = null; updateUndo();
+    store = Number(btn.dataset.store); drag = null; selectedId = null; moveMode = false; updateUndo();
     document.querySelectorAll(".mini-tab").forEach(b => b.classList.toggle("active", b === btn));
     draw();
   }));
   $("#cafe-now-clear").addEventListener("click", () => {
-    if (!data[store].some(v => v >= 0) || !confirm(`${store + 1}号店の色塗りをクリアしますか？`)) return;
-    pushHistory(); data[store].fill(-1); save(); draw();
+    if (!list().length || !confirm(`${store + 1}号店のオブジェクトをすべて削除しますか？`)) return;
+    pushHistory(); objs[store] = []; selectedId = null; moveMode = false; save(); draw();
   });
   undoBtn.addEventListener("click", () => {
     const prev = history[store].pop();
     if (!prev) return;
-    data[store] = prev.cells; colorIdx = prev.colorIdx;
+    objs[store] = prev.list; colorIdx = prev.colorIdx;
+    if (!selected()) { selectedId = null; moveMode = false; }
     save(); updateUndo(); draw();
   });
 
-  // --- ホイールで拡大縮小（カーソル位置を中心に）。ミニタブ領域全体をビューポートとして使う ---
+  // --- ホイールで拡大縮小（カーソル位置を中心に） ---
   const fitSize = () => Math.max(40, Math.floor(Math.min(stage.clientWidth, stage.clientHeight)) - 2);
   const applySize = () => { const px = Math.round(fitSize() * zoom); board.style.width = board.style.height = px + "px"; };
   stage.addEventListener("wheel", e => {
@@ -961,11 +1196,16 @@ $("#clear-inputs").addEventListener("click", () => {
     stage.scrollTop += n.top + fy * n.height - e.clientY;
   }, { passive: false });
   new ResizeObserver(applySize).observe(stage);
-  applySize(); updateUndo();
-  draw();
+  applySize(); updateUndo(); draw();
+
+  return {
+    redraw: draw,
+    /** 最適化に渡す設置済みオブジェクト。[1号店, 2号店] */
+    getFixedObjects: () => objs.map(items => items.map(o => ({ x: o.x, y: o.y, width: o.w, height: o.h, studentIds: [...o.students] })))
+  };
 })();
 
-loadData().catch((err) => {
+loadData().then(() => cafeNowApi?.redraw?.()).catch((err) => {
   dataStatus.textContent = "データ読込エラー";
   dataStatus.classList.add("error");
   $("#results").textContent = err.message;
