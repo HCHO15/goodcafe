@@ -1,6 +1,6 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=50";
-import { buildCafeData } from "./cafe_data.js?v=50";
-import { planGapFillers } from "./cafe_gapfill.js?v=50";
+import { optimizeGifts } from "./gift_optimizer.js?v=51";
+import { buildCafeData } from "./cafe_data.js?v=51";
+import { planGapFillers } from "./cafe_gapfill.js?v=51";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -536,6 +536,7 @@ function renderCafeResult(best, mode = getCafeMode(), progress = null, targetIds
   ensureFillers(best);
   currentCafeResult = best;
   currentCafeMode = mode;
+  updateKeepButtons(Boolean(progress));
   $("#cafe-boards-top").innerHTML = `<div class="cafe-boards">${renderCafeBoard(best.store1,1,best.layoutSeed ?? best.seed)}${renderCafeBoard(best.store2,2,best.layoutSeed ?? best.seed)}</div>`;
   $("#cafe-result").innerHTML = `
     <div class="cafe-result-actions"><button type="button" class="button button-secondary" id="export-cafe-image" ${progress ? "disabled" : ""}>画像に出力</button><button type="button" class="button button-secondary" id="save-cafe-layout" ${progress ? "disabled" : ""}>この配置を保存</button></div>
@@ -669,7 +670,47 @@ function handleCafeSavedLayoutAction(event) {
   }
 }
 
-function runCafeOptimization() {
+/** 片方の店舗を固定して再計算するための準備。固定する店舗の家具を「設置済みオブジェクト」として渡し、使った分を所持数から引く。 */
+function prepareKeepStore(keepIndex, ownedCounts, selectionBoxCounts, fixedObjects) {
+  const prev = currentCafeResult;
+  const kept = keepIndex === 0 ? prev.store1 : prev.store2;
+  const objects = [...(kept.fixedObjects || []).map(o => ({ ...o }))];
+  for (const placement of kept.placements) {
+    const item = furnitureData.furniture.find(f => f.id === placement.furnitureId);
+    if (!item) continue;
+    const size = getCafePlacementSize(item, placement);
+    objects.push({ x: placement.x, y: placement.y, width: size.width, height: size.height, studentIds: [...(item.studentIds || [])] });
+    if (placement.inventorySource === "selection-box") {
+      selectionBoxCounts[placement.selectionBox] = Math.max(0, Number(selectionBoxCounts[placement.selectionBox] || 0) - 1);
+    } else {
+      ownedCounts[item.id] = Math.max(0, Number(ownedCounts[item.id] || 0) - 1);
+    }
+  }
+  fixedObjects[keepIndex] = objects;
+  return { keepIndex, kept: JSON.parse(JSON.stringify(kept)), layoutSeed: prev.layoutSeed ?? prev.seed };
+}
+
+/** 固定した店舗を元の配置に戻し、結果の合計値を合わせる。 */
+function mergeKeptStore(best, keep) {
+  if (!keep || !best?.store1 || !best?.store2) return;
+  const key = keep.keepIndex === 0 ? "store1" : "store2";
+  best[key] = JSON.parse(JSON.stringify(keep.kept));
+  const usage = { white: 0, blue: 0, orange: 0, purple: 0 };
+  for (const store of [best.store1, best.store2]) for (const p of store.placements) if (p.inventorySource === "selection-box") usage[p.selectionBox] = (usage[p.selectionBox] || 0) + 1;
+  const keptCount = keep.kept.placements.length;
+  best.requestedUnits = (best.requestedUnits ?? 0) + keptCount;
+  best.selectionBoxesUsed = usage;
+  best.placedUnits = best.store1.placements.length + best.store2.placements.length;
+  if (keep.layoutSeed !== undefined) best.layoutSeed = keep.layoutSeed;
+}
+
+function updateKeepButtons(running = false) {
+  const show = Boolean(currentCafeResult?.store1 && currentCafeResult?.store2);
+  for (const id of ["#keep-store-1", "#keep-store-2"]) { const b = $(id); if (b) { b.hidden = !show; b.disabled = running; } }
+}
+
+function runCafeOptimization(keepIndex = null) {
+  if (keepIndex !== 0 && keepIndex !== 1) keepIndex = null;
   try {
     reflectGiftTargets();
     if (!cafeTargets.length) throw new Error("入力タブで育成対象の生徒を選択してください。");
@@ -695,17 +736,20 @@ function runCafeOptimization() {
     if (!Number.isInteger(layoutSeed) || layoutSeed < 0 || layoutSeed > 4294967295) throw new Error("配置の乱数の種は0〜4294967295の整数にするか、空欄にしてください。");
     fillGapsRun = Boolean($("#cafe-fill-gaps")?.checked);
     const cafeMode = getCafeMode();
+    const fixedForRun = cafeNowApi ? cafeNowApi.getFixedObjects() : [[], []];
+    const keep = keepIndex === null ? null : prepareKeepStore(keepIndex, ownedCounts, selectionBoxCounts, fixedForRun);
     const touchesPerUpdate = [Number(readValue("#cafe-touch-1", 1)), Number(readValue("#cafe-touch-2", 1))];
     if (!Number.isInteger(iterations) || iterations < 1 || iterations > 5000) throw new Error("探索回数は1〜5000の整数にしてください。");
     if (!Number.isInteger(sampleCount) || sampleCount < 100 || sampleCount > 100000) throw new Error("抽選試行回数は100〜100000の整数にしてください。");
     if (cafeWorker) cafeWorker.terminate();
     saveCafeInputs();
     $("#run-cafe-optimization").disabled = true;
+    updateKeepButtons(true);
     $("#cancel-cafe-optimization").hidden = false;
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=50", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=51", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -713,17 +757,20 @@ function runCafeOptimization() {
         const value = best ? `${best.targetExpectedDailyExp.toFixed(1)} EXP` : "評価中";
         const phaseLabel = message.progress.phase === "refinement" ? "配置改善中" : "探索中";
         $("#cafe-progress").textContent = `${phaseLabel}：${message.progress.iteration.toLocaleString("ja-JP")} / ${message.progress.iterations.toLocaleString("ja-JP")} 回　現在の最良値：${value}`;
-        if (best) { best.fillGaps = fillGapsRun; renderCafeResult(best, cafeMode, message.progress); }
+        if (best) { mergeKeptStore(best, keep); best.fillGaps = fillGapsRun; renderCafeResult(best, cafeMode, message.progress); }
       } else if (message.type === "done") {
+        mergeKeptStore(message.result, keep);
         message.result.fillGaps = fillGapsRun;
         renderCafeResult(message.result, cafeMode);
         $("#cafe-progress").textContent = `完了：${message.result.iterations.toLocaleString("ja-JP")}回の探索を実行しました。`;
         $("#run-cafe-optimization").disabled = false;
+        updateKeepButtons(false);
         $("#cancel-cafe-optimization").hidden = true;
         cafeWorker.terminate(); cafeWorker = null;
       } else if (message.type === "error") {
         $("#cafe-progress").textContent = `エラー：${message.message}`;
         $("#run-cafe-optimization").disabled = false;
+        updateKeepButtons(false);
         $("#cancel-cafe-optimization").hidden = true;
         cafeWorker.terminate(); cafeWorker = null;
       }
@@ -731,6 +778,7 @@ function runCafeOptimization() {
     cafeWorker.onerror = error => {
       $("#cafe-progress").textContent = `エラー：${error.message || "ワーカーを実行できませんでした。"}`;
       $("#run-cafe-optimization").disabled = false;
+      updateKeepButtons(false);
       $("#cancel-cafe-optimization").hidden = true;
       cafeWorker?.terminate(); cafeWorker = null;
     };
@@ -739,7 +787,7 @@ function runCafeOptimization() {
       mode: cafeMode,
       ownedCounts, selectionBoxCounts, enabledSelectionBoxes,
       iterations, sampleCount, touchesPerUpdate, layoutSeed,
-      fixedObjects: cafeNowApi ? cafeNowApi.getFixedObjects() : [[], []]
+      fixedObjects: fixedForRun
     });
   } catch (error) { alert(error.message || String(error)); }
 }
@@ -749,6 +797,7 @@ function cancelCafeOptimization() {
   cafeWorker.terminate();
   cafeWorker = null;
   $("#run-cafe-optimization").disabled = false;
+  updateKeepButtons(false);
   $("#cancel-cafe-optimization").hidden = true;
   $("#cafe-progress").textContent = "探索を中止しました。表示中の配置は探索途中の結果です。";
 }
@@ -908,7 +957,9 @@ $("#furniture-search").addEventListener("input", renderFurnitureInventory);
 $("#furniture-rank-filter").addEventListener("change", renderFurnitureInventory);
 $("#furniture-type-filter").addEventListener("change", renderFurnitureInventory);
 $("#furniture-sort").addEventListener("change", renderFurnitureInventory);
-$("#run-cafe-optimization").addEventListener("click", runCafeOptimization);
+$("#run-cafe-optimization").addEventListener("click", () => runCafeOptimization());
+$("#keep-store-1").addEventListener("click", () => runCafeOptimization(0));
+$("#keep-store-2").addEventListener("click", () => runCafeOptimization(1));
 $("#cancel-cafe-optimization").addEventListener("click", cancelCafeOptimization);
 $("#cafe-result").addEventListener("click", event => {
   if (event.target.closest("#save-cafe-layout")) saveCafeLayout();

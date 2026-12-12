@@ -12,7 +12,7 @@
       document.documentElement.dataset.theme = dark ? "dark" : "light";
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=50">
+  <link rel="stylesheet" href="./style.css?v=51">
 </head>
 <body>
 <header class="topbar">
@@ -66,7 +66,7 @@
   <div class="page-heading"><div><h2>計算結果</h2><p>贈り物配分とカフェ家具配置の結果を確認できます。</p></div></div>
   <details class="section result-area" open><summary><span>贈り物の配分結果</span></summary><div class="section-body"><div class="result-actions"><button id="recalculate" class="button button-primary">贈り物を再計算</button></div><div id="results" class="results empty-state">まだ計算結果がありません。入力タブで条件を設定して計算してください。</div></div></details>
   <details class="section result-area" open><summary><span>カフェ家具配置の結果</span></summary><div class="section-body">
-    <div class="input-footer cafe-run-row"><span id="cafe-save-state" class="save-state">カフェ設定はこのブラウザに自動保存されます。</span><div class="cafe-actions"><button id="cancel-cafe-optimization" class="button button-quiet" type="button" hidden>探索を中止</button><button id="run-cafe-optimization" class="button button-primary button-large">家具配置の再計算</button></div></div>
+    <div class="input-footer cafe-run-row"><span id="cafe-save-state" class="save-state">カフェ設定はこのブラウザに自動保存されます。</span><div class="cafe-actions"><button id="cancel-cafe-optimization" class="button button-quiet" type="button" hidden>探索を中止</button><button id="keep-store-1" class="button button-secondary" type="button" hidden>1号店はこのままで再計算</button><button id="keep-store-2" class="button button-secondary" type="button" hidden>2号店はこのままで再計算</button><button id="run-cafe-optimization" class="button button-primary button-large">家具配置の再計算</button></div></div>
     <div id="cafe-boards-top" class="cafe-boards-top"><p class="note">まだ配置結果がありません。上の「家具配置の再計算」を押すと、1号店・2号店の配置マップがここに表示されます。</p></div>
     <div id="cafe-progress" class="cafe-progress" aria-live="polite">まだ最適化を実行していません。</div><div id="cafe-result" class="cafe-result"></div>
     <details class="section cafe-saved-section" open><summary><span>保存した配置・比較</span><span class="summary-note">最大5件を保存／3件まで比較</span></summary><div class="section-body" id="cafe-saved-layouts"><p class="note">保存した配置はありません。</p></div></details>
@@ -108,7 +108,7 @@
   </div>
 </section>
 </main>
-<script type="module" src="./app.js?v=50"></script>
+<script type="module" src="./app.js?v=51"></script>
 
 <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
   <div class="help-head"><h2 id="help-title">使い方</h2><button type="button" class="help-close" id="help-close" aria-label="閉じる">×</button></div>
