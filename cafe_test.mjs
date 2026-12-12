@@ -7,6 +7,7 @@ import {
   calculateDailyCafeExp, calculateCafeExpectation, createVisitSurrogate
 } from './cafe_probability.js';
 import { optimizeCafeFurniture } from './cafe_optimizer.js';
+import { planGapFillers } from './cafe_gapfill.js';
 
 // Cafe tests: data/layout, visit model, surrogate, optimizer. Each section has its own scope.
 
@@ -570,4 +571,25 @@ console.log('All cafe optimizer tests passed.');
   assert.ok(countOf(withFixed) <= countOf(free) + 1);
   // 多すぎる設置済みはエラー
   assert.throws(() => optimizeCafeFurniture({ ...base, fixedObjects: [[{ x: 0, y: 1, width: 19, height: 19, studentIds: [] }], []] }), /ポップアップ用の空きマス/);
+}
+
+// 穴埋め用家具：空きマスをすべて、重ならず、許可された大きさだけで、最少個数で埋める
+{
+  const mk = f => Array.from({ length: 20 }, (_, y) => Array.from({ length: 20 }, (_, x) => f(x, y)));
+  const check = (blocked, expectCount) => {
+    const { pieces } = planGapFillers(blocked);
+    const cover = mk(() => 0);
+    for (const p of pieces) {
+      assert.ok(['4x3', '3x4', '3x2', '2x3', '2x2', '1x1'].includes(`${p.width}x${p.height}`));
+      for (let y = p.y; y < p.y + p.height; y++) for (let x = p.x; x < p.x + p.width; x++) cover[y][x]++;
+    }
+    for (let y = 0; y < 20; y++) for (let x = 0; x < 20; x++) assert.equal(cover[y][x], blocked[y][x] ? 0 : 1, `cell ${x},${y}`);
+    if (expectCount !== undefined) assert.equal(pieces.length, expectCount);
+  };
+  check(mk(() => true), 0);
+  check(mk((x, y) => !(x < 4 && y < 3)), 1);          // 4×3 ちょうど
+  check(mk((x, y) => !(x < 6 && y < 3)), 2);          // 4×3 + 2×3 など2個
+  check(mk((x, y) => !(x < 5 && y < 5)));
+  check(mk((x, y) => (x * 7 + y * 13) % 5 === 0));
+  check(mk((x, y) => y < 14));
 }

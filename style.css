@@ -425,3 +425,9 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
  .is-other-collapsed #furniture-inventory .inventory-tile:has(img.image-missing){grid-template-columns:minmax(0,1fr) 62px}
 }
 @media(max-width:720px){.other-toggle{display:none}}
+
+/* 穴埋め用家具（誘引効果なし）：斜線 */
+.cafe-filler{z-index:1;min-width:0;min-height:0;box-sizing:border-box;border:1px solid #8a9bb0;background:repeating-linear-gradient(135deg,#f4f6f9 0 4px,#b9c4d2 4px 6px)}
+:root[data-theme="dark"] .cafe-filler{border-color:#5b6b80;background:repeating-linear-gradient(135deg,#222c38 0 4px,#46566b 4px 6px)}
+.cafe-tile{cursor:zoom-in}
+.cafe-fill-setting .check-row{display:flex;gap:8px;align-items:center;font-size:13px}

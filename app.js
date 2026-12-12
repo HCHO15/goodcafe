@@ -1,5 +1,6 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=49";
-import { buildCafeData } from "./cafe_data.js?v=49";
+import { optimizeGifts } from "./gift_optimizer.js?v=50";
+import { buildCafeData } from "./cafe_data.js?v=50";
+import { planGapFillers } from "./cafe_gapfill.js?v=50";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -18,6 +19,7 @@ let furnitureData;
 let cafeData;
 let cafeTargets = [];
 let cafeWorker = null;
+let fillGapsRun = false;
 let cafeNowApi = null;
 let currentCafeResult = null;
 let currentCafeMode = "target-exp";
@@ -210,7 +212,8 @@ function saveCafeInputs() {
     touchesPerUpdate: [Number(readValue("#cafe-touch-1", 1)), Number(readValue("#cafe-touch-2", 1))],
     iterations: Number(readValue("#cafe-iterations", 100) || 100),
     sampleCount: Number(readValue("#cafe-samples", 500) || 500),
-    layoutSeed: readValue("#cafe-layout-seed", "")
+    layoutSeed: readValue("#cafe-layout-seed", ""),
+    fillGaps: Boolean($("#cafe-fill-gaps")?.checked)
   };
   localStorage.setItem(CAFE_STORAGE_KEY, JSON.stringify(payload));
   $("#cafe-save-state").textContent = "保存済み";
@@ -226,6 +229,7 @@ function restoreCafeInputs() {
   writeValue("#cafe-iterations", saved.iterations || 100);
   writeValue("#cafe-samples", saved.sampleCount || 500);
   writeValue("#cafe-layout-seed", saved.layoutSeed ?? "");
+  if ($("#cafe-fill-gaps")) $("#cafe-fill-gaps").checked = Boolean(saved.fillGaps);
   renderFurnitureInventory();
   renderCafeBoxInventory();
 }
@@ -326,6 +330,26 @@ function cafeTilesTouch(a, b) {
   return verticalTouch || horizontalTouch;
 }
 
+/** 穴埋め用家具（生徒誘引効果なし）。設定が有効な結果にだけ、最後に残った空きマスを最少個数で埋める。 */
+function ensureFillers(best) {
+  for (const store of [best.store1, best.store2]) {
+    if (!store) continue;
+    if (!best.fillGaps) { delete store.fillers; continue; }
+    if (store.fillers) continue;
+    const blocked = Array.from({ length: 20 }, () => Array(20).fill(false));
+    const block = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (blocked[j]?.[i] !== undefined) blocked[j][i] = true; };
+    for (const placement of store.placements) {
+      const item = furnitureData.furniture.find(f => f.id === placement.furnitureId);
+      if (!item) continue;
+      const size = getCafePlacementSize(item, placement);
+      block(placement.x, placement.y, size.width, size.height);
+    }
+    for (const o of store.fixedObjects || []) block(o.x, o.y, o.width, o.height);
+    for (const c of store.popupEmptyCells || []) block(c.x, c.y, 1, 1);
+    store.fillers = planGapFillers(blocked).pieces;
+  }
+}
+
 /** 配置の各家具について、サイズ・色相・説明文を求める（画面表示と画像出力で共通）。 */
 function layoutBoardTiles(store, storeNo, colorSeed = 0) {
   const palette = [8, 38, 68, 98, 128, 158, 188, 218, 248, 278, 308, 338];
@@ -375,9 +399,14 @@ function renderCafeBoard(store, storeNo, colorSeed = 0) {
     const title = `設置済み（現在のカフェ）／${o.width}×${o.height}／座標(${o.x},${o.y})${names.length ? `／対象：${names.join("、")}` : ""}`;
     return `<div class="cafe-fixed" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" style="grid-column:${o.x+1}/span ${o.width};grid-row:${o.y+1}/span ${o.height}"><span>設置済み</span></div>`;
   });
+  const fillerTiles = (store.fillers || []).map(f => {
+    const title = `穴埋め用家具（誘引効果なし）／${f.width}×${f.height}／座標(${f.x},${f.y})`;
+    return `<div class="cafe-filler" title="${title}" aria-label="${title}" style="grid-column:${f.x+1}/span ${f.width};grid-row:${f.y+1}/span ${f.height}"></div>`;
+  });
+  const fillerNote = store.fillers ? `／穴埋め用家具：${store.fillers.length}個` : "";
   const rendered = layoutBoardTiles(store, storeNo, colorSeed).map(({ item, placement, size, hue, title }) =>
-    `<div class="cafe-tile" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" style="grid-column:${placement.x+1}/span ${size.width};grid-row:${placement.y+1}/span ${size.height};--tile-hue:${hue}"><span>${escapeHtml(item.name)}</span></div>`);
-  return `<div class="cafe-store"><h3>${storeNo}号店</h3><div class="cafe-board" aria-label="${storeNo}号店 20×20マス">${cells.join("")}${fixedTiles.join("")}${rendered.join("")}</div><p class="note">配置家具：${store.placements.length}個／ポップアップ用空きマス：6個</p></div>`;
+    `<div class="cafe-tile" data-furniture-name="${escapeHtml(item.name)}" data-students="${escapeHtml((item.studentNames || []).join("|"))}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" style="grid-column:${placement.x+1}/span ${size.width};grid-row:${placement.y+1}/span ${size.height};--tile-hue:${hue}"><span>${escapeHtml(item.name)}</span></div>`);
+  return `<div class="cafe-store"><h3>${storeNo}号店</h3><div class="cafe-board" aria-label="${storeNo}号店 20×20マス">${cells.join("")}${fixedTiles.join("")}${fillerTiles.join("")}${rendered.join("")}</div><p class="note">配置家具：${store.placements.length}個${fillerNote}／ポップアップ用空きマス：6個</p></div>`;
 }
 
 /** 2店舗の配置図をPNGとして端末に保存する（画面の配色とは無関係に、常に明るい配色）。 */
@@ -428,6 +457,17 @@ function exportCafeImage() {
       ctx.fillStyle = "#26364a"; ctx.font = `bold ${Math.min(13, Math.max(8, cell * 0.36))}px ${font}`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       if (w >= cell * 2 || h >= cell * 2) ctx.fillText("設置済み", x + w / 2, y + h / 2);
+    }
+    for (const f of store.fillers || []) {
+      const x = ox + f.x * cell, y = oy + f.y * cell, w = f.width * cell, h = f.height * cell;
+      ctx.fillStyle = "#f1f4f8";
+      ctx.fillRect(x, y, w, h);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.strokeStyle = "#b4c0cf"; ctx.lineWidth = 2;
+      for (let k = -h; k < w; k += 8) { ctx.beginPath(); ctx.moveTo(x + k, y + h); ctx.lineTo(x + k + h, y); ctx.stroke(); }
+      ctx.restore();
+      ctx.strokeStyle = "#8a9bb0"; ctx.lineWidth = 1.5; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
     }
     for (const { item, placement, size, hue } of layoutBoardTiles(store, i + 1, seed)) {
       const x = ox + placement.x * cell, y = oy + placement.y * cell, w = size.width * cell, h = size.height * cell;
@@ -493,6 +533,7 @@ function renderCafeResult(best, mode = getCafeMode(), progress = null, targetIds
     ? `<details class="cafe-unplaced" open><summary>未配置の家具：${unplaced.length}個</summary><div class="table-wrap"><table><thead><tr><th>家具・選択枠</th><th>入手元</th><th>理由</th></tr></thead><tbody>${unplacedRows}</tbody></table></div></details>`
     : `<p class="cafe-all-placed">今回の評価対象家具はすべて配置できました。</p>`;
   const boxUsedTotal = Object.values(best.selectionBoxesUsed || {}).reduce((sum, count) => sum + count, 0);
+  ensureFillers(best);
   currentCafeResult = best;
   currentCafeMode = mode;
   $("#cafe-boards-top").innerHTML = `<div class="cafe-boards">${renderCafeBoard(best.store1,1,best.layoutSeed ?? best.seed)}${renderCafeBoard(best.store2,2,best.layoutSeed ?? best.seed)}</div>`;
@@ -652,6 +693,7 @@ function runCafeOptimization() {
     const seedText = String(readValue("#cafe-layout-seed", "")).trim();
     const layoutSeed = seedText === "" ? ((Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0) : Number(seedText);
     if (!Number.isInteger(layoutSeed) || layoutSeed < 0 || layoutSeed > 4294967295) throw new Error("配置の乱数の種は0〜4294967295の整数にするか、空欄にしてください。");
+    fillGapsRun = Boolean($("#cafe-fill-gaps")?.checked);
     const cafeMode = getCafeMode();
     const touchesPerUpdate = [Number(readValue("#cafe-touch-1", 1)), Number(readValue("#cafe-touch-2", 1))];
     if (!Number.isInteger(iterations) || iterations < 1 || iterations > 5000) throw new Error("探索回数は1〜5000の整数にしてください。");
@@ -663,7 +705,7 @@ function runCafeOptimization() {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=49", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=50", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -671,8 +713,9 @@ function runCafeOptimization() {
         const value = best ? `${best.targetExpectedDailyExp.toFixed(1)} EXP` : "評価中";
         const phaseLabel = message.progress.phase === "refinement" ? "配置改善中" : "探索中";
         $("#cafe-progress").textContent = `${phaseLabel}：${message.progress.iteration.toLocaleString("ja-JP")} / ${message.progress.iterations.toLocaleString("ja-JP")} 回　現在の最良値：${value}`;
-        if (best) renderCafeResult(best, cafeMode, message.progress);
+        if (best) { best.fillGaps = fillGapsRun; renderCafeResult(best, cafeMode, message.progress); }
       } else if (message.type === "done") {
+        message.result.fillGaps = fillGapsRun;
         renderCafeResult(message.result, cafeMode);
         $("#cafe-progress").textContent = `完了：${message.result.iterations.toLocaleString("ja-JP")}回の探索を実行しました。`;
         $("#run-cafe-optimization").disabled = false;
@@ -873,7 +916,7 @@ $("#cafe-result").addEventListener("click", event => {
 });
 $("#cafe-saved-layouts").addEventListener("click", handleCafeSavedLayoutAction);
 $("#cafe-saved-layouts").addEventListener("change", handleCafeCompareChange);
-["#cafe-touch-1", "#cafe-touch-2", "#cafe-iterations", "#cafe-samples", "#cafe-layout-seed"].forEach(selector => {
+["#cafe-touch-1", "#cafe-touch-2", "#cafe-iterations", "#cafe-samples", "#cafe-layout-seed", "#cafe-fill-gaps"].forEach(selector => {
   const element = $(selector);
   if (element) element.addEventListener("change", saveCafeInputs);
 });
@@ -1303,7 +1346,7 @@ loadData().then(() => cafeNowApi?.redraw?.()).catch((err) => {
 
 // 贈り物・家具・選択ボックスの画像の拡大表示（PCはホバー、スマホはタップ）
 {
-  const SELECTOR = ".inventory-tile > img, .box-name img, .cafe-box-row img";
+  const SELECTOR = ".inventory-tile > img, .box-name img, .cafe-box-row img, .cafe-tile";
   const zoom = document.createElement("div");
   zoom.className = "image-zoom";
   zoom.hidden = true;
@@ -1311,10 +1354,13 @@ loadData().then(() => cafeNowApi?.redraw?.()).catch((err) => {
   document.body.appendChild(zoom);
   const zoomImg = zoom.querySelector(".zoom-main");
   const badges = zoom.querySelector(".zoom-badges");
-  const usable = el => el && !el.classList.contains("image-missing") && el.complete && el.naturalWidth > 0;
+  // 配置図の家具は画像要素ではないので、家具名から画像を引く（読み込めなければ表示しない）。
+  const isTile = el => el?.classList?.contains("cafe-tile");
+  const usable = el => isTile(el) || (el && !el.classList.contains("image-missing") && el.complete && el.naturalWidth > 0);
+  zoomImg.addEventListener("error", () => { zoom.hidden = true; });
   const hide = () => { zoom.hidden = true; };
   const show = (source, x, y, centered) => {
-    zoomImg.src = source.src;
+    zoomImg.src = isTile(source) ? `./images/furniture/${encodeURIComponent(source.dataset.furnitureName)}.png` : source.src;
     // 家具は、対応する生徒の画像を右下にバッジとして添える。
     const names = (source.dataset.students || "").split("|").filter(Boolean);
     const shown = names.slice(0, 5);
