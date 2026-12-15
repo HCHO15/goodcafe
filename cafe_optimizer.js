@@ -1,5 +1,5 @@
-import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=51';
-import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=51';
+import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=53';
+import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=53';
 
 // 画面に出るエラーで、実際に動いているコードの版を確認できるようにする
 const OPTIMIZER_VERSION = 'v14-fixed-objects';
@@ -76,7 +76,11 @@ function buildFixedContext(cafeData, furnitureData, fixedObjects) {
     let eligibleBlocked = 0;
     list.forEach((object, k) => {
       const { x, y, width, height } = object ?? {};
-      const label = `${storeIndex + 1}号店の設置済みオブジェクト${k + 1}`;
+      const isPopup = object?.kind === 'popup';
+      const label = isPopup ? `${storeIndex + 1}号店の生徒用空きマス` : `${storeIndex + 1}号店の設置済みオブジェクト${k + 1}`;
+      if (isPopup && (!Number.isInteger(x) || !Number.isInteger(y) || y < 1 || x < 0 || x + width > size - 1 || y + height > size)) {
+        throw new RangeError(`${label}は、上辺と右辺を除く場所に指定してください。`);
+      }
       if (![x, y, width, height].every(Number.isInteger) || width < 1 || height < 1 || x < 0 || y < 0 || x + width > size || y + height > size) {
         throw new RangeError(`${label}が盤面の範囲外です。`);
       }
@@ -84,12 +88,13 @@ function buildFixedContext(cafeData, furnitureData, fixedObjects) {
         const key = `${xx},${yy}`;
         if (occupied.has(key)) throw new RangeError(`${label}が他のオブジェクトと重なっています。`);
         occupied.add(key);
-        if (yy >= 1 && xx <= size - 2) eligibleBlocked++;
+        if (!isPopup && yy >= 1 && xx <= size - 2) eligibleBlocked++;
       }
       const studentIds = [...new Set((object.studentIds ?? []).filter(id => cafeData.studentsById.has(id)))];
       const item = {
-        id: `fixed_s${storeIndex + 1}_${k + 1}`,
-        name: '設置済みオブジェクト',
+        id: isPopup ? `fixed_s${storeIndex + 1}_popup${k + 1}` : `fixed_s${storeIndex + 1}_${k + 1}`,
+        popupBlock: isPopup,
+        name: isPopup ? '生徒用空きマス' : '設置済みオブジェクト',
         rank: '設置済み',
         type: '設置済み',
         width, height,
@@ -104,7 +109,7 @@ function buildFixedContext(cafeData, furnitureData, fixedObjects) {
       };
       pseudo.push(item);
       perStore[storeIndex].push(item);
-      output[storeIndex].push({ x, y, width, height, studentIds });
+      if (!isPopup) output[storeIndex].push({ x, y, width, height, studentIds });
     });
     if ((size - 1) * (size - 1) - eligibleBlocked < POPUP_EMPTY_CELL_COUNT) {
       throw new RangeError(`${storeIndex + 1}号店の設置済みオブジェクトが多すぎて、ポップアップ用の空きマス${POPUP_EMPTY_CELL_COUNT}個を確保できません。`);
@@ -310,6 +315,14 @@ function canOccupy(grid, x, y, width, height) {
 
 function mark(grid, x, y, width, height, value) {
   grid.freeInterior -= interiorCells(x, y, width, height);
+  if (typeof value === 'string' && /_popup\d*$/.test(value)) {
+    // ユーザーが指定した生徒用空きマス：指定したマス数ぶん（最大6）は、追加の空きを確保しなくてよい。
+    const credit = Math.min(width * height, POPUP_EMPTY_CELL_COUNT - (grid.popupCredit ?? 0));
+    grid.popupCredit = (grid.popupCredit ?? 0) + credit;
+    grid.freeInterior += credit;
+    grid.popupCells ??= [];
+    for (let yy = y; yy < y + height; yy++) for (let xx = x; xx < x + width; xx++) grid.popupCells.push({ x: xx, y: yy });
+  }
   for (let yy = y; yy < y + height; yy++) {
     for (let xx = x; xx < x + width; xx++) grid[yy][xx] = value;
   }
@@ -807,6 +820,24 @@ function choosePopupCells(grid) {
   };
   // 下4行にあるほど高評価、次いで壁・家具に接している（隙間を使う）ほど高評価。
   const score = cells => cells.reduce((sum, c) => sum + (c.y >= N - 2 ? 6 : c.y >= bottomStart ? 3 : 0), 0) + touching(cells);
+  if (grid.popupCells?.length) {
+    // 指定された空きマスを必ず含める。6マスに足りないときは、つながる空きマスから不足分を足す。
+    const cells = grid.popupCells.map(cell => ({ ...cell }));
+    const has = new Set(cells.map(c => `${c.x},${c.y}`));
+    while (cells.length < POPUP_EMPTY_CELL_COUNT) {
+      let pick = null;
+      for (let y = 1; y <= N - 1; y++) for (let x = 0; x <= N - 2; x++) {
+        if (!free(x, y) || has.has(`${x},${y}`)) continue;
+        const adjacent = cells.some(c => Math.abs(c.x - x) + Math.abs(c.y - y) === 1) ? 1 : 0;
+        const value = adjacent * 1000 + score([...cells, { x, y }]);
+        if (!pick || value > pick.value) pick = { x, y, value };
+      }
+      if (!pick) break;
+      cells.push({ x: pick.x, y: pick.y });
+      has.add(`${pick.x},${pick.y}`);
+    }
+    return cells;
+  }
   let best = null;
   for (const [w, h] of [[3, 2], [2, 3]]) {
     for (let y = 1; y + h <= N; y++) for (let x = 0; x + w <= N - 1; x++) {
@@ -1119,7 +1150,7 @@ export function optimizeCafeFurniture(options) {
   };
 
   // 設置済みオブジェクトは配置結果から外し、別項目（fixedObjects）として返す。
-  const hasFixed = fixedContext.output.some(list => list.length);
+  const hasFixed = fixedContext.output.some(list => list.length) || fixedContext.perStore.some(list => list.length);
   const strip = (store, index) => (hasFixed
     ? { ...store, placements: store.placements.filter(p => p.inventorySource !== 'fixed'), fixedObjects: fixedContext.output[index] }
     : store);

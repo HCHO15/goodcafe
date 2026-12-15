@@ -1,5 +1,5 @@
-import { buildCafeData } from "./cafe_data.js?v=51";
-import { optimizeCafeFurniture } from "./cafe_optimizer.js?v=51";
+import { buildCafeData } from "./cafe_data.js?v=53";
+import { optimizeCafeFurniture } from "./cafe_optimizer.js?v=53";
 
 self.onmessage = event => {
   try {

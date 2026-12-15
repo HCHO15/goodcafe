@@ -593,3 +593,32 @@ console.log('All cafe optimizer tests passed.');
   check(mk((x, y) => (x * 7 + y * 13) % 5 === 0));
   check(mk((x, y) => y < 14));
 }
+
+// ===== 生徒用空きマス（現在のカフェで指定）：その6マスが必ずポップアップ用空きマスになる =====
+{
+  const gd = JSON.parse(await readFile(new URL('./gift_optimization_data.json', import.meta.url), 'utf8'));
+  const fd = JSON.parse(await readFile(new URL('./furniture_data.json', import.meta.url), 'utf8'));
+  const cd = buildCafeData(gd, fd);
+  const target = 'airi';
+  const owned = Object.fromEntries(fd.furniture.filter(x => x.studentIds.includes(target)).map(x => [x.id, 6]));
+  const base = { cafeData: cd, furnitureData: fd, targetStudentIds: [target], ownedCounts: owned, iterations: 10, sampleCount: 200, finalSampleCount: 400, layoutSeed: 7 };
+  // 1号店：左上寄り（y=3..4, x=2..4）に指定、2号店：縦置き 2×3 を中央付近に指定
+  const popup = [[{ x: 2, y: 3, width: 3, height: 2, studentIds: [], kind: 'popup' }], [{ x: 9, y: 8, width: 2, height: 3, studentIds: [], kind: 'popup' }]];
+  const r = await optimizeCafeFurniture({ ...base, fixedObjects: popup });
+  const want = list => new Set(list.map(c => `${c.x},${c.y}`));
+  assert.deepEqual(want(r.store1.popupEmptyCells), new Set(['2,3', '3,3', '4,3', '2,4', '3,4', '4,4']));
+  assert.deepEqual(want(r.store2.popupEmptyCells), new Set(['9,8', '10,8', '9,9', '10,9', '9,10', '10,10']));
+  assert.ok(r.store1.placements.length + r.store2.placements.length > 0);
+  assert.ok(r.store1.placements.every(p => p.inventorySource !== 'fixed'));
+  // 上辺・右辺には置けない、2か所は不可
+  assert.throws(() => optimizeCafeFurniture({ ...base, fixedObjects: [[{ x: 2, y: 0, width: 3, height: 2, studentIds: [], kind: 'popup' }], []] }), /生徒用空きマス/);
+  assert.throws(() => optimizeCafeFurniture({ ...base, fixedObjects: [[{ x: 17, y: 3, width: 3, height: 2, studentIds: [], kind: 'popup' }], []] }), /生徒用空きマス/);
+  // 6マス未満（1マス・2マス）でも指定でき、不足分は自動で足されて合計6マス以上になる。指定したマスは必ず含まれる
+  const small = await optimizeCafeFurniture({ ...base, fixedObjects: [[{ x: 5, y: 6, width: 1, height: 1, studentIds: [], kind: 'popup' }, { x: 12, y: 12, width: 2, height: 1, studentIds: [], kind: 'popup' }], []] });
+  const sc = want(small.store1.popupEmptyCells);
+  assert.ok(sc.has('5,6') && sc.has('12,12') && sc.has('13,12'));
+  assert.ok(small.store1.popupEmptyCells.length >= 6);
+  // 6マスを超える指定（8マス）は、そのまま全部が空きマスになる
+  const big = await optimizeCafeFurniture({ ...base, fixedObjects: [[{ x: 2, y: 3, width: 4, height: 2, studentIds: [], kind: 'popup' }], []] });
+  assert.equal(big.store1.popupEmptyCells.length, 8);
+}

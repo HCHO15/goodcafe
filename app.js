@@ -1,6 +1,6 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=51";
-import { buildCafeData } from "./cafe_data.js?v=51";
-import { planGapFillers } from "./cafe_gapfill.js?v=51";
+import { optimizeGifts } from "./gift_optimizer.js?v=53";
+import { buildCafeData } from "./cafe_data.js?v=53";
+import { planGapFillers } from "./cafe_gapfill.js?v=53";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -276,9 +276,11 @@ function renderFurnitureInventory() {
   const targetIds = new Set(selectedStudents.map(s => giftData.students.find(st => st.studentName === s.studentName)?.sourceVariantId).filter(Boolean));
   const isTarget = item => (item.studentIds || []).some(id => targetIds.has(id));
   const type = $("#furniture-type-filter").value;
+  const targetOnly = $("#furniture-target-only").getAttribute("aria-pressed") === "true";
   const items = sortFurniture(furnitureData.furniture, $("#furniture-sort").value).filter(item =>
     (rank === "all" || item.rank === rank) &&
     (type === "all" || item.type === type) &&
+    (!targetOnly || isTarget(item)) &&
     `${item.name} ${(item.studentNames || []).join(" ")}`.toLocaleLowerCase("ja").includes(query)
   );
   $("#furniture-inventory").innerHTML = items.map(item => `
@@ -406,7 +408,7 @@ function renderCafeBoard(store, storeNo, colorSeed = 0) {
   const fillerNote = store.fillers ? `／穴埋め用家具：${store.fillers.length}個` : "";
   const rendered = layoutBoardTiles(store, storeNo, colorSeed).map(({ item, placement, size, hue, title }) =>
     `<div class="cafe-tile" data-furniture-name="${escapeHtml(item.name)}" data-students="${escapeHtml((item.studentNames || []).join("|"))}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" style="grid-column:${placement.x+1}/span ${size.width};grid-row:${placement.y+1}/span ${size.height};--tile-hue:${hue}"><span>${escapeHtml(item.name)}</span></div>`);
-  return `<div class="cafe-store"><h3>${storeNo}号店</h3><div class="cafe-board" aria-label="${storeNo}号店 20×20マス">${cells.join("")}${fixedTiles.join("")}${fillerTiles.join("")}${rendered.join("")}</div><p class="note">配置家具：${store.placements.length}個${fillerNote}／ポップアップ用空きマス：6個</p></div>`;
+  return `<div class="cafe-store"><h3>${storeNo}号店</h3><div class="cafe-board" aria-label="${storeNo}号店 20×20マス">${cells.join("")}${fixedTiles.join("")}${fillerTiles.join("")}${rendered.join("")}</div><p class="note">配置家具：${store.placements.length}個${fillerNote}／ポップアップ用空きマス：${(store.popupEmptyCells || []).length || 6}個</p></div>`;
 }
 
 /** 2店舗の配置図をPNGとして端末に保存する（画面の配色とは無関係に、常に明るい配色）。 */
@@ -749,7 +751,7 @@ function runCafeOptimization(keepIndex = null) {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=51", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=53", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -957,6 +959,12 @@ $("#furniture-search").addEventListener("input", renderFurnitureInventory);
 $("#furniture-rank-filter").addEventListener("change", renderFurnitureInventory);
 $("#furniture-type-filter").addEventListener("change", renderFurnitureInventory);
 $("#furniture-sort").addEventListener("change", renderFurnitureInventory);
+$("#furniture-target-only").addEventListener("click", event => {
+  const button = event.currentTarget;
+  button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+  button.classList.toggle("is-on", button.getAttribute("aria-pressed") === "true");
+  renderFurnitureInventory();
+});
 $("#run-cafe-optimization").addEventListener("click", () => runCafeOptimization());
 $("#keep-store-1").addEventListener("click", () => runCafeOptimization(0));
 $("#keep-store-2").addEventListener("click", () => runCafeOptimization(1));
@@ -1032,6 +1040,11 @@ cafeNowApi = (() => {
   pop.innerHTML = `<span class="cn-pop-names"></span>`;
   board.appendChild(pop);
 
+  const isPopup = o => o?.kind === "popup";
+  // 生徒用の空きマスは、上辺（y=0）と右辺（x=19）にはかかれない。
+  const popupAllowed = o => o.y >= 1 && o.x + o.w <= SIZE - 1;
+  const popupCellCount = () => list().filter(isPopup).reduce((sum, o) => sum + o.w * o.h, 0);
+
   const studentName = id => giftData?.students.find(s => s.sourceVariantId === id)?.studentName || id;
   const occupiedBy = (ignoreId) => {
     const grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
@@ -1082,9 +1095,12 @@ cafeNowApi = (() => {
     objLayer.innerHTML = "";
     for (const o of list()) {
       const el = document.createElement("div");
-      el.className = "cn-obj" + (o.id === selectedId ? " is-selected" : "");
-      el.style.cssText = `grid-area:${o.y + 1}/${o.x + 1}/span ${o.h}/span ${o.w};background:${COLORS[o.color % COLORS.length]}`;
-      if (o.students.length) {
+      el.className = "cn-obj" + (o.id === selectedId ? " is-selected" : "") + (isPopup(o) ? " is-popup" : "");
+      el.style.cssText = `grid-area:${o.y + 1}/${o.x + 1}/span ${o.h}/span ${o.w};` + (isPopup(o) ? "" : `background:${COLORS[o.color % COLORS.length]}`);
+      if (isPopup(o)) {
+        el.title = `生徒用の空きマス（${o.w * o.h}マス）：家具を置かない場所です`;
+        el.innerHTML = `<span class="cn-popup-label">生徒用<br>空き</span>`;
+      } else if (o.students.length) {
         el.title = `対象：${o.students.map(studentName).join("、")}`;
         el.innerHTML = `<span class="cn-badge">${o.students.length}</span>`;
       }
@@ -1106,7 +1122,7 @@ cafeNowApi = (() => {
     if (pop.hidden) return;
     const cell = board.clientWidth / SIZE, W = board.clientWidth;
     const names = pop.querySelector(".cn-pop-names");
-    names.textContent = o.students.length ? `対象：${o.students.map(studentName).join("、")}` : "対象：未選択（ダブルクリックで登録）";
+    names.textContent = isPopup(o) ? `生徒用空きマス（${o.w * o.h}マス）` : o.students.length ? `対象：${o.students.map(studentName).join("、")}` : "対象：未選択（ダブルクリックで登録）";
     names.style.left = Math.max(0, Math.min(W, (o.x + o.w / 2) * cell)) + "px";
     names.style.top = Math.max(14, o.y * cell - 4) + "px";
   }
@@ -1192,7 +1208,8 @@ cafeNowApi = (() => {
       const grid = occupiedBy(o.id);
       const orig = drag.orig;
       if (drag.type === "move") {
-        const clampX = v => Math.max(0, Math.min(SIZE - orig.w, v)), clampY = v => Math.max(0, Math.min(SIZE - orig.h, v));
+        const popupDrag = isPopup(o);
+        const clampX = v => Math.max(0, Math.min(SIZE - orig.w - (popupDrag ? 1 : 0), v)), clampY = v => Math.max(popupDrag ? 1 : 0, Math.min(SIZE - orig.h, v));
         const nx = clampX(orig.x + c.x - drag.start.x), ny = clampY(orig.y + c.y - drag.start.y);
         const tries = [[nx, ny], [nx, o.y], [o.x, ny]];
         for (const [tx, ty] of tries) {
@@ -1209,7 +1226,8 @@ cafeNowApi = (() => {
         if (z.l) { let t = Math.min(x1, c.x); while (x0 > t && rectFree(grid, x0 - 1, y0, x0 - 1, y1)) x0--; while (x0 < t) x0++; }
         if (z.b) { let t = Math.max(y0, c.y); while (y1 < t && rectFree(grid, x0, y1 + 1, x1, y1 + 1)) y1++; while (y1 > t) y1--; }
         if (z.t) { let t = Math.min(y1, c.y); while (y0 > t && rectFree(grid, x0, y0 - 1, x1, y0 - 1)) y0--; while (y0 < t) y0++; }
-        if (x0 !== o.x || y0 !== o.y || x1 - x0 + 1 !== o.w || y1 - y0 + 1 !== o.h) {
+        if (isPopup(o) && (y0 < 1 || x1 > SIZE - 2)) { /* 上辺・右辺にはかけない */ }
+        else if (x0 !== o.x || y0 !== o.y || x1 - x0 + 1 !== o.w || y1 - y0 + 1 !== o.h) {
           o.x = x0; o.y = y0; o.w = x1 - x0 + 1; o.h = y1 - y0 + 1; drag.changed = true;
         }
       }
@@ -1281,6 +1299,24 @@ cafeNowApi = (() => {
     const o = selected();
     if (!o || !giftData) return;
     const chosen = new Set(o.students);
+    const popupFlag = $("#cafe-now-popup-flag");
+    const popupNote = $("#cafe-now-popup-note");
+    const studentSection = $("#cafe-now-student-section");
+    const allowed = popupAllowed(o);
+    popupFlag.checked = isPopup(o);
+    popupFlag.disabled = !allowed;
+    const syncMode = () => {
+      const on = popupFlag.checked;
+      studentSection.classList.toggle("is-disabled", on);
+      studentSection.inert = on;
+      const others = popupCellCount() - (isPopup(o) ? o.w * o.h : 0);
+      const total = others + (on ? o.w * o.h : 0);
+      popupNote.textContent = allowed
+        ? `このオブジェクト：${o.w * o.h}マス／この店舗の指定済み空きマス：${total}マス${total < 6 ? `（6マスに足りない分は自動で追加）` : ""}`
+        : "上辺・右辺にかかるオブジェクトは、生徒用の空きマスにできません。";
+    };
+    popupFlag.onchange = syncMode;
+    syncMode();
     const box = $("#cafe-now-student-list");
     const search = $("#cafe-now-student-search");
     const count = $("#cafe-now-student-count");
@@ -1300,7 +1336,8 @@ cafeNowApi = (() => {
     $("#cafe-now-student-clear").onclick = () => { chosen.clear(); render(); };
     $("#cafe-now-student-save").onclick = () => {
       pushHistory();
-      o.students = students.map(s => s.sourceVariantId).filter(id => chosen.has(id));
+      if (popupFlag.checked && allowed) { o.kind = "popup"; o.students = []; }
+      else { delete o.kind; o.students = students.map(s => s.sourceVariantId).filter(id => chosen.has(id)); }
       save(); dialog.close(); draw();
     };
     render();
@@ -1355,7 +1392,7 @@ cafeNowApi = (() => {
   return {
     redraw: draw,
     /** 最適化に渡す設置済みオブジェクト。[1号店, 2号店] */
-    getFixedObjects: () => objs.map(items => items.map(o => ({ x: o.x, y: o.y, width: o.w, height: o.h, studentIds: [...o.students] })))
+    getFixedObjects: () => objs.map(items => items.map(o => ({ x: o.x, y: o.y, width: o.w, height: o.h, studentIds: [...o.students], ...(isPopup(o) ? { kind: "popup" } : {}) })))
   };
 })();
 

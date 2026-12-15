@@ -431,3 +431,18 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 :root[data-theme="dark"] .cafe-filler{border-color:#5b6b80;background:repeating-linear-gradient(135deg,#222c38 0 4px,#46566b 4px 6px)}
 .cafe-tile{cursor:zoom-in}
 .cafe-fill-setting .check-row{display:flex;gap:8px;align-items:center;font-size:13px}
+
+/* 現在のカフェ：生徒用の空きマス（6マス） */
+.cn-obj.is-popup{background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(120,140,170,.22) 5px 7px);border:2px dashed #6b86a8;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.cn-popup-label{font-size:10px;line-height:1.15;font-weight:700;text-align:center;color:#46607f;pointer-events:none}
+:root[data-theme="dark"] .cn-popup-label{color:#b8c8dc}
+#cafe-now-popup.is-on,#furniture-target-only.is-on{background:#2f7bd9;border-color:#2f7bd9;color:#fff}
+
+/* オブジェクトの設定ウィンドウ：生徒用空きマスと生徒登録を別カードに分ける */
+.cn-card{border:1px solid var(--k11);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.cn-card h3{margin:0 0 6px;font-size:13px}
+.cn-card-popup{border-style:dashed;border-color:#6b86a8;background:rgba(107,134,168,.1)}
+.cn-popup-switch{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px}
+.cn-card.is-disabled{opacity:.45}
+#cafe-now-student-section{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;margin-bottom:0}
+.cn-card-popup{flex:none}

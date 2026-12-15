@@ -12,7 +12,7 @@
       document.documentElement.dataset.theme = dark ? "dark" : "light";
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=51">
+  <link rel="stylesheet" href="./style.css?v=53">
 </head>
 <body>
 <header class="topbar">
@@ -34,7 +34,7 @@
     </section>
     <section class="pane" id="pane-furniture">
       <div class="pane-head"><h2>家具</h2><span class="summary-note">所持数</span>
-        <div class="pane-tools"><input id="furniture-search" class="search-input" type="search" placeholder="家具名・対応生徒で検索"><select id="furniture-sort" aria-label="家具の並び順"><option value="kana">五十音順</option><option value="game">ゲーム内名前順</option></select><select id="furniture-rank-filter" aria-label="家具ランク"><option value="all">全ランク</option><option>最上級</option><option>上級</option><option>中級</option><option>初級</option></select><select id="furniture-type-filter" aria-label="家具の種類"><option value="all">全種類</option></select></div></div>
+        <div class="pane-tools"><input id="furniture-search" class="search-input" type="search" placeholder="家具名・対応生徒で検索"><button id="furniture-target-only" class="button button-quiet button-small" type="button" aria-pressed="false" title="対応生徒が育成対象に選択されている家具だけを表示">対象のみ</button><select id="furniture-sort" aria-label="家具の並び順"><option value="kana">五十音順</option><option value="game">ゲーム内名前順</option></select><select id="furniture-rank-filter" aria-label="家具ランク"><option value="all">全ランク</option><option>最上級</option><option>上級</option><option>中級</option><option>初級</option></select><select id="furniture-type-filter" aria-label="家具の種類"><option value="all">全種類</option></select></div></div>
       <div class="pane-body"><div id="furniture-inventory" class="tile-inventory furniture-tiles"></div></div>
     </section>
     <section class="pane" id="pane-gifts">
@@ -54,7 +54,7 @@
             <div class="mini-tabs" role="tablist"><button class="mini-tab active" data-store="0" role="tab">1号店</button><button class="mini-tab" data-store="1" role="tab">2号店</button></div>
             <button id="cafe-now-undo" class="button button-quiet button-small" type="button" title="直前の操作を取り消し（最大5回）" disabled>↶ 戻る</button>
             <button id="cafe-now-clear" class="button button-quiet button-small" type="button">クリア</button></div>
-<div class="cafe-now-stage" id="cafe-now-stage" title="ドラッグで作成／クリックで選択（ドラッグで移動、端で拡大縮小）／ダブルクリックで対象選択／右クリックで削除／スクロールで拡大縮小"><div id="cafe-now-board" class="cafe-now-board" aria-label="現在のカフェ（ドラッグで長方形のオブジェクトを置く）"></div></div>
+<div class="cafe-now-stage" id="cafe-now-stage" title="ドラッグで作成／クリックで選択（ドラッグで移動、端で拡大縮小）／ダブルクリックでオブジェクトの設定／右クリックで削除／スクロールで拡大縮小"><div id="cafe-now-board" class="cafe-now-board" aria-label="現在のカフェ（ドラッグで長方形のオブジェクトを置く）"></div></div>
         </div>
       </div>
       <div class="pane-foot"><button id="clear-inputs" class="button button-quiet button-small">入力をリセット</button><button id="run-optimization" class="button button-primary">計算開始</button></div>
@@ -108,7 +108,7 @@
   </div>
 </section>
 </main>
-<script type="module" src="./app.js?v=51"></script>
+<script type="module" src="./app.js?v=53"></script>
 
 <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
   <div class="help-head"><h2 id="help-title">使い方</h2><button type="button" class="help-close" id="help-close" aria-label="閉じる">×</button></div>
@@ -118,6 +118,7 @@
       <li><b>生徒</b>：検索して「追加」するか、生徒タイルをクリックで育成対象を選びます。現在Lv・途中EXP・目標Lvを入力します。</li>
       <li><b>家具／贈り物</b>：タイルの数字欄に所持数を入力します。育成対象に対応する家具・贈り物は色付きで表示されます。検索とランク・種類の絞り込みが使えます。</li>
       <li><b>その他</b>：贈り物・家具の選択ボックスの所持数を入力します。「▾ 折りたたむ」で畳むと、家具欄が広がります（パソコンのみ）。</li>
+      <li><b>生徒用空きマス</b>：オブジェクトをダブルクリックして出るウィンドウの「A 生徒用の空きマス」をオンにすると、そのオブジェクトの場所は家具を置かない生徒用の空きマスとして固定されます（1マスから指定可能。合計が6マスに足りないぶんは自動で追加。上辺と右辺にはかかれません）。</li>
       <li><b>現在のカフェ</b>：すでに置いてある家具を入力します。空きマスをドラッグすると長方形のオブジェクトができます。クリックで選択（青い枠）、そのままドラッグで移動、端をドラッグで拡大縮小、ダブルクリックで対応する生徒の登録、右クリックで削除です（スマホは、ダブルタップで登録、長押しで削除）。オブジェクトの場所には家具を置かず、登録した生徒の家具が置いてあるものとして計算します。</li>
       <li>入力は自動保存されます。「入力をリセット」で消去、「計算開始」で結果タブに移ります。</li>
     </ul>
@@ -138,10 +139,19 @@
 </dialog>
 
 <dialog id="cafe-now-dialog" class="help-dialog cn-dialog" aria-labelledby="cn-dialog-title">
-  <div class="help-head"><h2 id="cn-dialog-title">対象の生徒を選ぶ</h2><button type="button" class="help-close" id="cafe-now-dialog-close" aria-label="閉じる">×</button></div>
+  <div class="help-head"><h2 id="cn-dialog-title">オブジェクトの設定</h2><button type="button" class="help-close" id="cafe-now-dialog-close" aria-label="閉じる">×</button></div>
   <div class="cn-dialog-body">
-    <input id="cafe-now-student-search" type="search" placeholder="生徒名で絞り込み" aria-label="生徒名で絞り込み">
-    <div id="cafe-now-student-list" class="cn-student-list"></div>
+    <section class="cn-card cn-card-popup">
+      <h3>A　生徒用の空きマス</h3>
+      <label class="cn-popup-switch"><input id="cafe-now-popup-flag" type="checkbox"><span>このオブジェクトを「生徒用の空きマス」にする</span></label>
+      <p id="cafe-now-popup-note" class="note"></p>
+      <p class="note">家具を置かない場所として固定します。マス数は1マスから指定でき、合計が6マスに足りないときは不足分を自動で追加します。オンにすると、下の生徒は登録できません。</p>
+    </section>
+    <section class="cn-card" id="cafe-now-student-section">
+      <h3>B　対象の生徒（すでに置いてある家具）</h3>
+      <input id="cafe-now-student-search" type="search" placeholder="生徒名で絞り込み" aria-label="生徒名で絞り込み">
+      <div id="cafe-now-student-list" class="cn-student-list"></div>
+    </section>
   </div>
   <div class="cn-dialog-foot"><span id="cafe-now-student-count" class="note"></span><button type="button" id="cafe-now-student-clear" class="button button-quiet button-small">選択を外す</button><button type="button" id="cafe-now-student-cancel" class="button button-quiet button-small">キャンセル</button><button type="button" id="cafe-now-student-save" class="button button-primary">登録</button></div>
 </dialog>

@@ -79,6 +79,7 @@ export function validateCafeLayout({ furniture, placements, popupEmptyCells = []
   for (const [index, placement] of (Array.isArray(placements) ? placements : []).entries()) {
     const item = furnitureById.get(placement.furnitureId);
     if (!item) { errors.push(`配置${index + 1}: 家具ID ${placement.furnitureId ?? '(未指定)'} が見つかりません。`); continue; }
+    if (item.popupBlock) continue; // 生徒用空きマスの指定（家具ではない）
 
     let width = item.width;
     let height = item.height;
@@ -121,8 +122,8 @@ export function validateCafeLayout({ furniture, placements, popupEmptyCells = []
     }
   }
 
-  if (!Array.isArray(popupEmptyCells) || popupEmptyCells.length !== POPUP_EMPTY_CELL_COUNT) {
-    errors.push(`ポップアップ用の空きマスを${POPUP_EMPTY_CELL_COUNT}マス指定してください。`);
+  if (!Array.isArray(popupEmptyCells) || popupEmptyCells.length < POPUP_EMPTY_CELL_COUNT) {
+    errors.push(`ポップアップ用の空きマスを${POPUP_EMPTY_CELL_COUNT}マス以上指定してください。`);
   }
   const popupSeen = new Set();
   for (const cell of Array.isArray(popupEmptyCells) ? popupEmptyCells : []) {
