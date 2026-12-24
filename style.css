@@ -402,6 +402,23 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .zoom-badges img{width:36px;height:36px;min-width:0;max-width:none;max-height:none;margin-left:-10px;border-radius:50%;border:2px solid var(--k5);background:var(--k29);object-fit:cover;box-shadow:0 2px 6px #0005}
 .zoom-more{margin-right:4px;padding:1px 6px;border-radius:10px;background:var(--k5);border:1px solid var(--k11);font-size:11px;font-weight:700}
 
+/* 贈り物の拡大：好物の生徒（左＝特大、右＝大）。最大2段で、1段目を上にずらして画像に重ねる */
+.image-zoom .zoom-main{margin:0 auto}
+.image-zoom.is-gift img.zoom-main{max-width:min(170px,60vw);max-height:min(170px,40vh);min-width:100px}
+.zoom-gift-badges{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;height:48px;margin-top:8px;pointer-events:none}
+.zoom-gift-badges[hidden]{display:none}
+.gift-group{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.gift-group-big{align-items:flex-end;margin-left:auto}
+.gift-group-label{align-self:flex-start;font-size:11px;font-weight:700;line-height:14px;margin-bottom:2px;padding:0 5px;border-radius:7px;background:var(--k5)}
+.gift-group-icons{display:flex;flex-direction:column;align-items:flex-start}
+.gift-row{display:flex;align-items:center;height:28px}
+.gift-row:last-child{height:32px}
+.gift-row + .gift-row{margin-top:0}
+.gift-group-icons img{position:relative;width:32px;height:32px;min-width:0;max-width:none;max-height:none;margin-left:var(--step,0);border-radius:50%;border:2px solid var(--k5);background:var(--k29);object-fit:cover;box-shadow:0 1px 4px #0005;box-sizing:border-box;flex:none}
+.gift-group-icons img.is-picked{border:3px solid #f28c28}
+.gift-row img:first-child{margin-left:0}
+.gift-row .zoom-more{margin:0 0 0 4px}
+
 /* 生徒：選択のみ表示 */
 #student-selected-only.is-on{background:#2f7bd9;border-color:#2f7bd9;color:#fff}
 .other-toggle{flex:none;margin-left:auto}

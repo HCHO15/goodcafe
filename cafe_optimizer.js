@@ -1,5 +1,5 @@
-import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=53';
-import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=53';
+import { validateCafeLayout, CAFE_GRID_SIZE, POPUP_EMPTY_CELL_COUNT } from './cafe_data.js?v=57';
+import { simulateCafeVisits, calculateDailyCafeExp, createVisitSurrogate } from './cafe_probability.js?v=57';
 
 // 画面に出るエラーで、実際に動いているコードの版を確認できるようにする
 const OPTIMIZER_VERSION = 'v14-fixed-objects';

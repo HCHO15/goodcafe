@@ -1,6 +1,6 @@
-import { optimizeGifts } from "./gift_optimizer.js?v=53";
-import { buildCafeData } from "./cafe_data.js?v=53";
-import { planGapFillers } from "./cafe_gapfill.js?v=53";
+import { optimizeGifts } from "./gift_optimizer.js?v=57";
+import { buildCafeData } from "./cafe_data.js?v=57";
+import { planGapFillers } from "./cafe_gapfill.js?v=57";
 
 const $ = (selector) => document.querySelector(selector);
 // カフェ入力欄はUI配置変更時に未配置となる場合があるため、既定値で安全に読み取る。
@@ -148,7 +148,7 @@ function renderGiftInventory() {
   const counts = readGiftCounts();
   $("#gift-inventory").innerHTML = gifts.map(g => `
     <article class="inventory-tile gift-tile ${(counts[g.id] || 0) > 0 ? "has-count" : ""}">
-      <img src="./images/presents/${encodeURIComponent(g.name)}.png" alt="" loading="lazy" onerror="this.classList.add('image-missing')">
+      <img src="./images/presents/${encodeURIComponent(g.name)}.png" data-gift-badge="${escapeHtml(g.id)}" alt="" loading="lazy" onerror="this.classList.add('image-missing')">
       <div class="tile-text"><div class="inventory-tile-name" title="${escapeHtml(g.name)}">${escapeHtml(g.name)}</div>
       <small>${g.type === "high" ? "高級" : "通常"}</small></div>
       <label><input type="number" min="0" step="1" inputmode="numeric" data-gift-id="${escapeHtml(g.id)}" aria-label="${escapeHtml(g.name)}の所持数" value="${counts[g.id] || 0}"></label>
@@ -751,7 +751,7 @@ function runCafeOptimization(keepIndex = null) {
     $("#cancel-cafe-optimization").disabled = false;
     $("#cafe-result").innerHTML = "";
     $("#cafe-progress").textContent = "最適化を開始しています…";
-    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=53", { type: "module" });
+    cafeWorker = new Worker("./cafe_optimizer_worker.js?v=57", { type: "module" });
     cafeWorker.onmessage = event => {
       const message = event.data;
       if (message.type === "progress") {
@@ -1438,10 +1438,75 @@ loadData().then(() => cafeNowApi?.redraw?.()).catch((err) => {
   const zoom = document.createElement("div");
   zoom.className = "image-zoom";
   zoom.hidden = true;
-  zoom.innerHTML = "<img class=\"zoom-main\" alt=\"\"><div class=\"zoom-badges\"></div>";
+  zoom.innerHTML = "<img class=\"zoom-main\" alt=\"\"><div class=\"zoom-badges\"></div><div class=\"zoom-gift-badges\"></div>";
   document.body.appendChild(zoom);
   const zoomImg = zoom.querySelector(".zoom-main");
   const badges = zoom.querySelector(".zoom-badges");
+  const giftBadges = zoom.querySelector(".zoom-gift-badges");
+  // 設定タブ：相性のいい生徒の表示（初期値オン。オフなら以前と同じ画像のみの拡大表示）
+  const giftBadgeSetting = $("#gift-zoom-badges");
+  try { if (localStorage.getItem("ba-gift-badges") === "0") giftBadgeSetting.checked = false; } catch {}
+  giftBadgeSetting.addEventListener("change", () => { try { localStorage.setItem("ba-gift-badges", giftBadgeSetting.checked ? "1" : "0"); } catch {} });
+  // 贈り物：好物（特大＝右、大＝左）の生徒アイコンを下部に並べる。多いときは最大1/3まで重ね、入りきらない分は「+N」。
+  const GIFT_ICON = 32, GIFT_GAP = 16, GIFT_STEP = GIFT_ICON * 0.6, GIFT_ROW = 28, GIFT_MORE = 36;
+  const pickedNames = () => new Set(selectedStudents.map(s => s.studentName));
+  const giftGroups = giftId => {
+    const ultra = [], big = [];
+    const picked = pickedNames();
+    // 育成対象に選んだ生徒を先頭に、そのあとは五十音順。
+    const ordered = sortStudentsByKana(giftData.students);
+    for (const student of [...ordered.filter(s => picked.has(s.studentName)), ...ordered.filter(s => !picked.has(s.studentName))]) {
+      const reaction = student.gifts.find(g => g.giftId === giftId)?.reaction;
+      if (reaction === "ultra") ultra.push(student.studentName);
+      else if (reaction === "super") big.push(student.studentName);
+    }
+    return { big, ultra };
+  };
+  // 各群の列数を決める。1段で収まれば1段、収まらなければ最大2段。2段でも入らない分は省略する。
+  const layoutGiftGroups = (counts, avail) => {
+    const G = counts.length;
+    const C = Math.floor((avail - GIFT_ICON * G) / GIFT_STEP) + G; // 全群あわせて置ける列数
+    if (counts.reduce((a, n) => a + n, 0) <= C) return counts.map(n => ({ cols: n, shown: n }));
+    const half = counts.map(n => Math.ceil(n / 2));
+    let cols;
+    if (half.reduce((a, n) => a + n, 0) <= C) {
+      cols = [...half];
+      let left = C - cols.reduce((a, n) => a + n, 0);
+      for (const i of counts.map((n, k) => k).sort((x, y) => counts[x] - counts[y])) {
+        const add = Math.min(left, counts[i] - cols[i]); cols[i] += add; left -= add;
+      }
+    } else {
+      const total = half.reduce((a, n) => a + n, 0);
+      cols = half.map(h => Math.max(1, Math.floor(C * h / total)));
+    }
+    return counts.map((n, i) => ({ cols: cols[i], shown: Math.min(n, cols[i] * 2) }));
+  };
+  const renderGiftBadges = giftId => {
+    const { big, ultra } = giftGroups(giftId);
+    if (!big.length && !ultra.length) { giftBadges.innerHTML = ""; giftBadges.hidden = true; return; }
+    const total = Math.min(340, document.documentElement.clientWidth * 0.86) - 16;
+    zoom.style.minWidth = `${total + 16}px`;
+    const groups = [["ultra", "特大", ultra], ["big", "大", big]].filter(g => g[2].length);
+    const counts = groups.map(g => g[2].length);
+    const base = total - GIFT_GAP * (groups.length - 1);
+    let plan = layoutGiftGroups(counts, base);
+    if (plan.some((p, i) => p.shown < counts[i])) plan = layoutGiftGroups(counts, base - GIFT_MORE * groups.length);
+    const picked = pickedNames();
+    giftBadges.style.width = `${total}px`;
+    giftBadges.innerHTML = groups.map((g, i) => {
+      const { cols, shown } = plan[i];
+      const names = g[2].slice(0, shown);
+      const more = g[2].length - shown;
+      const rows = [names.slice(0, cols), names.slice(cols)].filter(r => r.length);
+      let order = 0;
+      const rowHtml = rows.map((row, r) => `<span class="gift-row">${row.map(n => {
+        const z = names.length - order++;
+        return `<img class="${picked.has(n) ? "is-picked" : ""}" style="z-index:${z}" src="./images/students/${encodeURIComponent(n)}.png" alt="" title="${escapeHtml(n)}" onerror="this.remove()">`;
+      }).join("")}${more && r === rows.length - 1 ? `<span class="zoom-more">+${more}</span>` : ""}</span>`).join("");
+      return `<div class="gift-group gift-group-${g[0]}" title="${g[1]}（${g[2].length}人）"><span class="gift-group-label">${g[1]}</span><span class="gift-group-icons" style="--step:${GIFT_STEP - GIFT_ICON}px">${rowHtml}</span></div>`;
+    }).join("");
+    giftBadges.hidden = false;
+  };
   // 配置図の家具は画像要素ではないので、家具名から画像を引く（読み込めなければ表示しない）。
   const isTile = el => el?.classList?.contains("cafe-tile");
   const usable = el => isTile(el) || (el && !el.classList.contains("image-missing") && el.complete && el.naturalWidth > 0);
@@ -1454,6 +1519,10 @@ loadData().then(() => cafeNowApi?.redraw?.()).catch((err) => {
     const shown = names.slice(0, 5);
     badges.innerHTML = shown.map(name => `<img src="./images/students/${encodeURIComponent(name)}.png" alt="" title="${escapeHtml(name)}" onerror="this.remove()">`).join("")
       + (names.length > shown.length ? `<span class="zoom-more">+${names.length - shown.length}</span>` : "");
+    zoom.style.minWidth = "";
+    const withGiftBadges = Boolean(source.dataset.giftBadge && giftData && giftBadgeSetting.checked);
+    zoom.classList.toggle("is-gift", withGiftBadges);
+    if (withGiftBadges) renderGiftBadges(source.dataset.giftBadge); else { giftBadges.innerHTML = ""; giftBadges.hidden = true; }
     zoom.hidden = false;
     const w = zoom.offsetWidth, h = zoom.offsetHeight;
     const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;

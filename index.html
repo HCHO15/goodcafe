@@ -12,7 +12,7 @@
       document.documentElement.dataset.theme = dark ? "dark" : "light";
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=53">
+  <link rel="stylesheet" href="./style.css?v=57">
 </head>
 <body>
 <header class="topbar">
@@ -98,6 +98,11 @@
     <label class="check-row"><input id="cafe-fill-gaps" type="checkbox"><span>家具を置ききったあとの空きマスを、穴埋め用家具（4×3・3×2・2×2・1×1）で埋める</span></label>
     <p class="note">生徒を誘引しない家具です。絆効率の計算には関わらず、配置の最後にだけ追加します（斜線模様で表示。ポップアップ用の空きマス6個は残します）。</p>
   </div>
+  <div class="section settings-section">
+    <h3>贈り物の拡大表示</h3>
+    <label class="check-row"><input id="gift-zoom-badges" type="checkbox" checked><span>贈り物の拡大表示に、相性のいい生徒（特大・大）のアイコンを並べる</span></label>
+    <p class="note">オフにすると、贈り物の画像だけを拡大表示します。</p>
+  </div>
   <div class="section settings-section theme-picker">
     <h3>表示</h3>
     <div class="mode-grid">
@@ -108,7 +113,7 @@
   </div>
 </section>
 </main>
-<script type="module" src="./app.js?v=53"></script>
+<script type="module" src="./app.js?v=57"></script>
 
 <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
   <div class="help-head"><h2 id="help-title">使い方</h2><button type="button" class="help-close" id="help-close" aria-label="閉じる">×</button></div>
