@@ -283,7 +283,7 @@
       "type": "high"
     }
   ],
-  "studentCount": 282,
+  "studentCount": 284,
   "giftCount": 52,
   "students": [
     {
@@ -75859,6 +75859,542 @@
           "giftId": "refreshing-bouquet",
           "reaction": "favorite",
           "exp": 120
+        }
+      ]
+    },
+    {
+      "studentName": "マミ",
+      "characterTag": "マミ",
+      "sourceStudentName": "マミ",
+      "sourceVariantId": "student-283",
+      "gifts": [
+        {
+          "giftId": "wavecat",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "peroro",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "apod",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-love",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-magazine",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "gloss",
+          "reaction": "favorite",
+          "exp": 40
+        },
+        {
+          "giftId": "bb-cream",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "military-cream",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "cookie",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-gun",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "telescope",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "gamegirl-color",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "mx-ration",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "maccha-lemonade",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "pillow",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-detective",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "o-fit",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "treasure-map",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "glasses",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "puzzle-box",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "teddy-bear",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "movie-ticket",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "paints-set",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-poetry",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "tableware",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "cube-puzzle",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "whole-cake",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "buffet-ticket",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "plant-pot",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "high-pot",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "music-box",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "handkerchief",
+          "reaction": "super",
+          "exp": 60
+        },
+        {
+          "giftId": "encyclopedia",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "supplement",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "float-ring",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "lace-pillow",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "book-street",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "perfume",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "egg-craft",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "parfait",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "aeebook",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "comb",
+          "reaction": "super",
+          "exp": 180
+        },
+        {
+          "giftId": "vitamin-jelly",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "bonsai",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "sewing-set",
+          "reaction": "ultra",
+          "exp": 240
+        },
+        {
+          "giftId": "music-ticket",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "dumbbell",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "board-game",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "beautiful-bouquet",
+          "reaction": "ultra",
+          "exp": 240
+        },
+        {
+          "giftId": "sparkling-bouquet",
+          "reaction": "super",
+          "exp": 60
+        },
+        {
+          "giftId": "hatsune-miku-photo-card",
+          "reaction": "super",
+          "exp": 60
+        },
+        {
+          "giftId": "refreshing-bouquet",
+          "reaction": "ultra",
+          "exp": 240
+        }
+      ]
+    },
+    {
+      "studentName": "イクミ",
+      "characterTag": "イクミ",
+      "sourceStudentName": "イクミ",
+      "sourceVariantId": "student-284",
+      "gifts": [
+        {
+          "giftId": "wavecat",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "peroro",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "apod",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-love",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-magazine",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "gloss",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "bb-cream",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "military-cream",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "cookie",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-gun",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "telescope",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "gamegirl-color",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "mx-ration",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "maccha-lemonade",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "pillow",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-detective",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "o-fit",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "treasure-map",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "glasses",
+          "reaction": "favorite",
+          "exp": 40
+        },
+        {
+          "giftId": "puzzle-box",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "teddy-bear",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "movie-ticket",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "paints-set",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "book-poetry",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "tableware",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "cube-puzzle",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "whole-cake",
+          "reaction": "favorite",
+          "exp": 40
+        },
+        {
+          "giftId": "buffet-ticket",
+          "reaction": "favorite",
+          "exp": 40
+        },
+        {
+          "giftId": "plant-pot",
+          "reaction": "super",
+          "exp": 60
+        },
+        {
+          "giftId": "high-pot",
+          "reaction": "favorite",
+          "exp": 40
+        },
+        {
+          "giftId": "music-box",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "handkerchief",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "encyclopedia",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "supplement",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "float-ring",
+          "reaction": "normal",
+          "exp": 20
+        },
+        {
+          "giftId": "lace-pillow",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "book-street",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "perfume",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "egg-craft",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "parfait",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "aeebook",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "comb",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "vitamin-jelly",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "bonsai",
+          "reaction": "ultra",
+          "exp": 240
+        },
+        {
+          "giftId": "sewing-set",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "music-ticket",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "dumbbell",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "board-game",
+          "reaction": "normal",
+          "exp": 120
+        },
+        {
+          "giftId": "beautiful-bouquet",
+          "reaction": "ultra",
+          "exp": 240
+        },
+        {
+          "giftId": "sparkling-bouquet",
+          "reaction": "super",
+          "exp": 60
+        },
+        {
+          "giftId": "hatsune-miku-photo-card",
+          "reaction": "super",
+          "exp": 60
+        },
+        {
+          "giftId": "refreshing-bouquet",
+          "reaction": "ultra",
+          "exp": 240
         }
       ]
     }

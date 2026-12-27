@@ -33,7 +33,7 @@
       "rank": "最上級"
     }
   ],
-  "furnitureCount": 215,
+  "furnitureCount": 216,
   "kanjiOnReadings": {
     "伝": "デン",
     "百": "ヒャク",
@@ -4849,6 +4849,30 @@
       "unresolvedStudentNames": [],
       "sourceLine": 216,
       "reading": "トショイインカイノオフトンセット"
+    },
+    {
+      "id": "furniture_216",
+      "name": "ミニ園芸部室",
+      "rank": "最上級",
+      "selectionBox": "purple",
+      "type": "小物",
+      "width": 5,
+      "height": 5,
+      "rotatable": true,
+      "wallRequired": false,
+      "wallEdges": [],
+      "wallAlignedSideLength": null,
+      "studentNames": [
+        "マミ",
+        "イクミ"
+      ],
+      "studentIds": [
+        "student-283",
+        "student-284"
+      ],
+      "unresolvedStudentNames": [],
+      "reading": "ミニエンゲイシツ",
+      "sourceLine": 217
     }
   ],
   "dataQualityNotes": []
